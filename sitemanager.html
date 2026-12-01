@@ -295,19 +295,18 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .opts p{margin:6px 0 0;font-size:17px;line-height:25px;color:#6E6E73;letter-spacing:-.005em}
 .opts p b{font-weight:600;color:#1D1D1F}
 @media (max-width:760px){.opts{grid-template-columns:1fr}}
-.steps{display:flex;flex-direction:column;gap:0;margin:28px 0 0;padding:0;list-style:none}
-.steps li.st{display:grid;grid-template-columns:200px 1fr;grid-template-areas:"ic img" "tx img";grid-template-rows:auto 1fr;gap:12px 28px;padding:24px;border:1px solid #E5E5EA;border-radius:12px;background:#F5F5F7}
-.steps li.st>svg{grid-area:ic}
-.steps li.st img{grid-area:img;border-radius:8px;border:1px solid #E5E5EA;width:100%;height:auto;background:#fff;cursor:zoom-in}
-.steps li.st>div{grid-area:tx;display:flex;flex-direction:column;gap:4px}
+.steps{display:flex;align-items:stretch;gap:0;margin:28px 0 0;padding:0;list-style:none}
+.steps li.st{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #E5E5EA;border-radius:12px;background:#F5F5F7}
+.steps li.st>svg{order:0}
+.steps li.st>div{order:1;display:flex;flex-direction:column;gap:2px;min-height:0;margin-bottom:6px}
+.steps li.st img{order:2;margin-top:auto;border-radius:8px;border:1px solid #E5E5EA;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top;background:#fff;cursor:zoom-in}
 .steps .ttl{display:flex;flex-direction:column;gap:2px}
-.steps b{font-size:19px;line-height:26px;font-weight:600;color:#1D1D1F}
+.steps b{font-size:18px;line-height:24px;font-weight:600;color:#1D1D1F}
 .steps em{order:2;font-style:normal;font-size:13px;font-weight:600;color:#86868B}
 .steps em.g{color:#23733A}
 .steps span{font-size:15px;line-height:22px;color:#6E6E73}
-.steps li.ar{display:grid;place-items:center;height:36px;color:#86868B}
-.steps li.ar svg{transform:rotate(90deg)}
-@media (max-width:860px){.steps li.st{grid-template-columns:1fr;grid-template-areas:"ic" "tx" "img";grid-template-rows:auto}}
+.steps li.ar{flex:none;display:grid;place-items:center;width:32px;color:#86868B}
+@media (max-width:860px){.steps{flex-direction:column}.steps li.st>div{min-height:0}.steps li.ar{width:auto;height:36px}.steps li.ar svg{transform:rotate(90deg)}.steps li.st img{aspect-ratio:auto}}
 .annotated{margin-top:40px}
 /* comparing survey history (built in HTML) */
 .ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 0;padding:0;list-style:none}
@@ -626,11 +625,11 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
     <h5 class="dsub">Solution: Added dedicated pages for site and survey comparison and side drawers for details</h5>
     <p class="dp" style="font-size:15px;margin-top:12px"><b>Trade-off:</b> an extra navigation step in exchange for comparison across sites and surveys.</p>
     <ol class="steps">
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/></svg><img src="assets/img/sitemanager/sm-step-sites-table.webp" alt="Sites table: every site with maintainer, survey totals, 8 month history and latest survey" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Sites table</b><em>Full page</em></div><span>Compare locations</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-sites-table.webp" alt="Sites table: every site with maintainer, survey totals, 8 month history and latest survey" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Sites table</b><em>Full page</em></div><span>Compare locations</span></div></li>
      <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12.5h10M7 16h10"/></svg><img src="assets/img/sitemanager/sm-step-site-page.webp" alt="Site page for AustinLab: the pinned site row, status tabs and the list of surveys" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Site page</b><em>Full page</em></div><span>Compare inspections</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12.5h10M7 16h10"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-site-page.webp" alt="Site page for AustinLab: the pinned site row, status tabs and the list of surveys" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Site page</b><em>Full page</em></div><span>Compare inspections</span></div></li>
      <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M15.5 9h3M15.5 12.5h3"/></svg><img src="assets/img/sitemanager/sm-step-report-drawer.webp" alt="Report drawer open over the site page, showing the survey details and area conditions" width="1560" height="671" data-zoom loading="lazy"><div><div class="ttl"><b>Report drawer</b><em class="g">No page change</em></div><span>Review one report</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M15.5 9h3M15.5 12.5h3"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-report-drawer.webp" alt="Report drawer open over the site page, showing the survey details and area conditions" width="1560" height="671" data-zoom loading="lazy"><div><div class="ttl"><b>Report drawer</b><em class="g">No page change</em></div><span>Review one report</span></div></li>
     </ol>
     <p class="dp" style="margin-top:40px">Layered drill-down gave survey histories room to scale, <b>but changing pages risked disorienting managers.</b> To solve that, here’s what I did:</p>
     <img class="annotated" data-zoom src="assets/img/sitemanager/sm-decision-annotated.webp" alt="Annotated site page: 1 Clear hierarchy, breadcrumbs establish the current scope. 2 Visual continuity, the selected site row becomes the page header with the same table details. 3 Less backtracking, Previous and Next enable direct site switching. 4 Scalable browsing, status tabs with counts help narrow large survey histories. 5 Open side drawer for details, review individual survey reports without leaving the survey history" width="2046" height="1012" loading="lazy">
