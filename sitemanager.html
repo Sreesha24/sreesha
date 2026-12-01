@@ -775,10 +775,10 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
  const view=()=>{if(!host)return;const r=fr.getBoundingClientRect(),top=Math.max(0,-r.top),bot=Math.min(innerHeight,r.bottom);
   host.style.setProperty('--et',top/k+'px');host.style.setProperty('--eh',Math.max(0,bot-Math.max(0,r.top))/k+'px');
   const rail=document.querySelector('.rail'),rb=rail?rail.getBoundingClientRect():{top:0,bottom:0};document.body.classList.toggle('theater',r.top<rb.bottom+16&&r.bottom>rb.top-16&&box.getBoundingClientRect().left<220)};
- fr.addEventListener('load',()=>{try{doc=fr.contentDocument;host=doc.getElementById('final');
+ const init=()=>{if(doc)return;{try{doc=fr.contentDocument;host=doc.getElementById('final');
   const ro=new ResizeObserver(fit);ro.observe(doc.body);if(host)ro.observe(host);size();view();
   fr.contentWindow.addEventListener('hashchange',()=>{setTimeout(()=>{fit();const t=box.getBoundingClientRect().top;if(t<0)scrollTo({top:t+scrollY-24,behavior:'auto'})},30)});
-  fr.contentWindow.addEventListener('click',()=>setTimeout(fit,60));}catch(e){}});
+  fr.contentWindow.addEventListener('click',()=>setTimeout(fit,60));}catch(e){doc=null}}};fr.addEventListener('load',()=>{doc=null;init()});try{if(fr.contentDocument&&fr.contentDocument.readyState==='complete'&&fr.contentDocument.getElementById('final'))init()}catch(e){}
  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;view()})},{passive:true});
  addEventListener('resize',()=>{size();fit();view()});size();
 })();
