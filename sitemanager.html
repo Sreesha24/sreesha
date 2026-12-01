@@ -260,9 +260,15 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .tabs button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .panel{margin-top:24px;padding:56px 64px;border:1px solid #C9C9C9;border-radius:24px;background:#fff}
 @media (max-width:860px){.panel{padding:32px 20px}.tabs button{padding:0 16px;font-size:16px;min-height:48px}}
-.nextd{display:flex;justify-content:flex-end;margin-top:32px}
-.nextd button{appearance:none;min-height:56px;padding:0 24px;border:0;border-radius:8px;background:#F7F7F7;font:400 18px Inter,sans-serif;color:var(--ink);cursor:pointer}
-.nextd button:hover{background:#EFEFED}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:72px;padding-top:32px;border-top:1px solid var(--hair)}
+.dnav button{appearance:none;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:12px 22px;border-radius:12px;font:500 17px/1.3 Inter,sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.dnav small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-bottom:2px}
+.dnav .next{margin-left:auto;border:1px solid #141312;background:#141312;color:#fff}
+.dnav .next:hover{background:#2C2A28}.dnav .next:hover svg{transform:translateX(3px)}
+.dnav .prev{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.dnav .prev:hover{background:var(--plate)}.dnav .prev:hover svg{transform:translateX(-3px)}
+.dnav svg{flex:none;transition:transform .2s}
+@media (max-width:640px){.dnav{flex-direction:column-reverse;align-items:stretch}.dnav .next,.dnav .prev{justify-content:space-between}.dnav>span{display:none}}
 /* decision content */
 .dk{margin:0;font-size:15px;font-weight:600;color:#23733A}
 .dh{margin:8px 0 0;font-size:clamp(26px,1.2vw + 16px,32px);line-height:1.25;font-weight:600;letter-spacing:-.03em;color:#1D1D1F}
@@ -281,16 +287,19 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .opts p{margin:6px 0 0;font-size:17px;line-height:25px;color:#6E6E73;letter-spacing:-.005em}
 .opts p b{font-weight:600;color:#1D1D1F}
 @media (max-width:760px){.opts{grid-template-columns:1fr}}
-.steps{display:flex;align-items:stretch;gap:12px;margin:28px 0 0;padding:0;list-style:none}
-.steps li.st{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid #E5E5EA;border-radius:14px;background:#F5F5F7}
-.steps li.st img{border-radius:6px;border:1px solid #E5E5EA;width:100%;aspect-ratio:297/163;object-fit:cover;background:#fff}
-.steps .ttl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.steps b{font-size:17px;line-height:24px;font-weight:600;color:#1D1D1F}
-.steps em{font-style:normal;font-size:13px;font-weight:600;color:#86868B}
+.steps{display:flex;flex-direction:column;gap:0;margin:28px 0 0;padding:0;list-style:none}
+.steps li.st{display:grid;grid-template-columns:200px 1fr;grid-template-areas:"ic img" "tx img";grid-template-rows:auto 1fr;gap:12px 28px;padding:24px;border:1px solid #E5E5EA;border-radius:14px;background:#F5F5F7}
+.steps li.st>svg{grid-area:ic}
+.steps li.st img{grid-area:img;border-radius:8px;border:1px solid #E5E5EA;width:100%;height:auto;background:#fff;cursor:zoom-in}
+.steps li.st>div{grid-area:tx;display:flex;flex-direction:column;gap:4px}
+.steps .ttl{display:flex;flex-direction:column;gap:2px}
+.steps b{font-size:19px;line-height:26px;font-weight:600;color:#1D1D1F}
+.steps em{order:2;font-style:normal;font-size:13px;font-weight:600;color:#86868B}
 .steps em.g{color:#23733A}
 .steps span{font-size:15px;line-height:22px;color:#6E6E73}
-.steps li.ar{display:grid;place-items:center;flex:none;color:#86868B}
-@media (max-width:860px){.steps{flex-direction:column}.steps li.ar{transform:rotate(90deg)}}
+.steps li.ar{display:grid;place-items:center;height:36px;color:#86868B}
+.steps li.ar svg{transform:rotate(90deg)}
+@media (max-width:860px){.steps li.st{grid-template-columns:1fr;grid-template-areas:"ic" "tx" "img";grid-template-rows:auto}}
 .annotated{margin-top:40px}
 /* comparing survey history (built in HTML) */
 .ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 0;padding:0;list-style:none}
@@ -352,6 +361,11 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .lcards p{margin:0;font-size:15px;line-height:1.5;letter-spacing:-.02em}
 @media (max-width:860px){.lcards{grid-template-columns:1fr}.lcards div{min-height:0}.learn{padding:32px 20px}}
 
+[data-zoom]{cursor:zoom-in}
+.zoom{max-width:min(1600px,96vw);max-height:94vh;width:auto;padding:0;border:0;border-radius:12px;background:#fff;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.zoom::backdrop{background:rgba(20,19,18,.72)}
+.zoom img{display:block;width:auto;max-width:100%;max-height:94vh;margin:0 auto}
+.zoom .zx{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:1;width:44px;height:44px;border:0;border-radius:999px;background:#141312;color:#fff;font-size:18px;cursor:pointer}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--hair);font-size:15px}
 .foot a{color:var(--ink);text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot nav{display:flex;gap:24px}
@@ -522,14 +536,14 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
    <div><h2 class="h3" id="overview-h">Portfolio Overview</h2><p class="sub">Understanding Portfolio performance at a glance</p></div>
    <p class="p" style="color:#000">With survey data scattered across individual reports, managers <em>lacked a starting point for understanding portfolio performance, recurring issues and areas requiring attention.</em></p>
   </div>
-  <img class="annot" src="assets/img/sitemanager/sm-portfolio-annotated.webp" alt="Annotated Portfolio Overview: prioritized KPIs establish portfolio scale and urgency; global filters keep analysis context across views; summarized insights from each analytics view give a portfolio snapshot; total findings are paired with high-impact counts because volume alone doesn’t reflect urgency" width="2310" height="2186" loading="lazy">
+  <img class="annot" data-zoom src="assets/img/sitemanager/sm-portfolio-annotated.webp" alt="Annotated Portfolio Overview: prioritized KPIs establish portfolio scale and urgency; global filters keep analysis context across views; summarized insights from each analytics view give a portfolio snapshot; total findings are paired with high-impact counts because volume alone doesn’t reflect urgency" width="2310" height="2186" loading="lazy">
   <div class="expl">
    <h3 class="h3">Design Explorations</h3>
    <p class="p" style="color:#000">I used Claude to rapidly prototype different approaches, evaluating how each could help facility managers identify priorities. Key explorations:</p>
    <ul class="ecards">
-    <li><img src="assets/img/sitemanager/sm-explore-site-centric.webp" alt="Site-centric analytics prototype: a sortable list of sites with conditions and findings" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Site-centric analytics</h4></li>
-    <li><img src="assets/img/sitemanager/sm-explore-exception.webp" alt="Exception-based monitoring prototype: a needs-attention list of high-impact findings and overdue SLAs" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Exception-based monitoring</h4></li>
-    <li><img src="assets/img/sitemanager/sm-explore-summary.webp" alt="Summary-led dashboard prototype: KPIs, landscape condition, survey tracker and most reported findings" width="746" height="560" loading="lazy"><span class="tag yes">Selected</span><h4>Summary-led dashboard</h4></li>
+    <li><img data-zoom src="assets/img/sitemanager/sm-explore-site-centric.webp" alt="Site-centric analytics prototype: a sortable list of sites with conditions and findings" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Site-centric analytics</h4></li>
+    <li><img data-zoom src="assets/img/sitemanager/sm-explore-exception.webp" alt="Exception-based monitoring prototype: a needs-attention list of high-impact findings and overdue SLAs" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Exception-based monitoring</h4></li>
+    <li><img data-zoom src="assets/img/sitemanager/sm-explore-summary.webp" alt="Summary-led dashboard prototype: KPIs, landscape condition, survey tracker and most reported findings" width="746" height="560" loading="lazy"><span class="tag yes">Selected</span><h4>Summary-led dashboard</h4></li>
    </ul>
   </div>
   <div class="why">
@@ -589,22 +603,22 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
     <h5 class="dsub">Solution: Added dedicated pages for site and survey comparison and side drawers for details</h5>
     <p class="dp" style="font-size:15px;margin-top:12px"><b>Trade-off:</b> an extra navigation step in exchange for comparison across sites and surveys.</p>
     <ol class="steps">
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/></svg><img src="assets/img/sitemanager/sm-step-sites-table.webp" alt="Sites table" width="637" height="349" loading="lazy"><div><div class="ttl"><b>Sites table</b><em>Full page</em></div><span>Compare locations</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/></svg><img src="assets/img/sitemanager/sm-step-sites-table.webp" alt="Sites table: every site with maintainer, survey totals, 8 month history and latest survey" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Sites table</b><em>Full page</em></div><span>Compare locations</span></div></li>
      <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12.5h10M7 16h10"/></svg><img src="assets/img/sitemanager/sm-step-site-page.webp" alt="Site page" width="637" height="352" loading="lazy"><div><div class="ttl"><b>Site page</b><em>Full page</em></div><span>Compare inspections</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12.5h10M7 16h10"/></svg><img src="assets/img/sitemanager/sm-step-site-page.webp" alt="Site page for AustinLab: the pinned site row, status tabs and the list of surveys" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Site page</b><em>Full page</em></div><span>Compare inspections</span></div></li>
      <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M15.5 9h3M15.5 12.5h3"/></svg><img src="assets/img/sitemanager/sm-step-report-drawer.webp" alt="Report drawer" width="637" height="348" loading="lazy"><div><div class="ttl"><b>Report drawer</b><em class="g">No page change</em></div><span>Review one report</span></div></li>
+     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M15.5 9h3M15.5 12.5h3"/></svg><img src="assets/img/sitemanager/sm-step-report-drawer.webp" alt="Report drawer open over the site page, showing the survey details and area conditions" width="1560" height="671" data-zoom loading="lazy"><div><div class="ttl"><b>Report drawer</b><em class="g">No page change</em></div><span>Review one report</span></div></li>
     </ol>
     <p class="dp" style="margin-top:40px">Layered drill-down gave survey histories room to scale, <b>but changing pages risked disorienting managers.</b> To solve that, here’s what I did:</p>
-    <img class="annotated" src="assets/img/sitemanager/sm-decision-annotated.webp" alt="Annotated site page: 1 Clear hierarchy, breadcrumbs establish the current scope. 2 Visual continuity, the selected site row becomes the page header with the same table details. 3 Less backtracking, Previous and Next enable direct site switching. 4 Scalable browsing, status tabs with counts help narrow large survey histories. 5 Open side drawer for details, review individual survey reports without leaving the survey history" width="2046" height="1012" loading="lazy">
-    <div class="nextd"><button type="button" data-goto="1">Next Decision: Report accessibility</button></div>
+    <img class="annotated" data-zoom src="assets/img/sitemanager/sm-decision-annotated.webp" alt="Annotated site page: 1 Clear hierarchy, breadcrumbs establish the current scope. 2 Visual continuity, the selected site row becomes the page header with the same table details. 3 Less backtracking, Previous and Next enable direct site switching. 4 Scalable browsing, status tabs with counts help narrow large survey histories. 5 Open side drawer for details, review individual survey reports without leaving the survey history" width="2046" height="1012" loading="lazy">
+    <div class="dnav"><span></span><button type="button" class="next" data-goto="1"><span><small>Next decision</small>Report accessibility</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
    </div>
 
    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
     <p class="dk">Decision 02</p>
     <h4 class="dh">Report accessibility</h4>
     <p class="soon">This decision is being written up. Check back soon.</p>
-    <div class="nextd"><button type="button" data-goto="2">Next Decision: Comparing survey history</button></div>
+    <div class="dnav"><button type="button" class="prev" data-goto="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Structuring survey data</span></button><button type="button" class="next" data-goto="2"><span><small>Next decision</small>Comparing survey history</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
    </div>
 
    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
@@ -639,7 +653,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
      </table>
     </div>
     <ul class="legend"><li><span class="dots"><i></i></span>Survey completed</li><li><span class="dots"><i class="n"></i></span>No survey</li><li><span class="dots"><i class="t"></i></span>Current month</li></ul>
-    <div class="nextd"><button type="button" data-goto="0">Next Decision: Structuring survey data</button></div>
+    <div class="dnav"><button type="button" class="prev" data-goto="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Report accessibility</span></button></div>
    </div>
   </div>
  </section>
@@ -672,6 +686,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
   </div>
  </section>
 </main>
+<dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 
 <footer class="wrap foot">
  <a href="index.html#work">← Back to all work</a>
@@ -749,6 +764,12 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;view()})},{passive:true});
  addEventListener('resize',()=>{size();fit();view()});size();
 })();
+// ── click any screenshot to see it full size
+(()=>{const d=document.getElementById('zoom'),im=d.querySelector('img');
+ document.querySelectorAll('[data-zoom]').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label',(i.alt||'Image')+', view larger');
+  const open=()=>{im.src=i.currentSrc||i.src;im.alt=i.alt;d.showModal()};
+  i.addEventListener('click',open);i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+ d.querySelector('.zx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});})();
 // ── decision tabs
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
 const sel=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()};
