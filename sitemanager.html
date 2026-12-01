@@ -151,6 +151,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .rs{position:relative;height:300vh}
 .rs-pin{position:sticky;top:max(24px,calc(50vh - 280px));display:grid;grid-template-columns:546px 1fr;gap:40px;align-items:start}
 .rs h2{max-width:20ch}
+@media (max-width:860px){.br-lg{display:none}}
 .rs-list{display:flex;flex-direction:column;gap:12px;margin:72px 0 0;padding:0;list-style:none}
 .rs-item{border:1px solid #E5E5E5;border-radius:12px;background:#fff;transition:border-color .35s,box-shadow .35s}
 .rs-item button{appearance:none;display:flex;align-items:center;gap:16px;width:100%;padding:18px 20px;border:0;background:none;text-align:left;font:500 20px/1.5 Inter,sans-serif;color:var(--ink);cursor:pointer;border-radius:12px}
@@ -444,7 +445,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
    <div class="blk">
     <p class="eyebrow">Solution</p>
     <h3>Turned data-heavy survey reports into clear, actionable portfolio insights</h3>
-    <p class="cap protosub">Vibecoded prototype you can explore <button type="button" class="tour" id="tourBtn" aria-pressed="false" hidden>Pause tour</button><a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
+    <p class="cap protosub">Vibecoded prototype you can explore <a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
     <div class="proto" id="proto"><iframe id="protoFrame" src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" scrolling="no"></iframe></div>
    </div>
    <div class="changes">
@@ -471,7 +472,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
  <!-- 01 CORE PROBLEM -->
  <section class="sec wrap" id="problem" data-nav="Core problem" aria-labelledby="problem-h">
   <p class="eyebrow">01 / Core Problem</p>
-  <h2 class="h2" id="problem-h" style="max-width:32ch">Reviewing sites one by one made maintenance prioritization a time-consuming process</h2>
+  <h2 class="h2" id="problem-h">Reviewing sites one by one made maintenance <br class="br-lg">prioritization a time-consuming process</h2>
   <figure style="margin:20px 0 0">
    <div class="plate"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
    <figcaption class="cap">GIF: Existing experience to access and review survey reports</figcaption>
@@ -683,7 +684,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
   </figure>
   <div class="split why2">
    <h3 class="h2">Why this didn’t make the cut?</h3>
-   <p class="p" style="color:#000">Tracking maintenance actions would require <b>new assignment, status and resolution workflows</b> beyond the existing survey data. Given the <b>three-week MVP timeline</b>, I prioritized making the data accessible before introducing action management.</p>
+   <p class="p" style="color:#000"><b>Action tracking required new backend infrastructure</b>, assignment workflows and resolution tracking beyond the existing survey data. Given <b>limited engineering bandwidth and the three-week MVP timeline</b>, we prioritized portfolio visibility over action management.</p>
   </div>
  </section>
 
@@ -799,7 +800,7 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
 
  // auto tour through the five views while the prototype is on screen; stops for good once someone uses it
  const VIEWS=['overview','surveys','findings','maintainers','landscape'],tb=document.getElementById('tourBtn');
- let auto=false,tourOn=!matchMedia('(prefers-reduced-motion: reduce)').matches,vi=0,tmr=0,seen=false;
+ let auto=false,tourOn=true,vi=0,tmr=0,seen=false;
  const setBtn=()=>{if(!tb)return;tb.hidden=false;tb.textContent=tourOn?'Pause tour':'Play tour';tb.setAttribute('aria-pressed',String(!tourOn))};
  const step=()=>{if(!doc||!tourOn||!seen)return;vi=(vi+1)%VIEWS.length;auto=true;try{fr.contentWindow.location.hash='#'+VIEWS[vi]}catch(e){}setTimeout(()=>auto=false,120)};
  const run=()=>{clearInterval(tmr);if(tourOn&&seen)tmr=setInterval(step,6000)};
