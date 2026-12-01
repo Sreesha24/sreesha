@@ -45,6 +45,7 @@ a{color:var(--green)}
 .secnav li+li{margin-top:6px}
 .secnav a{display:flex;align-items:center;gap:10px;min-height:28px;color:#6B6A66;text-decoration:none;font-size:14px;transition:color .2s}
 .secnav a i{display:block;flex:none;width:6px;height:1px;background:#8A8781;transition:width .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.secnav a span{white-space:nowrap}
 .secnav a:hover{color:var(--ink)}.secnav a:hover i{width:12px;background:var(--ink)}
 .secnav a[aria-current]{color:var(--ink);font-weight:600}.secnav a[aria-current] i{width:22px;height:1.5px;background:var(--ink)}
 
@@ -660,6 +661,11 @@ a{color:var(--green)}
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── missing images: keep the layout with a quiet placeholder until the file exists
+const ph=i=>{const w=+i.getAttribute('width')||16,h=+i.getAttribute('height')||9;
+ i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#F2F2F0"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Inter,sans-serif" font-size="${Math.max(12,Math.round(w/40))}" fill="#6B6A66">Image coming soon</text></svg>`);};
+document.querySelectorAll('main img').forEach(i=>{if(i.complete&&i.naturalWidth===0&&!i.src.startsWith('data:'))ph(i);else i.addEventListener('error',()=>ph(i),{once:true})});
 
 // ── menus
 document.querySelectorAll('[data-menu]').forEach(m=>{const b=m.querySelector('.mbtn');
