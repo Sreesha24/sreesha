@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/apple-garamond-light-italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/cta.css">
 <style>
 @font-face{font-family:"AG";src:url(assets/fonts/apple-garamond-light-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
 :root{color-scheme:light;--ink:#141312;--ink2:#373737;--muted:#55534F;--soft:#6E6E73;--line:#CFCFC8;--hair:#E4E4E0;--plate:#F7F7F7;--plate2:#F0F0EF;--green:#1B6A2C;--green2:#1B6B30;--green-tint:#ECF4ED;--focus:#1B6A2C;
@@ -159,7 +160,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .rs-item.on .rs-ic{background:#2E9E4A;color:#fff}
 .rs-item.on .rs-chev{opacity:0;transform:rotate(90deg)}
 .rs-item.on .rs-body{grid-template-rows:1fr}
-.rs-stage{position:relative;aspect-ratio:569/492;border-radius:16px;overflow:hidden}
+.rs-stage{position:relative;aspect-ratio:569/492;border-radius:12px;overflow:hidden}
 .rs-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rs-stage img.on{opacity:1;transform:none}
 .rs-dots{display:flex;gap:6px;margin-top:16px;justify-content:center}
@@ -182,12 +183,22 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 @media (max-width:860px){.dir{grid-template-columns:1fr}.dir>div{min-height:0;gap:32px}}
 
 /* strategy + roadblock */
-.arch{margin-top:40px;border-radius:16px;overflow:hidden}
-.road{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:center;margin-top:var(--gap-sec);padding:24px;border-radius:8px;background:var(--plate)}
-.road h3{display:flex;align-items:center;gap:12px;margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
-.road h3 .ic,.why h4 .ic{flex:none;width:40px;height:40px}
-.road p{margin:0;font-size:16px;color:#000;letter-spacing:-.01em}
-@media (max-width:760px){.road{grid-template-columns:1fr}}
+.arch{margin-top:40px;display:block;border-radius:12px;overflow:hidden}
+.road{margin-top:32px;padding:28px 32px 32px;border-radius:12px;background:#F6F5F1;border:1px solid #E6E3DC}
+.road__head{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline}
+.road__tag{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8A3B12}
+.road__tag .ic{flex:none;width:28px;height:28px;color:#8A3B12}
+.road h3{margin:0;font-size:clamp(20px,1vw + 12px,24px);line-height:1.35;font-weight:600;letter-spacing:-.02em;color:#141312;max-width:34em}
+.road__flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 0 224px;padding:0;list-style:none;counter-reset:rf}
+.road__flow li{position:relative;padding:18px 20px 20px;border-radius:8px;background:#fff;border:1px solid #E6E3DC}
+.road__flow li+li::before{content:"";position:absolute;left:-13px;top:50%;width:10px;height:10px;border-top:2px solid #6B6A66;border-right:2px solid #6B6A66;transform:translateY(-50%) rotate(45deg)}
+.road__flow li.is-call{background:#EAF4EC;border-color:#BFD9C4}
+.road__k{display:block;margin-bottom:6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5A5852}
+.is-call .road__k{color:#1B6A2C}
+.road__flow p{margin:0;font-size:16px;line-height:1.5;color:#2A2926}
+.road__flow b{font-weight:600;color:#141312}
+@media (max-width:1100px){.road__head{grid-template-columns:1fr;gap:8px}.road__flow{margin-left:0}}
+@media (max-width:760px){.road{padding:22px 20px 24px}.road__flow{grid-template-columns:1fr;gap:20px}.road__flow li+li::before{left:50%;top:-14px;transform:translateX(-50%) rotate(135deg)}}
 
 /* portfolio overview */
 .solhead .sub{margin:4px 0 0;font-size:18px;color:var(--ink2)}
@@ -233,7 +244,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .ba .side:not(.open) .cap{opacity:0;height:0;margin:0;overflow:hidden}
 @media (max-width:760px){.ba{flex-direction:column}.ba .side,.ba .side.open{width:100%;cursor:default}.ba .exp{display:none}.ba .vw{height:auto;aspect-ratio:1600/874}.ba .vw video{width:100%;height:100%}.ba .side:not(.open) .cap{opacity:1;height:auto;margin-top:2px}.ba .side:not(.open) .vbtn{opacity:1;pointer-events:auto}}
 .uj{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:84px}
-.uj>div{border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:28px}
+.uj>div{border-radius:12px;padding:32px 28px;display:flex;flex-direction:column;gap:28px}
 .uj .old{background:#fff}
 .uj .new{background:linear-gradient(160deg,#EDF6EF 0%,#F6FAF7 100%);border:1px solid #CFE6D5}
 .pill{align-self:flex-start;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;line-height:1.4;background:#E6E4DF;color:var(--muted)}
@@ -258,7 +269,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .tabs button{appearance:none;min-height:56px;padding:0 24px;border:0;border-radius:8px;background:none;font:400 18px Inter,sans-serif;color:var(--ink);white-space:nowrap;cursor:pointer}
 .tabs button:hover{background:#EFEFED}
 .tabs button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.panel{margin-top:24px;padding:56px 64px;border:1px solid #C9C9C9;border-radius:24px;background:#fff}
+.panel{margin-top:24px;padding:56px 64px;border:1px solid #C9C9C9;border-radius:12px;background:#fff}
 @media (max-width:860px){.panel{padding:32px 20px}.tabs button{padding:0 16px;font-size:16px;min-height:48px}}
 .dnav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:72px;padding-top:32px;border-top:1px solid var(--hair)}
 .dnav button{appearance:none;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:12px 22px;border-radius:12px;font:500 17px/1.3 Inter,sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}
@@ -275,20 +286,20 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .dp{margin:16px 0 0;max-width:860px;font-size:18px;line-height:1.55;color:#1D1D1F}
 .dp b{font-weight:600}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.chips div{padding:16px 20px;border-radius:14px;background:#F5F5F7}
+.chips div{padding:16px 20px;border-radius:8px;background:#F5F5F7}
 .chips b{display:block;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.015em;color:#1D1D1F}
 .chips span{font-size:14px;line-height:20px;color:#4B4B4B}
 @media (max-width:760px){.chips{grid-template-columns:1fr}}
 .dsub{margin:64px 0 0;font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.02em;color:#1D1D1F}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 0;padding:0;list-style:none}
-.opts .vis{border-radius:20px;overflow:hidden;background:#F5F5F7;aspect-ratio:326/264}
+.opts .vis{border-radius:8px;overflow:hidden;background:#F5F5F7;aspect-ratio:326/264}
 .opts .vis img{width:100%;height:100%;object-fit:cover}
 .opts .ch{display:block;min-height:18px;margin-top:20px;font-size:13px;font-weight:600;color:#23733A}
 .opts p{margin:6px 0 0;font-size:17px;line-height:25px;color:#6E6E73;letter-spacing:-.005em}
 .opts p b{font-weight:600;color:#1D1D1F}
 @media (max-width:760px){.opts{grid-template-columns:1fr}}
 .steps{display:flex;flex-direction:column;gap:0;margin:28px 0 0;padding:0;list-style:none}
-.steps li.st{display:grid;grid-template-columns:200px 1fr;grid-template-areas:"ic img" "tx img";grid-template-rows:auto 1fr;gap:12px 28px;padding:24px;border:1px solid #E5E5EA;border-radius:14px;background:#F5F5F7}
+.steps li.st{display:grid;grid-template-columns:200px 1fr;grid-template-areas:"ic img" "tx img";grid-template-rows:auto 1fr;gap:12px 28px;padding:24px;border:1px solid #E5E5EA;border-radius:12px;background:#F5F5F7}
 .steps li.st>svg{grid-area:ic}
 .steps li.st img{grid-area:img;border-radius:8px;border:1px solid #E5E5EA;width:100%;height:auto;background:#fff;cursor:zoom-in}
 .steps li.st>div{grid-area:tx;display:flex;flex-direction:column;gap:4px}
@@ -303,7 +314,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .annotated{margin-top:40px}
 /* comparing survey history (built in HTML) */
 .ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 0;padding:0;list-style:none}
-.ctiles .t{position:relative;display:grid;place-items:center;aspect-ratio:326/196;border-radius:20px;background:#F5F5F7}
+.ctiles .t{position:relative;display:grid;place-items:center;aspect-ratio:326/196;border-radius:8px;background:#F5F5F7}
 .ctiles .t.on{background:#EEF5EF}
 .ctiles .t .chs{position:absolute;left:20px;top:18px;font-size:13px;font-weight:600;color:#23733A}
 .ctiles .six{text-align:center}.ctiles .six b{display:block;font-size:48px;line-height:56px;font-weight:600;letter-spacing:-.03em;color:#86868B}.ctiles .six span{font-size:13px;color:#86868B}
@@ -318,7 +329,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .ctiles p,.rat p{margin:6px 0 0;font-size:17px;line-height:25px;color:#6E6E73}
 .ctiles p b,.rat p b{font-weight:600;color:#1D1D1F}
 .ctiles .ch{display:block;min-height:18px;margin-top:20px}
-.bigdots{display:grid;place-items:center;gap:24px;margin-top:40px;padding:72px 20px 56px;border-radius:28px;background:#F5F5F7}
+.bigdots{display:grid;place-items:center;gap:24px;margin-top:40px;padding:72px 20px 56px;border-radius:12px;background:#F5F5F7}
 .bigdots ol{display:flex;gap:28px;margin:0;padding:0;list-style:none}
 .bigdots li{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:15px;color:#86868B}
 .bigdots li b{color:#1D1D1F;font-weight:600}
@@ -328,7 +339,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 @media (max-width:640px){.bigdots ol{gap:10px}.bigdots li i{width:24px;height:24px}.bigdots li i.t{width:26px;height:24px}.bigdots li{font-size:12px}}
 .rat{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:32px}
 @media (max-width:760px){.rat{grid-template-columns:1fr;gap:16px}}
-.ftable{margin-top:20px;border:1px solid #E8E8ED;border-radius:20px;overflow:auto}
+.ftable{margin-top:20px;border:1px solid #E8E8ED;border-radius:12px;overflow:auto}
 .ftable table{width:100%;min-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .ftable th{height:52px;padding:0 12px;text-align:left;font-size:13px;font-weight:500;color:#86868B}
 .ftable td{height:68px;padding:0 12px;border-top:1px solid #E8E8ED;font-size:15px;color:#6E6E73}
@@ -366,6 +377,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .zoom::backdrop{background:rgba(20,19,18,.72)}
 .zoom img{display:block;width:auto;max-width:100%;max-height:94vh;margin:0 auto}
 .zoom .zx{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:1;width:44px;height:44px;border:0;border-radius:999px;background:#141312;color:#fff;font-size:18px;cursor:pointer}
+.cta.wrap{margin-left:auto;margin-right:auto;width:auto}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--hair);font-size:15px}
 .foot a{color:var(--ink);text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot nav{display:flex;gap:24px}
@@ -523,9 +535,16 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
    <p class="p" style="color:#000;margin-top:20px">I mapped analytics information architecture around questions facility managers needed answered and how the existing data could reliably support it</p>
   </div>
   <img class="arch" src="assets/img/sitemanager/architecture.webp" alt="Information architecture: inputs (facility manager decisions and survey report data) branch into five management questions — Monitor, Verify, Prioritize, Compare, Evaluate — which map to Portfolio Overview, Survey Tracker, Findings, Landscape Condition and Maintainer Insights" width="2310" height="1325" loading="lazy">
-  <div class="road">
-   <h3><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="30" height="10" rx="1.5"/><path d="M11 12l-5 10M19 12l-5 10M27 12l-5 10M35 14l-4 8"/><path d="M10 22v13M30 22v13M10 6v6M30 6v6M7 35h6M27 35h6"/></svg>Roadblock</h3>
-   <p>What managers wanted to know wasn't always supported by existing survey data but the team didn’t have the bandwidth or the time to introduce new data collection requirements. Hence, I had to work around the already existing data in the survey reports.</p>
+  <div class="road" role="group" aria-labelledby="road-h">
+   <div class="road__head">
+    <p class="road__tag"><svg class="ic" width="28" height="28" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="30" height="10" rx="1.5"/><path d="M11 12l-5 10M19 12l-5 10M27 12l-5 10M35 14l-4 8"/><path d="M10 22v13M30 22v13M10 6v6M30 6v6M7 35h6M27 35h6"/></svg>Roadblock</p>
+    <h3 id="road-h">Not every question managers asked could be answered by the data we had</h3>
+   </div>
+   <ol class="road__flow">
+    <li><span class="road__k">The gap</span><p>What managers wanted to know <b>wasn’t always supported by existing survey data.</b></p></li>
+    <li><span class="road__k">The constraint</span><p>The team had <b>no bandwidth or time to add new data collection</b> requirements.</p></li>
+    <li class="is-call"><span class="road__k">My call</span><p>Design <b>around the data already in the survey reports</b>, and map each view to questions it could reliably answer.</p></li>
+   </ol>
   </div>
  </section>
 
@@ -595,9 +614,9 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
     <div class="chips"><div><b>10- 83 sites</b><span>Physical locations per portfolio vary</span></div><div><b>Weekly–monthly</b><span>Recurring inspections = more reports</span></div><div><b>100-200 pages</b><span>Report generated per inspection</span></div></div>
     <h5 class="dsub">How much data should managers see at once?</h5>
     <ul class="opts">
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-expandable.webp" alt="Expandable rows: one site opened in place, its surveys listed below it, with 81 more sites pushed out of view" width="652" height="528" loading="lazy"></div><span class="ch"></span><p><b>Expandable rows.</b> Large no. of surveys push other sites out of view.</p></li>
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-drawer.webp" alt="Survey drawer: a narrow site list with a cramped survey drawer beside it" width="652" height="528" loading="lazy"></div><span class="ch"></span><p><b>Survey drawer.</b> Limited space to compare survey histories.</p></li>
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-layered.webp" alt="Layered drill-down: the site page stacked over the sites table" width="652" height="528" loading="lazy"></div><span class="ch">Chosen</span><p><b>Layered drill-down.</b> Dedicated space for each dataset.</p></li>
+     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-expandable.webp" alt="Expandable rows: one site opened in place, its surveys listed below it, with 81 more sites pushed out of view" width="694" height="528" loading="lazy"></div><span class="ch"></span><p><b>Expandable rows.</b> Large no. of surveys push other sites out of view.</p></li>
+     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-drawer.webp" alt="Survey drawer: a narrow site list with a cramped survey drawer beside it" width="694" height="528" loading="lazy"></div><span class="ch"></span><p><b>Survey drawer.</b> Limited space to compare survey histories.</p></li>
+     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-layered.webp" alt="Layered drill-down: the site page stacked over the sites table" width="694" height="528" loading="lazy"></div><span class="ch">Chosen</span><p><b>Layered drill-down.</b> Dedicated space for each dataset.</p></li>
     </ul>
     <p class="dp" style="margin-top:40px">I chose layered drill-down because managers needed room to compare both sites and historical surveys. <b>But changing pages risked disorienting managers.</b></p>
     <h5 class="dsub">Solution: Added dedicated pages for site and survey comparison and side drawers for details</h5>
@@ -688,10 +707,17 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 </main>
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 
-<footer class="wrap foot">
- <a href="index.html#work">← Back to all work</a>
- <nav aria-label="Elsewhere"><a href="https://linkedin.com/in/sreesha-suresh">LinkedIn</a><a href="https://x.com/sreesha24">X</a></nav>
-</footer>
+<section class="cta wrap" id="contact" aria-label="Work with me">
+ <div class="cta__inner">
+  <h2 class="cta__title"><a href="mailto:sreesha24@gmail.com">Wor<em>k</em> w<em>i</em>th me</a></h2>
+  <span class="cta__badge" aria-label="Open to full-time roles"><span class="cta__badge-text" aria-hidden="true">Open to full-time roles</span><span class="cta__caret" aria-hidden="true"></span></span>
+  <svg class="garden garden--back" id="gardenBack" aria-hidden="true"></svg>
+  <svg class="garden garden--front" id="gardenFront" aria-hidden="true"></svg>
+ </div>
+</section>
+
+
+
 
 <script>
 (()=>{
@@ -750,15 +776,15 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
 
 // ── prototype stage: full desktop width, full height, no inner scrolling
 (()=>{const box=document.getElementById('proto'),fr=document.getElementById('protoFrame');if(!box||!fr)return;
- const size=()=>{box.style.width='';box.style.marginLeft='';const vw=document.documentElement.clientWidth;
-  if(vw>=1100){const w=Math.min(1440,vw-48),pl=box.parentElement.getBoundingClientRect().left;box.style.width=w+'px';box.style.marginLeft=((vw-w)/2-pl)+'px'}};
+ const DW=1440;let k=1;
+ const size=()=>{const bw=box.clientWidth;k=bw>=700?bw/DW:1;fr.style.width=k<1?DW+'px':'';fr.style.transform=k<1?'scale('+k+')':'';fr.style.transformOrigin='0 0';fit()};
  let host=null,doc=null;
- const fit=()=>{if(!doc||!host)return;const h=Math.ceil(host.getBoundingClientRect().height);if(Math.abs(fr.offsetHeight-h)>1)fr.style.height=h+'px'};
+ const fit=()=>{if(!doc||!host)return;const h=Math.ceil(host.getBoundingClientRect().height);if(Math.abs(fr.offsetHeight-h)>1)fr.style.height=h+'px';box.style.height=k<1?Math.ceil(h*k)+'px':''};
  const view=()=>{if(!host)return;const r=fr.getBoundingClientRect(),top=Math.max(0,-r.top),bot=Math.min(innerHeight,r.bottom);
-  host.style.setProperty('--et',top+'px');host.style.setProperty('--eh',Math.max(0,bot-Math.max(0,r.top))+'px');
+  host.style.setProperty('--et',top/k+'px');host.style.setProperty('--eh',Math.max(0,bot-Math.max(0,r.top))/k+'px');
   const rail=document.querySelector('.rail'),rb=rail?rail.getBoundingClientRect():{top:0,bottom:0};document.body.classList.toggle('theater',r.top<rb.bottom+16&&r.bottom>rb.top-16&&box.getBoundingClientRect().left<220)};
  fr.addEventListener('load',()=>{try{doc=fr.contentDocument;host=doc.getElementById('final');
-  const ro=new ResizeObserver(fit);ro.observe(doc.body);if(host)ro.observe(host);fit();view();
+  const ro=new ResizeObserver(fit);ro.observe(doc.body);if(host)ro.observe(host);size();view();
   fr.contentWindow.addEventListener('hashchange',()=>{setTimeout(()=>{fit();const t=box.getBoundingClientRect().top;if(t<0)scrollTo({top:t+scrollY-24,behavior:'auto'})},30)});
   fr.contentWindow.addEventListener('click',()=>setTimeout(fit,60));}catch(e){}});
  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;view()})},{passive:true});
@@ -776,6 +802,11 @@ const sel=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i)
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();sel((i+d+tabs.length)%tabs.length,true)}})});
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.goto;sel(i);const box=document.querySelector('.tabs');scrollTo({top:box.getBoundingClientRect().top+scrollY-24,behavior:RM?'auto':'smooth'});tabs[i].focus({preventScroll:true})}));
 })();
+</script>
+<script src="js/garden.js"></script>
+<script>
+
+
 </script>
 </body>
 </html>
