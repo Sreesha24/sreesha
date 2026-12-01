@@ -811,7 +811,7 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
  let auto=false,tourOn=true,vi=0,tmr=0,seen=false;
  const setBtn=()=>{if(!tb)return;tb.hidden=false;tb.textContent=tourOn?'Pause tour':'Play tour';tb.setAttribute('aria-pressed',String(!tourOn))};
  const step=()=>{if(!doc||!tourOn||!seen)return;vi=(vi+1)%VIEWS.length;auto=true;try{fr.contentWindow.location.hash='#'+VIEWS[vi]}catch(e){}setTimeout(()=>auto=false,120)};
- const run=()=>{clearInterval(tmr);if(tourOn&&seen)tmr=setInterval(step,6000)};
+ const run=()=>{clearInterval(tmr);if(tourOn&&seen)tmr=setInterval(step,3500)};
  const stop=()=>{if(!tourOn)return;tourOn=false;clearInterval(tmr);setBtn()};
  if(tb){tb.addEventListener('click',()=>{tourOn=!tourOn;if(tourOn){try{const h=(fr.contentWindow.location.hash||'#overview').slice(1);vi=Math.max(0,VIEWS.indexOf(h))}catch(e){}}setBtn();run()});setBtn()}
  new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.35;run()},{threshold:[0,.35,.6]}).observe(box);
