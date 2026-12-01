@@ -1189,7 +1189,7 @@ if(HYB){host.dataset.final='';
   window.addEventListener('hashchange',()=>{if(!drawer.hidden||!ddr.hidden){drawer.hidden=true;ddr.hidden=true;scrim.hidden=true;if(app)app.inert=false}});}
 const $=id=>sr.getElementById(id);
 const O={landFilter:'All',findStatus:'All',findType:null,findQ:'',findSort:{k:null,d:1},mSort:{k:null,d:1},mQ:'',siteQ:'',surveyTab:'All',landSort:{k:null,d:1},sSort:{k:null,d:1},svSort:{k:null,d:1}};
-const pg=(label,pages)=>`<div class="pager"><div class="grp2"><span>Showing 1–25 of ${label}</span><label class="sr-only" for="opp-${slug(label)}">Rows per page</label><select class="select" id="opp-${slug(label)}"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><span>Page 1 of ${pages}</span></div><div class="grp2"><button class="btn sm" type="button">${ICON.left}Back</button><button class="btn sm" type="button">Next${ICON.right}</button></div></div>`;
+const pg=(label,pages)=>`<div class="pager"><div class="grp2"><span>Showing 1–25 of ${label}</span><label class="sr-only" for="opp-${slug(label)}">Rows per page</label><select class="select" id="opp-${slug(label)}"><option>10 / page</option><option>25 / page</option><option>50 / page</option></select><span>Page 1 of ${pages}</span></div><div class="grp2"><button class="btn sm" type="button">${ICON.left}Back</button><button class="btn sm" type="button">Next${ICON.right}</button></div></div>`;
 const sb=(id,ph,val='')=>`<div class="search" style="width:240px;max-width:100%"><label class="sr-only" for="${id}">${ph}</label><input class="input" id="${id}" type="search" placeholder="${ph}" value="${val}">${ICON.search}</div>`;
 const CN=Object.keys(COND);
 
@@ -1350,16 +1350,16 @@ const hTiles=(vals,names,cls,unit)=>{const t=vals.reduce((a,b)=>a+b);return `<di
 
 function hLandPage(){
   const F={All:r=>true,Surveyed:r=>!r.ns,'Not surveyed':r=>r.ns,Stale:r=>r.stale}[O.landFilter];
-  const TOT={All:[155,7],Surveyed:[142,6],'Not surveyed':[10,1],Stale:[5,1]}[O.landFilter];
+  const TOT={All:[155,16],Surveyed:[142,15],'Not surveyed':[10,1],Stale:[5,1]}[O.landFilter];
   const dkey=d=>d?d.slice(6)+d.slice(0,2)+d.slice(3,5):'';
   const sv=LAND_ROWS_F.filter(r=>!r.ns),nsr=LAND_ROWS_F.filter(r=>r.ns);
   const base=O.landFilter==='All'?[...sv.slice(0,7),nsr[0],...sv.slice(7,17),nsr[1],...sv.slice(17),...nsr.slice(2)]:LAND_ROWS_F;
   const all=sortRows(base.filter(F),O.landSort,(r,k)=>['o','s','t','u'].includes(k)?CN.indexOf(r[k]):k==='last'?dkey(r.last):k==='f'?r.f:r[k]);
-  const rows=all.slice(0,25);
+  const rows=all.slice(0,10);
   const SEVC=['critical','poor','fair','good','info'];
   const fmix=r=>{const w=104;return `<span class="mix hy-fmix" aria-hidden="true">${r.fx.map((n,i)=>n?`<i class="c-${SEVC[i]}" style="width:${Math.max(4,Math.round(n/r.f*w))}px"></i>`:'').join('')}</span>`};
   const cc=v=>v?condCell(v):'<span class="muted">—<span class="sr-only">Not surveyed</span></span>';
-  const pager=`<div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${TOT[0]} sites</span><label class="sr-only" for="opp-land">Rows per page</label><select class="select" id="opp-land"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><span>Page 1 of ${TOT[1]}</span></div><div class="grp2"><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${TOT[1]>1?'':'disabled'}>Next${ICON.right}</button></div></div>`;
+  const pager=`<div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${TOT[0]} sites</span><label class="sr-only" for="opp-land">Rows per page</label><select class="select" id="opp-land"><option>10 / page</option><option>25 / page</option><option>50 / page</option></select><span>Page 1 of ${TOT[1]}</span></div><div class="grp2"><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${TOT[1]>1?'':'disabled'}>Next${ICON.right}</button></div></div>`;
   const dist=LAND_DIST.map(d=>{const t=d.c.reduce((a,b)=>a+b);
     return `<div class="hy-drow"><span class="nm">${d.k}</span><div><div class="hy-mix big" role="img" aria-label="${d.k}: ${N4.map((n,i)=>n+' '+d.c[i]).join(', ')}">${d.c.map((n,i)=>`<i class="c-${C4[i]}" style="flex:${n}">${n}</i>`).join('')}</div>
       <p class="meta">Total ${t} · ${[3,2,1,0].map(i=>`${N4[i]} ${d.c[i]} (${pct(d.c[i],t)}%)`).join(' · ')}</p></div>${hTrend(d.t)}</div>`}).join('');
@@ -1429,12 +1429,12 @@ function hSvRow(s,pinned){
 function hSurveysPage(){
   const q=O.siteQ.toLowerCase();
   const dk=d=>d.slice(6)+d.slice(0,2)+d.slice(3,5);
-  const rows=sortRows(SITES_F.filter(s=>s.n.toLowerCase().includes(q)),O.sSort,(r,k)=>k==='d'?dk(r.d):k==='n'||k==='m'?r[k].toLowerCase():r[k]).slice(0,25);
-  const total=q?rows.length:155, pages=q?1:7;
+  const rows=sortRows(SITES_F.filter(s=>s.n.toLowerCase().includes(q)),O.sSort,(r,k)=>k==='d'?dk(r.d):k==='n'||k==='m'?r[k].toLowerCase():r[k]).slice(0,10);
+  const total=q?rows.length:155, pages=q?1:16;
   return `<div class="page hy-page"><section class="panel card"><div class="hy-ch"><div class="t"><div><p class="kicker">All sites</p><h2 class="pgtitle">Sites</h2></div></div>${sb('osq','Search site name...',O.siteQ)}</div>
    <div class="tablewrap"><div class="scroll"><table><thead><tr>${sortTh('Site name','n',O.sSort)}${sortTh('Maintainer','m',O.sSort)}${sortTh('Total surveys','tot',O.sSort,'c')}${sortTh('Surveys completed','done',O.sSort,'c')}<th class="c">8 month history</th>${sortTh('Latest survey','d',O.sSort)}<th><span class="sr-only">Open</span></th></tr></thead>
    <tbody>${rows.length?rows.map(s=>hSvRow(s)).join(''):`<tr><td colspan="7" class="empty">No site matches “${O.siteQ}”.</td></tr>`}</tbody></table></div>
-   <div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${total} sites</span><span>Page 1 of ${pages}</span></div><div class="grp2"><label class="sr-only" for="opp-sv">Rows per page</label><select class="select" id="opp-sv"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${pages>1?'':'disabled'}>Next${ICON.right}</button></div></div></div></section></div>`;
+   <div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${total} sites</span><span>Page 1 of ${pages}</span></div><div class="grp2"><label class="sr-only" for="opp-sv">Rows per page</label><select class="select" id="opp-sv"><option>10 / page</option><option>25 / page</option><option>50 / page</option></select><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${pages>1?'':'disabled'}>Next${ICON.right}</button></div></div></div></section></div>`;
 }
 
 /* ── Survey report: side panel + full page (Final) ── */

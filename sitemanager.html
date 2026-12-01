@@ -101,7 +101,11 @@ a{color:var(--green)}
 .proto iframe{display:block;width:100%;height:1800px;border:0}
 .rail{transition:opacity .25s,visibility 0s}
 body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
-.blk p.cap{max-width:none;margin-top:20px;margin-bottom:-8px;text-align:center;font-style:italic;font-size:16px}
+.blk p.cap{max-width:none;margin-top:16px;text-align:center;font-style:italic;font-size:16px}
+.blk p.protosub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px;text-align:left;font-style:normal;font-size:18px;color:var(--ink2)}
+.protosub .full{margin-left:0}
+.tour{appearance:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.tour:hover{background:var(--plate)}
 .cap .full{margin-left:12px;font-style:normal;font-size:15px;font-weight:500;color:var(--green);white-space:nowrap}
 .changes h3{margin:0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .chg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0;list-style:none}
@@ -348,10 +352,16 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .soon{padding:48px 0;text-align:center;color:var(--muted)}
 
 /* next steps */
-.ns-img{display:block;width:100%;height:auto;margin-top:48px;border-radius:12px;cursor:zoom-in}
-.ns p.rn{margin:48px 0 0;font-size:18px;color:#000}
-.ns .split{align-items:center}
-.ns .why2{margin-top:48px}
+.ns .split{align-items:start}
+.ns .h2{font-size:clamp(22px,.8vw + 14px,26px)}
+.ns .p{font-size:17px;line-height:1.55}
+.ns-fig{margin:28px 0 0;text-align:center}
+.ns-img{display:block;width:100%;max-width:min(820px,calc((100vh - 440px) * 1.81));height:auto;margin:0 auto;border-radius:12px;cursor:zoom-in}
+.ns-fig figcaption{margin-top:16px}
+.ns-flow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;color:#141312}
+.ns-flow li+li::before{content:"→";margin:0 14px;font-weight:400;color:#6B6A66}
+.ns-fig figcaption p{margin:8px 0 0;font-size:14px;color:#6B6A66}
+.ns .why2{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .ns .p b{font-weight:600}
 
 /* learnings */
@@ -434,7 +444,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
    <div class="blk">
     <p class="eyebrow">Solution</p>
     <h3>Turned data-heavy survey reports into clear, actionable portfolio insights</h3>
-    <p class="cap">Vibecoded prototype you can explore <a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
+    <p class="cap protosub">Vibecoded prototype you can explore <button type="button" class="tour" id="tourBtn" aria-pressed="false" hidden>Pause tour</button><a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
     <div class="proto" id="proto"><iframe id="protoFrame" src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" scrolling="no"></iframe></div>
    </div>
    <div class="changes">
@@ -661,14 +671,19 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
  <section class="sec wrap ns" id="next" data-nav="Next steps" aria-labelledby="next-h">
   <p class="eyebrow">05 / NEXT STEPS</p>
   <div class="split">
-   <h2 class="h2" id="next-h" style="font-size:clamp(24px,1vw + 16px,30px)">What I’d have done next?</h2>
-   <p class="p" style="color:#000">After implementation, my next focus would have been connecting employee calendars to study plans. This would make learning time visible to managers, helping them recognize upskilling efforts during performance and promotion cycles. It adds both accountability and recognition</p>
+   <h2 class="h2" id="next-h">From identifying issues to tracking their resolution</h2>
+   <p class="p" style="color:#000">Analytics helps managers identify what needs attention. My next focus would be turning findings into <b>trackable maintenance actions</b> with assigned owners, due dates and resolution tracking.</p>
   </div>
-  <img class="ns-img" data-zoom src="assets/img/sitemanager/sm-next-actions.webp" alt="Concept for an Action Tracker tab in SiteManager: KPIs for open, overdue, resolved and verified actions; a high-impact findings table where each finding either links to a work order with its owner, status and due date or offers Create action; and an open drawer for work order WO-1042 showing assignment, due date and progress from finding to verification on the next survey" width="2400" height="1560" loading="lazy">
-  <p class="rn">RN, shown all the data. Next step would be to connect this data to direct actionables which can be tracked</p>
+  <figure class="ns-fig">
+   <img class="ns-img" data-zoom src="assets/img/sitemanager/sm-next-actions.webp" alt="Proposed Action Tracker in SiteManager: open, overdue and resolved action counts; a high-impact findings table where each finding shows its action status (in progress, overdue, verified, assigned) or a Create action button; and an open action WO-1042, Repair broken station pipe, assigned to GreenScape Services, due Sep 2, 2026, with progress from finding identified to verify on next survey" width="2320" height="1280" loading="lazy">
+   <figcaption>
+    <ol class="ns-flow" aria-label="Proposed flow"><li>Identify finding</li><li>Assign action</li><li>Track progress</li><li>Verify resolution</li></ol>
+    <p>Proposed Action Tracker · Future exploration, not part of the shipped MVP</p>
+   </figcaption>
+  </figure>
   <div class="split why2">
-   <h2 class="h2" style="font-size:clamp(24px,1vw + 16px,30px)">Why this didn’t make the cut?</h2>
-   <p class="p" style="color:#000">Calendar integration sat with another team, and <b>given bandwidth, access, and timeline constraints</b>, we couldn’t include it in the current release. The team aligned on <b>bringing it into the next version update</b></p>
+   <h3 class="h2">Why this didn’t make the cut?</h3>
+   <p class="p" style="color:#000">Tracking maintenance actions would require <b>new assignment, status and resolution workflows</b> beyond the existing survey data. Given the <b>three-week MVP timeline</b>, I prioritized making the data accessible before introducing action management.</p>
   </div>
  </section>
 
@@ -779,8 +794,20 @@ document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySele
   const rail=document.querySelector('.rail'),rb=rail?rail.getBoundingClientRect():{top:0,bottom:0};document.body.classList.toggle('theater',r.top<rb.bottom+16&&r.bottom>rb.top-16&&box.getBoundingClientRect().left<220)};
  const init=()=>{if(doc)return;{try{doc=fr.contentDocument;host=doc.getElementById('final');
   const ro=new ResizeObserver(fit);ro.observe(doc.body);if(host)ro.observe(host);size();view();
-  fr.contentWindow.addEventListener('hashchange',()=>{setTimeout(()=>{fit();const t=box.getBoundingClientRect().top;if(t<0)scrollTo({top:t+scrollY-24,behavior:'auto'})},30)});
+  fr.contentWindow.addEventListener('hashchange',()=>{setTimeout(()=>{fit();if(auto)return;const t=box.getBoundingClientRect().top;if(t<0)scrollTo({top:t+scrollY-24,behavior:'auto'})},30)});
   fr.contentWindow.addEventListener('click',()=>setTimeout(fit,60));}catch(e){doc=null}}};fr.addEventListener('load',()=>{doc=null;init()});try{if(fr.contentDocument&&fr.contentDocument.readyState==='complete'&&fr.contentDocument.getElementById('final'))init()}catch(e){}
+
+ // auto tour through the five views while the prototype is on screen; stops for good once someone uses it
+ const VIEWS=['overview','surveys','findings','maintainers','landscape'],tb=document.getElementById('tourBtn');
+ let auto=false,tourOn=!matchMedia('(prefers-reduced-motion: reduce)').matches,vi=0,tmr=0,seen=false;
+ const setBtn=()=>{if(!tb)return;tb.hidden=false;tb.textContent=tourOn?'Pause tour':'Play tour';tb.setAttribute('aria-pressed',String(!tourOn))};
+ const step=()=>{if(!doc||!tourOn||!seen)return;vi=(vi+1)%VIEWS.length;auto=true;try{fr.contentWindow.location.hash='#'+VIEWS[vi]}catch(e){}setTimeout(()=>auto=false,120)};
+ const run=()=>{clearInterval(tmr);if(tourOn&&seen)tmr=setInterval(step,6000)};
+ const stop=()=>{if(!tourOn)return;tourOn=false;clearInterval(tmr);setBtn()};
+ if(tb){tb.addEventListener('click',()=>{tourOn=!tourOn;if(tourOn){try{const h=(fr.contentWindow.location.hash||'#overview').slice(1);vi=Math.max(0,VIEWS.indexOf(h))}catch(e){}}setBtn();run()});setBtn()}
+ new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.35;run()},{threshold:[0,.35,.6]}).observe(box);
+ const hook=()=>{try{const w=fr.contentWindow;['pointerdown','keydown'].forEach(ev=>w.addEventListener(ev,stop,{passive:true}))}catch(e){}};
+ fr.addEventListener('load',hook);hook();
  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;view()})},{passive:true});
  addEventListener('resize',()=>{size();fit();view()});size();
 })();
