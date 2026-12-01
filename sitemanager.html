@@ -96,7 +96,10 @@ a{color:var(--green)}
 .blk .eyebrow{margin-bottom:4px}
 .blk h3{margin:0;font-size:24px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
 .blk p{margin:6px 0 0;font-size:18px;color:var(--ink2);max-width:42em}
-.proto{margin-top:24px;border-radius:12px;background:#F5F5F5;aspect-ratio:1059/633;display:grid;place-items:center;color:#8A8781;font-size:15px}
+.proto{margin-top:24px;height:min(820px,82vh);border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#EAEFF3}
+.proto iframe{display:block;width:100%;height:100%;border:0}
+.blk p.cap{max-width:none;margin-top:16px;text-align:center;font-style:italic;font-size:16px}
+.cap .full{margin-left:12px;font-style:normal;font-size:15px;font-weight:500;color:var(--green);white-space:nowrap}
 .changes h3{margin:0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .chg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0;list-style:none}
 .chg .ln{display:flex;align-items:center;gap:10px;font:600 14px/1 Inter,sans-serif}
@@ -404,8 +407,8 @@ a{color:var(--green)}
    <div class="blk">
     <p class="eyebrow">Solution</p>
     <h3>Turned data-heavy survey reports into clear, actionable portfolio insights</h3>
-    <div class="proto" role="img" aria-label="Space for the interactive prototype">Interactive prototype coming soon</div>
-    <p class="cap">Vibecoded Prototype you can play around with!</p>
+    <div class="proto"><iframe src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" loading="lazy"></iframe></div>
+    <p class="cap">Vibecoded prototype you can explore <a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
    </div>
    <div class="changes">
     <h3>What changed?</h3>

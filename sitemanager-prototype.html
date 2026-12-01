@@ -1,0 +1,1535 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SiteManager Analytics prototype — Sreesha Suresh</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: compare bar → top bar → filters → tabs → one page per view. Every value comes from the tokens below. */
+:root{
+  /* ── Spacing: 4px base ── */
+  /* ── Radius: one value everywhere ── */
+  --spacing:0.25rem; /* Tailwind base unit: p-1 = 4px, p-4 = 16px. Steps used: 1 2 3 4 5 6 8 12 */
+  --radius:8px; --radius-chart:4px; /* bars and tracks inside charts only */ --radius-sm:var(--radius); --radius-md:var(--radius); --radius-lg:var(--radius); --radius-xl:var(--radius);
+  /* ── Sizing ── */
+  --size-tag:24px; --size-compact:28px; --size-control-sm:32px; --size-control:36px; --size-header:40px; --size-row:52px;
+  --size-icon:16px; --size-icon-button:20px; --size-icon-sort:12px; --size-dot:8px; --size-track:8px; --size-bar:24px;
+  /* ── Colour · primitives (raw palette; components never use these directly) ── */
+  --color-white:#ffffff; --color-neutral-50:#fafafa; --color-neutral-100:#f4f4f5; --color-neutral-200:#e8e8eb;
+  --color-neutral-400:#8a8a93; --color-neutral-600:#66666f; --color-neutral-700:#3f3f46; --color-neutral-900:#18181b;
+  --color-blue-25:#f4f9fc; --color-blue-50:#e9f2f8; --color-blue-100:#d6e8f3; --color-blue-400:#4c95c2; --color-sky-500:#2b8ccb; --color-sky-600:#1f78b4; --color-aqua-50:#e6f5f8; --color-aqua-600:#13879e; --color-blue-700:#01567d; --color-blue-900:#013b56; --color-cyan-700:#0a7fb0;
+  --color-slate-400:#7d93a5; --color-slate-600:#5c7280; --color-slate-800:#4e5861;
+  --color-purple-50:#f2edf6; --color-purple-600:#6a3b8a; --color-purple-900:#56306f;
+  --color-red-50:#fbecea; --color-red-600:#c74033; --color-red-700:#a8362a;
+  --color-orange-50:#fbf2e6; --color-orange-700:#ad6418; --color-orange-900:#7a4812;
+  --color-green-50:#eaf3eb; --color-green-700:#1b6f28; --color-green-800:#1f5b27;
+  /* ── Colour · shadcn/ui theme (the names every shadcn component reads) ── */
+  --background:var(--color-white); --foreground:var(--color-neutral-900);
+  --card:var(--color-white); --card-foreground:var(--color-neutral-900);
+  --popover:var(--color-white); --popover-foreground:var(--color-neutral-900);
+  --primary:var(--color-blue-700); --primary-foreground:var(--color-white);
+  --secondary:var(--color-neutral-100); --secondary-foreground:var(--color-neutral-700);
+  --muted:var(--color-neutral-100); --muted-foreground:var(--color-neutral-600);
+  --accent:var(--color-blue-50); --accent-foreground:var(--color-blue-700);
+  --destructive:var(--color-red-700);
+  --border:var(--color-neutral-200); --input:var(--color-neutral-400); --ring:var(--color-blue-700);
+  --chart-1:var(--color-purple-600); --chart-2:var(--color-red-600); --chart-3:var(--color-orange-700); --chart-4:var(--color-green-700); --chart-5:var(--color-slate-600);
+  --sidebar:var(--color-neutral-50); --sidebar-foreground:var(--color-neutral-700); --sidebar-primary:var(--color-blue-700); --sidebar-primary-foreground:var(--color-white);
+  --sidebar-accent:var(--color-blue-50); --sidebar-accent-foreground:var(--color-blue-700); --sidebar-border:var(--color-neutral-200); --sidebar-ring:var(--color-blue-700);
+  /* ── Colour · extensions (same naming pattern, for things shadcn has no slot for) ── */
+  --primary-strong:var(--color-blue-900); --success:var(--color-green-700); --row-hover:var(--color-neutral-50);
+  --status-in-progress:var(--color-cyan-700); --status-not-started:var(--color-slate-600); --status-paused:var(--color-orange-700); --status-completed:var(--color-green-700);
+  --tag-critical:var(--color-purple-50); --tag-critical-foreground:var(--color-purple-900);
+  --tag-danger:var(--color-red-50);      --tag-danger-foreground:var(--color-red-700);
+  --tag-warning:var(--color-orange-50);  --tag-warning-foreground:var(--color-orange-900);
+  --tag-success:var(--color-green-50);   --tag-success-foreground:var(--color-green-800);
+  --tag-neutral:var(--color-neutral-100); --tag-neutral-foreground:var(--color-slate-800);
+  --chart-bar-past:var(--color-slate-400); --chart-bar-current:var(--color-blue-700);
+  --chart-track:var(--color-neutral-100); --chart-track-fill:var(--color-blue-700);
+  --chart-history-on:var(--color-cyan-700); --chart-history-off:var(--color-neutral-400);
+  /* ── Typography: Inter, 5 sizes, 3 weights ── */
+  --font-sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs:12px; --text-xs--line-height:16px; --text-sm:14px; --text-sm--line-height:20px; --text-base:16px; --text-base--line-height:24px; --text-xl:20px; --text-xl--line-height:28px; --text-2xl:24px; --text-2xl--line-height:32px; --text-3xl:30px; --text-3xl--line-height:36px;
+  --text-body:var(--text-base); --text-body--line-height:var(--text-base--line-height); --text-small:var(--text-sm); --text-small--line-height:var(--text-sm--line-height);
+  --text-table:var(--text-sm); --text-table--line-height:var(--text-sm--line-height); --text-table-secondary:var(--text-xs); --text-table-secondary--line-height:var(--text-xs--line-height);
+  --font-weight-normal:400; --font-weight-medium:500; --font-weight-semibold:600;
+  --tracking-tight:-0.2px;
+  /* ── Lines, focus, states, layers ── */
+  --border-width:1px; --border-width-strong:2px; --indicator-width:3px; --underline-offset:4px; --focus-ring:3px solid var(--ring); --focus-offset:2px; --opacity-disabled:.45;
+  --z-tweaks:20; --z-scrim:30; --z-drawer:31;
+  /* ── Layout ── */
+  --container-page:1480px; --container-page-narrow:1240px; --container-sidebar:248px; --container-drawer:1000px; --container-popover:320px;
+  --container-field-sm:160px; --container-field-md:200px; --container-field-lg:256px;
+  --container-label-xs:64px; --container-label-sm:152px; --container-label:224px; --container-count:40px;
+  --container-aside-min:240px; --container-aside-max:296px; --container-tile:280px;
+  --container-table:1080px; --container-table-sm:640px;
+  --size-touch:44px; --size-chart:192px; --size-chart-plot:152px; --size-chart-bar:44px;
+  /* Breakpoints: CSS can't read variables inside @media, so these document the two values the media queries use */
+  --breakpoint-report:560px; --breakpoint-md:860px; --breakpoint-lg:1100px;
+  /* ── Overlays on colour ── */
+  --overlay-on-primary:rgba(255,255,255,.14); --overlay-caption:rgba(24,24,27,.78); --ring-on-primary:#8fd0f0;
+  /* ── Elevation ── */
+  --scrim:rgba(24,24,27,.36); --shadow-xs:0 1px 2px 0 rgba(0,0,0,.05); --shadow-overlay:0 12px 40px rgba(24,24,27,.18);
+  /* ── Motion ── */
+  --duration-enter:280ms; --duration-exit:200ms; --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:var(--text-body);line-height:var(--text-body--line-height)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gut{padding-left:max(calc(var(--spacing) * 4),env(safe-area-inset-left,0px));padding-right:max(calc(var(--spacing) * 4),env(safe-area-inset-right,0px))}
+.inner{max-width:var(--container-page);margin:0 auto;padding-inline:calc(var(--spacing) * 4)}
+.muted{color:var(--muted-foreground)} .strong{font-weight:var(--font-weight-medium)} .hot{color:var(--destructive);font-weight:var(--font-weight-medium)} .reg{font-weight:var(--font-weight-normal)}
+.r{text-align:right} .c{text-align:center}
+
+/* ── shell ── */
+.side{display:none}
+.mainwrap{min-width:0}
+.top{background:var(--sidebar);border-bottom:var(--border-width) solid var(--border)}
+.top .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 6);padding-block:calc(var(--spacing) * 3)}
+.product{display:flex;align-items:center;gap:calc(var(--spacing) * 3)}
+.product h1,.side h1{margin:0;font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight);color:var(--primary-strong)}
+.topctx{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 4)}
+.logo{display:flex;align-items:center;gap:calc(var(--spacing) * 2);font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight);color:var(--primary-strong)}
+.iconbtn{display:inline-grid;place-items:center;flex:none;width:var(--size-control);height:var(--size-control);padding:0;border:0;border-radius:var(--radius);background:none;color:var(--secondary-foreground);text-decoration:none;cursor:pointer}
+.iconbtn:hover{background:var(--muted)}
+.iconbtn[disabled]{opacity:var(--opacity-disabled);cursor:not-allowed}
+
+/* ── fields ── */
+.field{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1);min-width:0}
+.label{font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.select,.input,.search input{height:var(--size-control);border:var(--border-width) solid var(--input);border-radius:var(--radius);background-color:var(--background);font-size:var(--text-sm);padding:0 calc(var(--spacing) * 3)}
+.field .select,.field .input{width:100%}
+.select{appearance:none;padding-right:calc(var(--spacing) * 8);cursor:pointer;background-repeat:no-repeat;background-position:right calc(var(--spacing) * 3) center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2366666f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.w-sm{width:var(--container-field-sm)}.w-md{width:var(--container-field-md)}.w-lg{width:var(--container-field-lg)}
+.search{position:relative;width:var(--container-field-lg);max-width:100%}
+.search input{width:100%;padding-left:calc(var(--spacing) * 8)}
+.search svg{position:absolute;left:calc(var(--spacing) * 3);top:calc((var(--size-control) - var(--size-icon-button)) / 2);color:var(--muted-foreground);pointer-events:none}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);height:var(--size-control);padding:0 calc(var(--spacing) * 3);border:var(--border-width) solid var(--input);border-radius:var(--radius);background:var(--background);color:var(--foreground);font-size:var(--text-sm);font-weight:var(--font-weight-medium);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--muted)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.btn.primary:hover{background:var(--primary-strong)}
+.btn[disabled]{opacity:var(--opacity-disabled);cursor:not-allowed}
+td .btn,.pager .btn{height:var(--size-compact);padding:0 calc(var(--spacing) * 2)}
+.link,.backlink{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1);min-height:var(--size-control-sm);padding:0;border:0;background:none;color:var(--primary);font-size:var(--text-sm);font-weight:var(--font-weight-medium);text-decoration:none;white-space:nowrap;cursor:pointer}
+.link:hover,.backlink:hover{text-decoration:underline;text-underline-offset:var(--underline-offset)}
+
+/* ── selection controls: tabs, filter tabs, range, toggles — one selected state ── */
+.tab,.utab,.range button{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2);height:var(--size-control);border-radius:var(--radius);font-size:var(--text-sm);font-weight:var(--font-weight-medium);white-space:nowrap;cursor:pointer}
+.tab{padding:0 calc(var(--spacing) * 4);color:var(--muted-foreground);text-decoration:none}
+.tab:hover{color:var(--foreground)}
+.tab[aria-current="page"]{background:var(--background);color:var(--primary);font-weight:var(--font-weight-semibold);box-shadow:var(--shadow-xs),0 0 0 var(--border-width) var(--border)}
+[data-active="solid"] .tab[aria-current="page"],[data-active="solid"] .side a[aria-current="page"],[data-active="solid"] .range button[aria-pressed="true"],[data-active="solid"] .top .toggle button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-xs)}
+.toggle{display:inline-flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.toggle button{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2);height:var(--size-control);padding:0 calc(var(--spacing) * 4);border:var(--border-width) solid var(--input);border-radius:var(--radius);background:var(--background);color:var(--foreground);font-size:var(--text-sm);font-weight:var(--font-weight-medium);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-foreground);color:var(--accent-foreground);font-weight:var(--font-weight-semibold)}
+/* ── segmented controls (Range, View): same track + raised selected item as the main tabs, compact size to line up with 36px fields ── */
+.range{display:inline-flex;gap:calc(var(--spacing) * 2)}
+.top .toggle{display:inline-flex;gap:0;padding:0;background:var(--muted);border-radius:var(--radius)}
+.range button{padding:0 calc(var(--spacing) * 4);border:var(--border-width) solid var(--input);background:var(--background);color:var(--foreground)}
+.range button:hover{background:var(--muted)}
+.range button[aria-pressed="true"]{background:var(--accent);border-color:var(--primary);color:var(--accent-foreground);font-weight:var(--font-weight-semibold)}
+.top .toggle button{height:var(--size-control);padding:0 calc(var(--spacing) * 3);border:0;background:none;color:var(--muted-foreground);font-weight:var(--font-weight-medium)}
+.top .toggle button:hover{color:var(--foreground)}
+.top .toggle button[aria-pressed="true"]{background:var(--background);color:var(--primary);font-weight:var(--font-weight-semibold);box-shadow:var(--shadow-xs),inset 0 0 0 var(--border-width) var(--input)}
+
+/* ── icons inside clickable controls: 20px (a11y minimum) ── */
+.btn svg,.tab svg,.iconbtn svg,.chev svg,.toggle button svg,.side nav a svg,.sortbtn svg{width:var(--size-icon-button);height:var(--size-icon-button);flex:none}
+.sortbtn svg{width:auto}
+/* tables are denser: icons inside table buttons and the pager use the inline size, sort arrows smaller */
+td .btn svg,td .chev svg,.pager .btn svg{width:var(--size-icon);height:var(--size-icon)}
+th .sortbtn svg{width:auto;height:var(--size-icon-sort)}
+/* tables: denser type than body */
+table{font-size:var(--text-table);line-height:var(--text-table--line-height)}
+table th,table .stack small,table .pair span{font-size:var(--text-table-secondary);line-height:var(--text-table-secondary--line-height)}
+
+/* ── in-page filter tabs: underline style (main page tabs keep the fill) ── */
+.utabs{display:flex;flex-wrap:wrap;gap:0}
+.utab{height:var(--size-header);padding:0 calc(var(--spacing) * 3);margin-bottom:calc(-1 * var(--border-width));border:0;border-bottom:var(--indicator-width) solid var(--border);border-radius:0;background:none;color:var(--muted-foreground)}
+.utab:hover{color:var(--foreground);border-bottom-color:var(--input)}
+.utab[aria-pressed="true"]{color:var(--primary);border-bottom-color:var(--primary);font-weight:var(--font-weight-semibold)}
+.utab b{font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-semibold);color:var(--muted-foreground)}
+.utab[aria-pressed="true"] b{color:var(--primary)}
+.toolbar:has(.utabs){align-items:flex-end;padding-bottom:0}
+.toolbar:has(.utabs)>:not(.utabs){padding-bottom:calc(var(--spacing) * 2)}
+td.toolcell{border-bottom:0}
+.findtop .toolbar{border-bottom:0}
+
+/* ── filters & nav rows ── */
+.filters{background:var(--sidebar);border-bottom:var(--border-width) solid var(--border)}
+.filters .inner{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3) calc(var(--spacing) * 4)}
+.navrow .inner{padding-block:calc(var(--spacing) * 4) 0}
+.tabs{display:inline-flex;max-width:100%;gap:calc(var(--spacing) * 1);padding:calc(var(--spacing) * 1);background:var(--muted);border-radius:var(--radius);overflow-x:auto;scrollbar-width:none}
+[data-nav="underline"] .tabs{display:flex;padding:0;background:none;border-radius:0;gap:calc(var(--spacing) * 6);border-bottom:var(--border-width) solid var(--border)}
+[data-nav="underline"] .tab{height:var(--size-header);padding:0;border-radius:0;border-bottom:var(--indicator-width) solid transparent}
+[data-nav="underline"] .tab:hover{background:none}
+[data-nav="underline"] .tab[aria-current="page"]{background:none;box-shadow:none;color:var(--primary);border-bottom-color:var(--primary)}
+[data-nav="side"] .shell{display:grid;grid-template-columns:var(--container-sidebar) minmax(0,1fr);min-height:100vh}
+[data-nav="side"] .side{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 4) calc(var(--spacing) * 3);padding-left:max(calc(var(--spacing) * 3),env(safe-area-inset-left,0px));border-right:var(--border-width) solid var(--sidebar-border);background:var(--sidebar)}
+[data-nav="side"] .navrow,[data-nav="side"] .product{display:none}
+.side .brandrow{display:flex;align-items:center;gap:calc(var(--spacing) * 2);padding:0 calc(var(--spacing) * 2)}
+.side h3{margin:0;padding:0 calc(var(--spacing) * 3);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.side nav{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2)}
+.side nav a{display:flex;align-items:center;gap:calc(var(--spacing) * 2);height:var(--size-control);padding:0 calc(var(--spacing) * 3);border-radius:var(--radius);color:var(--secondary-foreground);font-weight:var(--font-weight-medium);text-decoration:none}
+.side nav a:hover{background:var(--muted)}
+.side nav a[aria-current="page"]{background:var(--accent);color:var(--accent-foreground);font-weight:var(--font-weight-semibold)}
+
+/* ── page structure ── */
+.page{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding-block:calc(var(--spacing) * 5) calc(var(--spacing) * 12)}
+.page.full{max-width:var(--container-page-narrow);margin:0 auto;width:100%}
+section{min-width:0}
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 6)}
+.sechead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 6)}
+.pagehead.center{align-items:center}
+.sechead{margin-bottom:calc(var(--spacing) * 3)}
+.pagehead h2{margin:0;font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight)}
+.sechead h3,.dhead h2{margin:0;font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
+.sub{margin:calc(var(--spacing) * 1) 0 0;font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2)}
+.card{border:var(--border-width) solid var(--border);border-radius:var(--radius);background:var(--card);padding:calc(var(--spacing) * 6)}
+.card.flush{padding:0;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 6);padding:calc(var(--spacing) * 3) calc(var(--spacing) * 6);border-bottom:var(--border-width) solid var(--border)}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 4);font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.legend span{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2)}
+.dot{display:inline-block;width:var(--size-dot);height:var(--size-dot);border-radius:50%;flex:none}
+.c-critical{background:var(--chart-1)}.c-poor{background:var(--chart-2)}.c-fair{background:var(--chart-3)}.c-good{background:var(--chart-4)}.c-info{background:var(--chart-5)}
+hr.rule{border:0;border-top:var(--border-width) solid var(--border);margin:0}
+
+/* ── tables: sortable (interactive) columns are blue, the rest white ── */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:var(--container-table);font-variant-numeric:tabular-nums}
+th{height:var(--size-header);padding:0 calc(var(--spacing) * 4);text-align:left;white-space:nowrap;border-bottom:var(--border-width) solid var(--border);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+td{height:var(--size-row);padding:calc(var(--spacing) * 2) calc(var(--spacing) * 4);border-bottom:var(--border-width) solid var(--border);white-space:nowrap}
+.card th:first-child,.card td:first-child{padding-left:calc(var(--spacing) * 6)} .card th:last-child,.card td:last-child{padding-right:calc(var(--spacing) * 6)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--row-hover)}
+th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--foreground);font-weight:var(--font-weight-semibold)}
+
+
+tr.nohover:hover td{background:none}
+/* ── table styles (Tweaks → Table style) ── */
+[data-table="tinted"] table:not(.mtable) th,[data-table="striped"] table:not(.mtable) th,[data-table="grid"] table:not(.mtable) th{background:var(--muted)}
+[data-table="brand"] table:not(.mtable) th{background:var(--accent);color:var(--accent-foreground);font-weight:var(--font-weight-semibold)}
+[data-table="brand"] table:not(.mtable) th[aria-sort="ascending"],[data-table="brand"] table:not(.mtable) th[aria-sort="descending"]{color:var(--accent-foreground)}
+[data-table="dark"] table:not(.mtable) th{background:var(--primary-strong);color:var(--primary-foreground);font-weight:var(--font-weight-semibold)}
+[data-table="dark"] table:not(.mtable) th[aria-sort="ascending"],[data-table="dark"] table:not(.mtable) th[aria-sort="descending"]{color:var(--primary-foreground)}
+[data-table="dark"] table:not(.mtable) th :focus-visible{outline-color:var(--ring-on-primary)}
+[data-table="striped"] table:not(.mtable) td{border-bottom:0}
+[data-table="striped"] table:not(.mtable) tbody tr:nth-child(even):not(.pinned) td{background:var(--row-hover)}
+[data-table="striped"] table:not(.mtable) tbody tr:not(.pinned):not(.nohover):hover td{background:var(--accent)}
+[data-table="grid"] table:not(.mtable) th+th,[data-table="grid"] table:not(.mtable) td+td{border-left:var(--border-width) solid var(--border)}
+
+tr.pinned td{background:var(--accent)} tr.pinned td:first-child{box-shadow:inset var(--indicator-width) 0 0 var(--primary)}
+td.toolcell{height:auto;padding:0!important}
+.sortbtn{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1);min-height:var(--size-tag);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.stack{display:flex;flex-direction:column}
+.stack small{font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.cellrow{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 3)}
+.cond{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2)}
+.pair{display:grid;grid-template-columns:var(--container-count) auto;column-gap:calc(var(--spacing) * 2);align-items:baseline}
+.pair span{font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.mixcell{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2)}
+.mix{display:inline-flex;gap:calc(var(--spacing) * 0.5);width:calc(var(--spacing) * 24);height:calc(var(--spacing) * 4);border-radius:var(--radius-chart);overflow:hidden}
+.mixcell b{font-weight:var(--font-weight-semibold);min-width:calc(var(--spacing) * 6)}
+.stale{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);color:var(--foreground)}
+.stale::before{content:"";width:var(--size-dot);height:var(--size-dot);border-radius:50%;background:var(--destructive)}
+.datecell{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 3)}
+.mix i{display:block;height:100%}
+.rowlink{display:flex;color:inherit;text-decoration:none}
+.rowlink:hover .nm{text-decoration:underline;text-underline-offset:var(--underline-offset)}
+.chev{display:inline-grid;place-items:center;width:var(--size-compact);height:var(--size-compact);padding:0;border:0;border-radius:var(--radius);background:none;color:var(--muted-foreground);cursor:pointer}
+.chev:hover{background:var(--muted)}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 3) calc(var(--spacing) * 6);border-top:var(--border-width) solid var(--border);font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.pager .grp2{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2)}
+.pager .select{height:var(--size-compact)}
+.empty{padding:calc(var(--spacing) * 8) calc(var(--spacing) * 6);text-align:center;color:var(--muted-foreground)}
+
+/* ── tags & status (non-interactive, same 8px radius, tinted fill, no border) ── */
+.chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 2);height:var(--size-tag);padding:0 calc(var(--spacing) * 2);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-medium);white-space:nowrap}
+.sev-high,.r-critical{background:var(--tag-critical);color:var(--tag-critical-foreground)}
+.sev-elev,.r-poor{background:var(--tag-danger);color:var(--tag-danger-foreground)}
+.sev-mod,.r-fair{background:var(--tag-warning);color:var(--tag-warning-foreground)}
+.sev-low,.r-good{background:var(--tag-success);color:var(--tag-success-foreground)}
+.sev-info{background:var(--tag-neutral);color:var(--tag-neutral-foreground)}
+.rchip{display:inline-flex;align-items:center;height:var(--size-tag);padding:0 calc(var(--spacing) * 2);border-radius:var(--radius);font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-semibold)}
+.hist{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1)}
+.hist i{width:var(--size-dot);height:var(--size-dot);border-radius:50%;border:var(--border-width-strong) solid var(--chart-history-off);background:none}
+.hist i.on{background:var(--chart-history-on);border-color:var(--chart-history-on)}
+.hist svg{color:var(--muted-foreground)}
+
+/* ── bars & distributions ── */
+.bar{display:flex;gap:calc(var(--spacing) * 0.5);height:var(--size-bar);border-radius:var(--radius-chart);overflow:hidden}
+.bar span{display:grid;place-items:center;min-width:var(--size-bar);color:var(--primary-foreground);font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-semibold)}
+.bar.thin{height:var(--size-track)}
+.bar.thin span{min-width:0}
+.bar-meta{margin-top:calc(var(--spacing) * 1);font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.track{height:var(--size-track);border-radius:var(--radius-chart);background:var(--chart-track);overflow:hidden}
+.track i{display:block;height:100%;border-radius:var(--radius-chart);background:var(--chart-track-fill)}
+.trend{font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-semibold)}
+.trend.up{color:var(--success)}.trend.down{color:var(--destructive)}.trend.flat{color:var(--muted-foreground)}
+.dist{display:flex;flex-direction:column;gap:calc(var(--spacing) * 5)}
+.dist.compact{gap:calc(var(--spacing) * 3);padding-top:calc(var(--spacing) * 4);border-top:var(--border-width) solid var(--border)}
+.drow{display:grid;grid-template-columns:var(--container-label-xs) minmax(0,1fr) var(--container-label);gap:calc(var(--spacing) * 4);align-items:center}
+.drow.compact{grid-template-columns:var(--container-label-xs) minmax(0,1fr) var(--container-label-sm)}
+.drow > span:first-child{font-weight:var(--font-weight-medium)}
+.headline{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 5)}
+.headline .bar{flex:1 1 var(--container-tile)}
+
+/* ── finding types ── */
+.findtop .toolbar{padding:0 0 calc(var(--spacing) * 3)}
+.typesbox{padding-top:calc(var(--spacing) * 5)}
+.typehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(var(--spacing) * 1) calc(var(--spacing) * 3);margin-bottom:calc(var(--spacing) * 2);font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.typehead span:first-child{font-weight:var(--font-weight-semibold);color:var(--foreground)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--spacing) * 12)}
+.type{display:grid;grid-template-columns:var(--container-label) minmax(0,1fr) var(--container-count);gap:calc(var(--spacing) * 3);align-items:center;font-size:var(--text-small);line-height:var(--text-small--line-height);width:calc(100% + 2 * calc(var(--spacing) * 2));min-height:var(--size-control);padding:0 calc(var(--spacing) * 2);margin:0 calc(-1 * calc(var(--spacing) * 2));border:0;border-radius:var(--radius);background:none;text-align:left;cursor:pointer}
+.type:hover{background:var(--muted)}
+.type[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground)}
+.type b{text-align:right;font-weight:var(--font-weight-semibold)}
+
+/* ── overview ── */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.grid2>section{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 6);border:var(--border-width) solid var(--border);border-radius:var(--radius)}
+.grid2>section .sechead{margin-bottom:0}
+.bars{display:flex;align-items:flex-end;gap:calc(var(--spacing) * 3);height:var(--size-chart);border-bottom:var(--border-width) solid var(--border)}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:calc(var(--spacing) * 1);font-size:var(--text-xs);line-height:var(--text-xs--line-height);color:var(--muted-foreground)}
+.bcol i{display:block;width:100%;max-width:var(--size-chart-bar);border-radius:var(--radius-chart) var(--radius-chart) 0 0;background:var(--chart-bar-past)}
+.bcol.now i{background:var(--chart-bar-current)}
+.bcol.now span,.months .now{color:var(--foreground);font-weight:var(--font-weight-semibold)}
+.months{display:flex;gap:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * 2);font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.months span{flex:1;text-align:center}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.metric strong{display:block;font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold)}
+.metric span{font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.toplist{display:flex;flex-direction:column;gap:calc(var(--spacing) * 3)}
+.toprow{display:grid;grid-template-columns:var(--container-label) minmax(0,1fr) var(--container-count);gap:calc(var(--spacing) * 3);align-items:center;font-size:var(--text-small);line-height:var(--text-small--line-height)}
+.toprow b{text-align:right;font-weight:var(--font-weight-semibold)}
+.callout,.warn{display:flex;align-items:flex-start;gap:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 3) calc(var(--spacing) * 4);border-radius:var(--radius);font-size:var(--text-small);line-height:var(--text-small--line-height)}
+.callout{background:var(--muted);color:var(--secondary-foreground)}
+.warn{background:var(--tag-warning);color:var(--tag-warning-foreground)}
+.callout svg,.warn svg{flex:none}
+.mtable{min-width:0}
+.mtable th,.mtable td{padding-left:0!important;padding-right:0!important}
+.mtable td{height:auto;padding-block:calc(var(--spacing) * 3)}
+.mtable tbody tr:hover td{background:none}
+.big{font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold)}
+
+/* ── breadcrumbs ── */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2);margin:0;font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight)}
+.crumb a{color:var(--muted-foreground);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2)}
+.crumbs a{color:var(--primary);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs .chev{width:var(--size-control);height:var(--size-control);border:var(--border-width) solid var(--input)}
+
+/* ── report ── */
+.report{container-type:inline-size;border:var(--border-width) solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 4);padding:calc(var(--spacing) * 4) calc(var(--spacing) * 6);background:var(--primary-strong);color:var(--primary-foreground)}
+.rhead h3{margin:0;font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
+.rhead p{margin:0;color:var(--accent)}
+.ricon{display:grid;place-items:center;flex:none;width:var(--size-header);height:var(--size-header);border-radius:var(--radius);background:var(--overlay-on-primary)}
+.rmeta{display:flex;flex-direction:column;margin-left:auto;text-align:right;color:var(--accent)}
+.rbody{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding:calc(var(--spacing) * 6)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(var(--container-aside-min),var(--container-aside-max));gap:calc(var(--spacing) * 6) calc(var(--spacing) * 8)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:calc(var(--spacing) * 2) calc(var(--spacing) * 4);margin:0;align-content:start}
+.kv dt{color:var(--muted-foreground)}.kv dd{margin:0;font-weight:var(--font-weight-medium);overflow-wrap:anywhere}
+.kv .sp{margin-top:calc(var(--spacing) * 2)}
+.kv .z{color:var(--muted-foreground);font-weight:var(--font-weight-normal)}
+.rows{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2)}
+.rrow,.imp{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 3);height:var(--size-header);padding:0 calc(var(--spacing) * 3);border-radius:var(--radius);background:var(--muted);font-weight:var(--font-weight-medium)}
+.imp{color:var(--muted-foreground)}
+.imp b{display:inline-grid;place-items:center;min-width:var(--size-compact);height:var(--size-tag);padding:0 calc(var(--spacing) * 2);border-radius:var(--radius);background:var(--background);font-weight:var(--font-weight-semibold)}
+.imp.total{background:var(--accent);color:var(--primary-strong)}
+.imp.on.high{background:var(--tag-critical);color:var(--tag-critical-foreground)}
+.imp.on.elev{background:var(--tag-danger);color:var(--tag-danger-foreground)}
+.imp.on.mod{background:var(--tag-warning);color:var(--tag-warning-foreground)}
+.imp.on.low{background:var(--tag-success);color:var(--tag-success-foreground)}
+.imp.on.info{background:var(--tag-neutral);color:var(--tag-neutral-foreground)}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 4);margin:0;align-content:start}
+.checks dd{margin:0;text-align:right;font-weight:var(--font-weight-semibold)}
+.checks .z{color:var(--muted-foreground);font-weight:var(--font-weight-normal)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.photo{position:relative;margin:0;aspect-ratio:4/3;max-width:100%;border-radius:var(--radius);overflow:hidden}
+.photo figcaption{position:absolute;left:calc(var(--spacing) * 2);bottom:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 1) calc(var(--spacing) * 2);border-radius:var(--radius);background:var(--overlay-caption);color:var(--primary-foreground);font-size:var(--text-xs);line-height:var(--text-xs--line-height)}
+.ph1{background:linear-gradient(160deg,#9cc3a1,#4f7d56 55%,#8a7b62)}.ph2{background:linear-gradient(200deg,#c9d6cf,#6f8f72 50%,#a59c86)}.ph3{background:linear-gradient(180deg,#bcd8ee,#7fa6c4 40%,#4c7a4f 41%,#3d6640)}
+@container (max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rgrid>:last-child{grid-column:1/-1}}
+@container (max-width:560px){.rgrid,.photos{grid-template-columns:1fr}}
+
+/* ── full report mode ── */
+.reportsel{display:none;align-items:center;gap:calc(var(--spacing) * 2)}
+.reportsel .select{min-width:var(--container-field-lg)}
+.reportsel .chev{width:var(--size-control);height:var(--size-control);border:var(--border-width) solid var(--input)}
+[data-mode="report"] .reportsel{display:flex}
+[data-mode="report"] .topctx,[data-mode="report"] .filters,[data-mode="report"] .navrow{display:none}
+.pnote{font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+
+/* ── drawer ── */
+.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:var(--scrim)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:var(--z-drawer);width:min(var(--container-drawer),100vw);display:flex;flex-direction:column;background:var(--popover);box-shadow:var(--shadow-overlay)}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes drawer-out{from{transform:none}to{transform:translateX(100%)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+.drawer:not([hidden]){animation:drawer-in var(--duration-enter) var(--ease-out)}
+.scrim:not([hidden]){animation:fade-in var(--duration-enter) var(--ease-out)}
+.drawer.closing{animation:drawer-out var(--duration-exit) var(--ease-in) forwards}
+.scrim.closing{animation:fade-out var(--duration-exit) var(--ease-in) forwards}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 4);padding:calc(var(--spacing) * 3) calc(var(--spacing) * 6);padding-top:calc(calc(var(--spacing) * 3) + env(safe-area-inset-top,0px));padding-right:max(calc(var(--spacing) * 6),env(safe-area-inset-right,0px));border-bottom:var(--border-width) solid var(--border)}
+.dhead .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(var(--spacing) * 1) calc(var(--spacing) * 3);flex:1;min-width:0}
+.dbody{flex:1;overflow:auto;padding:calc(var(--spacing) * 6);padding-right:max(calc(var(--spacing) * 6),env(safe-area-inset-right,0px));padding-bottom:calc(calc(var(--spacing) * 6) + env(safe-area-inset-bottom,0px))}
+
+/* ── compare bar ── */
+.verbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 2);background:var(--foreground);color:var(--primary-foreground);font-size:var(--text-sm)}
+.verbar .toggle button{height:var(--size-control-sm);border-color:transparent;background:var(--overlay-on-primary);color:var(--border)}
+.verbar .toggle button[aria-pressed="true"]{background:var(--background);border-color:var(--background);color:var(--foreground)}
+.verbar :focus-visible{outline-color:var(--ring-on-primary)}
+
+/* ── tweaks ── */
+.tweakbtn{position:fixed;z-index:var(--z-tweaks);right:calc(calc(var(--spacing) * 4) + env(safe-area-inset-right,0px));bottom:calc(calc(var(--spacing) * 4) + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow-overlay)}
+.tweaks{position:fixed;z-index:var(--z-tweaks);right:calc(calc(var(--spacing) * 4) + env(safe-area-inset-right,0px));bottom:calc(calc(var(--spacing) * 12) + calc(var(--spacing) * 4) + env(safe-area-inset-bottom,0px));width:min(var(--container-popover),calc(100vw - calc(var(--spacing) * 8)));max-height:calc(100vh - calc(var(--spacing) * 12) * 2);overflow:auto;display:flex;flex-direction:column;gap:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 4);background:var(--popover);border:var(--border-width) solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-overlay)}
+.tweaks h2{margin:0;font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
+.tweaks fieldset{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);margin:0;padding:0;border:0}
+.tweaks legend{padding:0;margin-bottom:calc(var(--spacing) * 2);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.opts{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.opt{height:var(--size-control-sm);padding:0 calc(var(--spacing) * 3);border:var(--border-width) solid var(--input);border-radius:var(--radius);background:var(--background);font-size:var(--text-xs);font-weight:var(--font-weight-medium);cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-foreground);color:var(--accent-foreground)}
+
+/* ── tokens view ── */
+.tokpage{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding-block:calc(var(--spacing) * 6) calc(var(--spacing) * 12)}
+.tokgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--container-tile),1fr));gap:calc(var(--spacing) * 2) calc(var(--spacing) * 6)}
+.tokrow{display:grid;grid-template-columns:var(--size-header) minmax(0,1fr);align-items:center;gap:calc(var(--spacing) * 3);min-height:var(--size-row)}
+.tokrow code,.toktype code{font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tokswatch{width:var(--size-header);height:var(--size-header);border-radius:var(--radius);border:var(--border-width) solid var(--border)}
+.tokbar{height:var(--size-tag);border-radius:var(--radius);background:var(--primary)}
+.toktype{display:grid;grid-template-columns:minmax(0,1fr) var(--container-field-lg);align-items:baseline;gap:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);border-bottom:var(--border-width) solid var(--border)}
+.tokpage .card h3{margin:0 0 calc(var(--spacing) * 4);font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  [data-nav="side"] .shell{grid-template-columns:1fr}
+  [data-nav="side"] .side{border-right:0;border-bottom:var(--border-width) solid var(--border)}
+  [data-nav="side"] .side nav{flex-direction:row;overflow-x:auto}
+  .w-sm,.w-md,.w-lg{width:100%}.filters .field{flex:1 1 var(--container-field-sm)}
+  .kpis,.metrics,.types{grid-template-columns:1fr}
+  .type,.toprow{grid-template-columns:var(--container-label-sm) minmax(0,1fr) var(--container-count)}
+  .drow,.drow.compact{grid-template-columns:1fr;gap:calc(var(--spacing) * 1)}.drow .r{text-align:left}
+  .toktype{grid-template-columns:1fr}
+}
+@media (pointer:coarse){.btn,.tab,.utab,.select,.input,.search input,.range button,.toggle button,.iconbtn,.chev,.type,.opt{min-height:var(--size-touch)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── KPI card: icon left, label over a large number, trend beside the number, short link at the right of the number row ── */
+.kpi{display:flex;align-items:center;gap:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 6);border:var(--border-width) solid var(--border);border-radius:var(--radius);background:var(--card)}
+.kpiicon{display:grid;place-items:center;flex:none;width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12);border-radius:50%;background:var(--primary);color:var(--primary-foreground)}
+.kpiicon svg{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}
+.kpibody{flex:1;min-width:0}
+.kpi p{margin:0;font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.kpival{display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--spacing) * 3)}
+.kpi strong{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight)}
+.kpinote{font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--muted-foreground)}
+.kpitrend{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--destructive)}
+.kpitrend i{display:grid;place-items:center;width:var(--size-icon-button);height:var(--size-icon-button);border-radius:50%;background:var(--tag-danger)}
+.kpitrend svg{width:var(--size-icon-sort);height:var(--size-icon-sort)}
+.kpihead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 2)}
+.kpihead .link{min-height:var(--size-tag)}
+
+
+/* ══ Personality options (Tweaks → Theme). Space-separated so they combine ══ */
+.hello,.insight{display:none}
+/* 1 · Hello: greeting + date replaces the generic page title on the overview */
+[data-look~="hello"] .pagehead.ov .std{display:none}
+[data-look~="hello"] .hello{display:block}
+.hello .eyebrow{margin:0 0 calc(var(--spacing) * 1);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--primary)}
+/* Trend pills (standard): changes shown as tinted pills */
+.kpitrend{padding:calc(var(--spacing) * 0.5) calc(var(--spacing) * 2) calc(var(--spacing) * 0.5) calc(var(--spacing) * 1);border-radius:var(--radius);background:var(--tag-danger);color:var(--tag-danger-foreground)}
+.kpitrend i{background:none;width:auto}
+.trend{display:inline-flex;align-items:center;padding:calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);border-radius:var(--radius)}
+.trend.up{background:var(--tag-success);color:var(--tag-success-foreground)}
+.trend.down{background:var(--tag-danger);color:var(--tag-danger-foreground)}
+.trend.flat{background:var(--tag-neutral);color:var(--tag-neutral-foreground)}
+/* 4 · Insight banner: one soft-coloured card that says what to act on */
+[data-look~="banner"] .insight{display:flex}
+.insight{align-items:center;gap:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 4) calc(var(--spacing) * 6);border-radius:var(--radius);background:var(--accent)}
+.insight .drop{flex:none;width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10);color:var(--color-cyan-700)}
+.insight .txt{flex:1;min-width:0}
+.insight b{display:block;font-weight:var(--font-weight-semibold)}
+.insight span{font-size:var(--text-small);line-height:var(--text-small--line-height);color:var(--secondary-foreground)}
+
+
+/* ── selected state options (Tweaks → Active state), one look for tabs, View toggle and Range ── */
+[data-active="lightstroke"] .tab[aria-current="page"],[data-active="lightstroke"] .range button[aria-pressed="true"],[data-active="lightstroke"] .top .toggle button[aria-pressed="true"],[data-active="lightstroke"] .side a[aria-current="page"]{background:var(--accent);color:var(--accent-foreground);border-color:var(--primary);box-shadow:inset 0 0 0 var(--border-width) var(--primary)}
+[data-active="light"] .tab[aria-current="page"],[data-active="light"] .range button[aria-pressed="true"],[data-active="light"] .top .toggle button[aria-pressed="true"],[data-active="light"] .side a[aria-current="page"]{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent);box-shadow:none}
+[data-active="outline"] .tab[aria-current="page"],[data-active="outline"] .range button[aria-pressed="true"],[data-active="outline"] .top .toggle button[aria-pressed="true"],[data-active="outline"] .side a[aria-current="page"]{background:var(--background);color:var(--primary);border-color:var(--primary);box-shadow:inset 0 0 0 var(--border-width) var(--primary)}
+[data-active="lightstroke"] .range button[aria-pressed="true"],[data-active="outline"] .range button[aria-pressed="true"]{box-shadow:none}
+
+/* ══ Quiet: neutral interface, HydroPoint blue only where it means something ══ */
+/* 1 · selected states are neutral: dark text on a white raised chip */
+html[data-look~="quiet"]:not([data-look~="ramp"]) .tabs .tab[aria-current="page"],html[data-look~="quiet"]:not([data-look~="ramp"]) .top .toggle button[aria-pressed="true"],html[data-look~="quiet"]:not([data-look~="ramp"]) .side nav a[aria-current="page"]{background:var(--background);color:var(--foreground);border-color:var(--border);box-shadow:var(--shadow-xs),inset 0 0 0 var(--border-width) var(--border)}
+html[data-look~="quiet"]:not([data-look~="ramp"]) .filters .range button[aria-pressed="true"]{background:var(--muted);color:var(--foreground);border-color:var(--input);box-shadow:none}
+html[data-look~="quiet"]:not([data-look~="ramp"]) .utabs .utab[aria-pressed="true"],html[data-look~="quiet"]:not([data-look~="ramp"]) .utabs .utab[aria-pressed="true"] b{color:var(--foreground);border-bottom-color:var(--foreground)}
+html[data-look~="quiet"]:not([data-look~="ramp"]) .tabs .tab[aria-current="page"] svg{color:var(--foreground)}
+/* 2 · quiet KPI icons: the number is the hero */
+html[data-look~="quiet"] .kpiicon{background:var(--muted);color:var(--secondary-foreground)}
+html[data-look~="quiet"] .kpi strong{font-weight:var(--font-weight-medium)}
+/* 3 · charts: grey by default, blue only for what matters (this month, the top finding) */
+html[data-look~="quiet"] .bcol i{background:var(--input)}
+html[data-look~="quiet"] .bcol.now i{background:var(--primary)}
+html[data-look~="quiet"] .track i{background:var(--input)}
+html[data-look~="quiet"] .toplist .toprow:first-child .track i,html[data-look~="quiet"] .type[aria-pressed="true"] .track i{background:var(--primary)}
+
+/* ══ Colour options on top of Quiet ══ */
+/* 1 · Blue-grey: every grey picks up a brand undertone */
+html[data-look~="quiet"][data-look~="slate"] .bcol i,html[data-look~="quiet"][data-look~="slate"] .track i{background:var(--chart-bar-past)}
+html[data-look~="quiet"][data-look~="slate"] .bcol.now i,html[data-look~="quiet"][data-look~="slate"] .toplist .toprow:first-child .track i{background:var(--primary)}
+html[data-look~="quiet"][data-look~="slate"] .kpiicon{background:var(--accent);color:var(--color-slate-600)}
+html[data-look~="quiet"][data-look~="slate"] .tabs,html[data-look~="quiet"][data-look~="slate"] .top .toggle{background:var(--color-blue-25);box-shadow:inset 0 0 0 var(--border-width) var(--accent)}
+html[data-look~="quiet"][data-look~="slate"] .tabs .tab[aria-current="page"],html[data-look~="quiet"][data-look~="slate"] .top .toggle button[aria-pressed="true"]{color:var(--primary)}
+html[data-look~="quiet"][data-look~="slate"] .filters .range button[aria-pressed="true"]{background:var(--accent);color:var(--primary);border-color:var(--color-blue-100)}
+/* 2 · Sky accent: a brighter, lighter brand blue marks what matters */
+html[data-look~="quiet"][data-look~="sky"] .bcol.now i,html[data-look~="quiet"][data-look~="sky"] .toplist .toprow:first-child .track i,html[data-look~="quiet"][data-look~="sky"] .type[aria-pressed="true"] .track i{background:var(--color-sky-500)}
+html[data-look~="quiet"][data-look~="sky"] .kpiicon{background:var(--accent);color:var(--color-sky-600)}
+html[data-look~="quiet"][data-look~="sky"] .tabs .tab[aria-current="page"],html[data-look~="quiet"][data-look~="sky"] .top .toggle button[aria-pressed="true"]{color:var(--color-sky-600);box-shadow:var(--shadow-xs),inset 0 0 0 var(--border-width) var(--color-blue-100),inset 0 calc(-1 * var(--indicator-width)) 0 var(--color-sky-500)}
+html[data-look~="quiet"][data-look~="sky"] .filters .range button[aria-pressed="true"]{background:var(--accent);color:var(--color-sky-600);border-color:var(--color-sky-500)}
+/* 3 · Blue ramp: charts in tints of brand blue, darker = bigger */
+html[data-look~="quiet"][data-look~="ramp"] .track i{background:color-mix(in srgb,var(--color-blue-700) calc(var(--v,1) * 100%),var(--color-blue-400))}
+html[data-look~="quiet"][data-look~="ramp"] .bcol i{background:var(--chart-bar-past)}
+html[data-look~="quiet"][data-look~="ramp"] .bcol.now i{background:var(--primary)}
+html[data-look~="quiet"][data-look~="ramp"] .kpiicon{background:var(--accent);color:var(--primary)}
+/* 4 · Brand frame: header, filters and tab track carry a pale brand blue; content stays neutral */
+html[data-look~="quiet"][data-look~="frame"] .top,html[data-look~="quiet"][data-look~="frame"] .filters{background:var(--color-blue-25);border-bottom-color:var(--color-blue-100)}
+html[data-look~="quiet"][data-look~="frame"] .tabs,html[data-look~="quiet"][data-look~="frame"] .top .toggle{background:var(--accent)}
+html[data-look~="quiet"][data-look~="frame"] .tabs .tab[aria-current="page"],html[data-look~="quiet"][data-look~="frame"] .top .toggle button[aria-pressed="true"]{color:var(--primary)}
+html[data-look~="quiet"][data-look~="frame"] .filters .range button[aria-pressed="true"]{background:var(--accent);color:var(--primary);border-color:var(--primary)}
+html[data-look~="quiet"][data-look~="frame"] .bcol.now i,html[data-look~="quiet"][data-look~="frame"] .toplist .toprow:first-child .track i{background:var(--primary)}
+/* 5 · Navy + aqua: a water-like second brand colour for highlights */
+html[data-look~="quiet"][data-look~="aqua"] .bcol.now i,html[data-look~="quiet"][data-look~="aqua"] .toplist .toprow:first-child .track i,html[data-look~="quiet"][data-look~="aqua"] .type[aria-pressed="true"] .track i{background:var(--color-aqua-600)}
+html[data-look~="quiet"][data-look~="aqua"] .kpiicon{background:var(--color-aqua-50);color:var(--color-aqua-600)}
+html[data-look~="quiet"][data-look~="aqua"] .tabs .tab[aria-current="page"],html[data-look~="quiet"][data-look~="aqua"] .top .toggle button[aria-pressed="true"]{color:var(--primary-strong);box-shadow:var(--shadow-xs),inset 0 0 0 var(--border-width) var(--border),inset 0 calc(-1 * var(--indicator-width)) 0 var(--color-aqua-600)}
+html[data-look~="quiet"][data-look~="aqua"] .filters .range button[aria-pressed="true"]{background:var(--color-aqua-50);color:var(--primary-strong);border-color:var(--color-aqua-600)}
+
+
+/* Highlight colour (Tweaks): Sky splits the jobs — navy for the interface, sky for data highlights */
+html[data-look~="quiet"][data-look~="ramp"][data-hl="sky"] .bcol.now i{background:var(--color-sky-500)}
+html[data-look~="quiet"][data-look~="ramp"][data-hl="sky"] .track i{background:color-mix(in srgb,var(--color-sky-600) calc(var(--v,1) * 100%),var(--color-blue-400))}
+html[data-look~="quiet"][data-look~="ramp"][data-hl="sky"] .kpiicon{color:var(--color-sky-600)}
+
+/* ══ Secondary-blue accents (Tweaks → Accents). Navy stays the main colour; sky supports it ══ */
+/* 1 · Two-tone charts: past months in a lighter brand blue, this month in navy */
+html[data-acc~="charts"][data-look] .bcol i{background:var(--color-blue-400)}
+html[data-acc~="charts"][data-look] .bcol.now i{background:var(--primary)}
+/* 2 · Sky interactions: hover, focus and selected edges use the lighter blue */
+html[data-acc~="interact"] tbody tr:not(.pinned):not(.nohover):hover td{background:var(--accent)}
+html[data-acc~="interact"] .type:hover{background:var(--accent)}
+html[data-acc~="interact"] :focus-visible{outline-color:var(--color-sky-500)}
+html[data-acc~="interact"][data-active="lightstroke"] .tab[aria-current="page"],html[data-acc~="interact"][data-active="lightstroke"] .range button[aria-pressed="true"],html[data-acc~="interact"][data-active="lightstroke"] .top .toggle button[aria-pressed="true"]{border-color:var(--color-sky-500);box-shadow:inset 0 0 0 var(--border-width) var(--color-sky-500)}
+html[data-acc~="interact"][data-active="lightstroke"] .range button[aria-pressed="true"]{box-shadow:none}
+html[data-acc~="interact"] .utabs .utab[aria-pressed="true"]{border-bottom-color:var(--color-sky-500)}
+/* 3 · Sky in content: info callouts, KPI icons and the greeting date */
+html[data-acc~="content"] .callout{background:var(--accent);color:var(--secondary-foreground)}
+html[data-acc~="content"] .callout svg{color:var(--color-sky-600)}
+html[data-acc~="content"][data-look] .kpiicon{color:var(--color-sky-600)}
+html[data-acc~="content"] .hello .eyebrow{color:var(--color-sky-600)}
+/* 4 · Brand marks: the HydroPoint spark and a short sky rule under page titles */
+html[data-acc~="marks"] .top .logo path{fill:var(--color-sky-500)}
+html[data-acc~="marks"] .pagehead h2::after{content:"";display:block;width:calc(var(--spacing) * 8);height:var(--indicator-width);margin-top:calc(var(--spacing) * 2);border-radius:var(--radius-chart);background:var(--color-sky-500)}
+
+/* Secondary hover: a light brand tint so hover is obvious (fill + blue text, blue edge on outlined buttons) */
+.btn:not(.primary):hover,.filters .range button:not([aria-pressed="true"]):hover,.top .toggle button:not([aria-pressed="true"]):hover{background:var(--accent);color:var(--primary);border-color:var(--color-blue-400)}
+.tabs .tab:not([aria-current="page"]):hover,.top .toggle button:not([aria-pressed="true"]):hover,.iconbtn:hover,.chev:hover{background:var(--accent);color:var(--primary);box-shadow:inset 0 0 0 var(--border-width) var(--color-blue-400)}
+
+/* ── Design system · components page ── */
+.cmpnav{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.cmpnav-a{display:inline-flex;align-items:center;min-height:var(--size-control-sm);padding:0 calc(var(--spacing) * 3);border:var(--border-width) solid var(--input);border-radius:var(--radius);color:var(--foreground);font-size:var(--text-small);text-decoration:none}
+.cmpnav-a:hover{background:var(--accent);color:var(--primary);border-color:var(--color-blue-400)}
+.cmp{display:flex;flex-direction:column;gap:calc(var(--spacing) * 5);padding:calc(var(--spacing) * 6);border:var(--border-width) solid var(--border);border-radius:var(--radius);background:var(--card);scroll-margin-top:calc(var(--spacing) * 6)}
+.cmp-head h3{margin:0;font-size:var(--text-xl);line-height:var(--text-xl--line-height);font-weight:var(--font-weight-semibold)}
+.cmp-head .sub{margin:calc(var(--spacing) * 1) 0 0;max-width:80ch}
+.cmp-specs{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 6) calc(var(--spacing) * 8);align-items:flex-start}
+.spec-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--spacing) * 6);flex:1 1 100%}
+.rowlbl{flex:0 0 calc(var(--spacing) * 28);padding-top:calc(var(--spacing) * 2);font-size:var(--text-small);line-height:var(--text-small--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground)}
+.spec{margin:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);min-width:0}
+.spec.wide{flex:1 1 100%}
+.spec.half{flex:1 1 calc(50% - calc(var(--spacing) * 8));min-width:min(100%,calc(var(--spacing) * 96))}
+.spec.kpiw{flex:1 1 calc(var(--spacing) * 72);max-width:calc(var(--spacing) * 96)}
+.spec-stage{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing) * 2);min-width:0}
+.spec.wide .spec-stage,.spec.half .spec-stage,.spec.kpiw .spec-stage{display:block}
+.spec figcaption{font-size:var(--text-xs);line-height:var(--text-xs--line-height);color:var(--muted-foreground)}
+.cmp-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--spacing) * 1) calc(var(--spacing) * 4);margin:0;padding-top:calc(var(--spacing) * 4);border-top:var(--border-width) solid var(--border);font-size:var(--text-small);line-height:var(--text-small--line-height)}
+.cmp-meta dt{color:var(--muted-foreground);font-weight:var(--font-weight-medium)}
+.cmp-meta dd{margin:0;color:var(--secondary-foreground)}
+.cmp-meta code{font-size:var(--text-xs)}
+.dsctx{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.grid2.dsone{grid-template-columns:minmax(0,1fr)}
+.dsph{padding:calc(var(--spacing) * 6);border:var(--border-width) dashed var(--input);border-radius:var(--radius);color:var(--muted-foreground);text-align:center;font-size:var(--text-small)}
+.dsmini{width:auto}.dsmini td{padding:0;border:0}
+.dstok{padding-top:calc(var(--spacing) * 6);border-top:var(--border-width) solid var(--border)}
+</style>
+
+<div id="final"></div>
+<script>
+/* ---------- shared data and helpers (used by Original and Final) ---------- */const ICON={
+  overview:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  surveys:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
+  findings:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><rect x="3" y="4" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="3" y="16" width="4" height="4" rx="1"/></svg>',
+  maintainers:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/></svg>',
+  landscape:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M4 20L14 10"/></svg>',
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  sort:'<svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M4 0L8 4.5H0zM4 12L0 7.5h8z" fill="currentColor"/></svg>',
+  up:'<svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M4 0L8 4.5H0z" fill="currentColor"/><path d="M4 12L0 7.5h8z" fill="currentColor" opacity=".3"/></svg>',
+  down:'<svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M4 0L8 4.5H0z" fill="currentColor" opacity=".3"/><path d="M4 12L0 7.5h8z" fill="currentColor"/></svg>',
+  right:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  left:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>'
+};
+const TABS=[['overview','Portfolio Overview','Health of every site in the portfolio for the selected period'],['surveys','Survey Tracker','Survey progress and history for each site'],['findings','Findings','Every reported finding, by type, severity and status'],['maintainers','Maintainer Insights','Findings volume, response speed and completion by maintainer'],['landscape','Landscape Condition','Most recent condition per surveyed site, vs. prior YTD period']];
+const COND={Critical:'critical',Poor:'poor',Fair:'fair',Good:'good'};
+const STATUS={'In progress':'--status-in-progress','Not started':'--status-not-started','Paused':'--status-paused','Completed':'--status-completed'};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const chip=s=>`<span class="chip"><i class="dot" style="background:var(${STATUS[s]})"></i>${s}</span>`;
+const condCell=c=>`<span class="cond"><i class="dot c-${COND[c]}"></i>${c}</span>`;
+const pager=(label,pages)=>`<div class="pager"><div class="grp2"><span>Showing 1–25 of ${label}</span><label class="sr-only" for="pp-${slug(label)}">Rows per page</label><select class="select" id="pp-${slug(label)}"><option>25 per page</option><option>50 per page</option><option>100 per page</option></select><span>Page 1 of ${pages}</span></div><div class="grp2"><button class="btn" type="button">${ICON.left}Back</button><button class="btn" type="button">Next${ICON.right}</button></div></div>`;
+const searchBox=(id,ph,val='')=>`<div class="search"><label class="sr-only" for="${id}">${ph}</label>${ICON.search}<input id="${id}" type="search" placeholder="${ph}" value="${val}"></div>`;
+const head=(key,extra='')=>{const t=TABS.find(x=>x[0]===key);return `<div class="pagehead"><div><h2>${t[1]}</h2><p class="sub">${t[2]}</p></div>${extra}</div>`};
+
+/* ---------- sample data (from the Figma frames) ---------- */
+const LAND_DIST=[
+  {k:'Overall',c:[8,28,31,62],t:['up','▲ +4 pts vs last period']},
+  {k:'Shrub',c:[4,8,12,82],t:['flat','— flat vs last period']},
+  {k:'Tree',c:[13,12,26,40],t:['down','▼ −3 pts vs last period']},
+  {k:'Turf',c:[20,15,24,28],t:['down','▼ −7 pts vs last period']}
+];
+const SEV_NAMES=['High impact','Elevated','Moderate','Low','Informational'],SEV_CLS=['critical','poor','fair','good','info'];
+function mixCell(f,k){
+  const w=[[2,3,4,1,0],[1,2,2,4,1],[3,2,1,2,1],[1,1,3,3,2],[2,4,2,1,1],[1,3,2,3,1]][k%6],t=w.reduce((a,b)=>a+b,0);
+  const c=w.map(x=>Math.round(x/t*f));c[3]+=f-c.reduce((a,b)=>a+b,0);
+  return `<span class="mixcell"><span class="mix" role="img" aria-label="${c.map((n,i)=>`${SEV_NAMES[i]} ${n}`).join(', ')}">${c.map((n,i)=>n?`<i class="c-${SEV_CLS[i]}" style="flex:${n}"></i>`:'').join('')}</span><b>${f}</b></span>`;
+}
+const LAND_ROWS=[
+  {site:'Pinecrest Retail Center 4',loc:'Napa, CA',m:'Sierra Grounds Co.',sv:'9/12',o:'Good',s:'Poor',t:'Good',u:'Good',f:24,last:'11/06/2025',stale:true},
+  {site:'Northgate Business Park 5',loc:'Salem, OR',m:'Desert Bloom Services',sv:'15/18',o:'Fair',s:'Good',t:'Poor',u:'Critical',f:24,last:'11/06/2025'},
+  {site:'Riverbend Industrial 3',loc:'Denver, CO',m:'Tierra Verde Landscaping',sv:'20/20',o:'Critical',s:'Good',t:'Fair',u:'Good',f:24,last:'11/06/2025',stale:true},
+  {site:'Meadowbrook Square',loc:'Austin, TX',m:'Tierra Verde Landscaping',sv:'11/12',o:'Good',s:'Critical',t:'Good',u:'Fair',f:24,last:'11/06/2025'}
+];
+const LAND_ROWS_F=[{"site": "Sandstone Medical Center", "loc": "Albuquerque, NM", "m": "Alta Mesa Landscape Group", "sv": "7/8", "o": "Fair", "s": "Poor", "t": "Poor", "u": "Fair", "f": 7, "fx": [1, 1, 2, 3, 0], "last": "08/16/2026", "stale": false}, {"site": "Silver Lake Distribution Center", "loc": "Salt Lake City, UT", "m": "Del Rio Landscape Maintenance", "sv": "0/20", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Harbor View Offices", "loc": "Portland, OR", "m": "Desert Bloom Services", "sv": "15/16", "o": "Good", "s": "Poor", "t": "Fair", "u": "Poor", "f": 25, "fx": [7, 13, 1, 0, 4], "last": "04/17/2026", "stale": false}, {"site": "Mission Hills Marketplace", "loc": "Fresno, CA", "m": "Sierra Grounds Co.", "sv": "0/10", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Harvest Moon Plaza", "loc": "Boise, ID", "m": "Coastal Green Partners", "sv": "10/12", "o": "Good", "s": "Good", "t": "Poor", "u": "Poor", "f": 47, "fx": [4, 29, 11, 1, 2], "last": "05/03/2026", "stale": false}, {"site": "Redwood Terrace", "loc": "San Diego, CA", "m": "Coastal Green Partners", "sv": "0/18", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Brookside Commons", "loc": "Albuquerque, NM", "m": "Tierra Verde Landscaping", "sv": "0/10", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Copper Ridge Commerce Center", "loc": "Boise, ID", "m": "Copper Creek Irrigation", "sv": "10/10", "o": "Good", "s": "Poor", "t": "Good", "u": "Good", "f": 34, "fx": [8, 1, 17, 8, 0], "last": "08/07/2026", "stale": false}, {"site": "Ironwood Industrial", "loc": "Las Vegas, NV", "m": "Coastal Green Partners", "sv": "21/24", "o": "Good", "s": "Good", "t": "Fair", "u": "Poor", "f": 33, "fx": [0, 4, 9, 17, 3], "last": "05/13/2026", "stale": false}, {"site": "Lakeshore Medical Plaza", "loc": "Denver, CO", "m": "Alta Mesa Landscape Group", "sv": "0/16", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Rolling Hills Retail", "loc": "Fort Collins, CO", "m": "Copper Creek Irrigation", "sv": "8/14", "o": "Critical", "s": "Critical", "t": "Good", "u": "Fair", "f": 20, "fx": [2, 0, 5, 10, 3], "last": "05/02/2026", "stale": false}, {"site": "Highland Park Retail", "loc": "Boise, ID", "m": "Desert Bloom Services", "sv": "14/16", "o": "Fair", "s": "Poor", "t": "Fair", "u": "Critical", "f": 25, "fx": [4, 4, 7, 7, 3], "last": "07/05/2026", "stale": false}, {"site": "Bridgewater Office Park", "loc": "Sacramento, CA", "m": "Copper Creek Irrigation", "sv": "14/14", "o": "Good", "s": "Poor", "t": "Fair", "u": "Good", "f": 4, "fx": [1, 1, 0, 2, 0], "last": "08/12/2026", "stale": false}, {"site": "Westfield Crossing", "loc": "Salt Lake City, UT", "m": "Del Rio Landscape Maintenance", "sv": "4/10", "o": "Fair", "s": "Good", "t": "Good", "u": "Fair", "f": 48, "fx": [6, 17, 1, 21, 3], "last": "09/16/2025", "stale": true}, {"site": "Tamarack Village", "loc": "Phoenix, AZ", "m": "Alta Mesa Landscape Group", "sv": "29/32", "o": "Fair", "s": "Good", "t": "Poor", "u": "Critical", "f": 44, "fx": [1, 11, 3, 27, 2], "last": "04/01/2026", "stale": false}, {"site": "Granite Peak Offices", "loc": "Austin, TX", "m": "Sierra Grounds Co.", "sv": "21/24", "o": "Fair", "s": "Poor", "t": "Good", "u": "Good", "f": 33, "fx": [6, 2, 0, 21, 4], "last": "04/23/2026", "stale": false}, {"site": "Coral Bay Condominiums", "loc": "Salt Lake City, UT", "m": "Tierra Verde Landscaping", "sv": "27/28", "o": "Fair", "s": "Critical", "t": "Poor", "u": "Critical", "f": 28, "fx": [4, 5, 4, 14, 1], "last": "07/28/2026", "stale": false}, {"site": "Golden Gate Distribution", "loc": "Portland, OR", "m": "Copper Creek Irrigation", "sv": "13/18", "o": "Fair", "s": "Good", "t": "Poor", "u": "Good", "f": 23, "fx": [2, 3, 5, 13, 0], "last": "09/09/2025", "stale": true}, {"site": "Aspen Glen Business Park", "loc": "Salem, OR", "m": "Coastal Green Partners", "sv": "7/12", "o": "Critical", "s": "Fair", "t": "Poor", "u": "Good", "f": 23, "fx": [2, 10, 4, 7, 0], "last": "06/03/2026", "stale": false}, {"site": "Sierra Vista Commons", "loc": "Reno, NV", "m": "Tierra Verde Landscaping", "sv": "26/28", "o": "Good", "s": "Critical", "t": "Good", "u": "Poor", "f": 9, "fx": [0, 1, 4, 2, 2], "last": "06/28/2026", "stale": false}, {"site": "Maple Grove Townhomes", "loc": "Reno, NV", "m": "Tierra Verde Landscaping", "sv": "8/8", "o": "Critical", "s": "Good", "t": "Poor", "u": "Critical", "f": 8, "fx": [1, 1, 1, 4, 1], "last": "08/10/2026", "stale": false}, {"site": "Stonebridge Plaza", "loc": "San Diego, CA", "m": "Copper Creek Irrigation", "sv": "26/28", "o": "Good", "s": "Good", "t": "Good", "u": "Good", "f": 46, "fx": [15, 16, 3, 2, 10], "last": "03/13/2026", "stale": false}, {"site": "Oak Hollow Corporate Campus", "loc": "Napa, CA", "m": "Desert Bloom Services", "sv": "5/8", "o": "Fair", "s": "Good", "t": "Fair", "u": "Fair", "f": 10, "fx": [2, 0, 3, 5, 0], "last": "04/23/2026", "stale": false}, {"site": "Eagle Point Industrial", "loc": "Phoenix, AZ", "m": "Del Rio Landscape Maintenance", "sv": "29/32", "o": "Good", "s": "Good", "t": "Fair", "u": "Good", "f": 12, "fx": [0, 3, 4, 3, 2], "last": "07/05/2026", "stale": false}, {"site": "Cedar Bluff Senior Living", "loc": "Napa, CA", "m": "Del Rio Landscape Maintenance", "sv": "12/16", "o": "Fair", "s": "Good", "t": "Good", "u": "Fair", "f": 30, "fx": [6, 12, 5, 1, 6], "last": "08/05/2026", "stale": false}, {"site": "Laurel Springs HOA", "loc": "Austin, TX", "m": "Alta Mesa Landscape Group", "sv": "0/20", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Meadowbrook Square", "loc": "Denver, CO", "m": "Alta Mesa Landscape Group", "sv": "8/12", "o": "Good", "s": "Poor", "t": "Fair", "u": "Critical", "f": 6, "fx": [1, 3, 0, 1, 1], "last": "08/17/2026", "stale": false}, {"site": "Sunset Ridge Shopping Center", "loc": "Fresno, CA", "m": "Tierra Verde Landscaping", "sv": "0/14", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Magnolia Station", "loc": "Salt Lake City, UT", "m": "Copper Creek Irrigation", "sv": "8/10", "o": "Critical", "s": "Critical", "t": "Critical", "u": "Fair", "f": 4, "fx": [1, 1, 1, 1, 0], "last": "07/07/2026", "stale": false}, {"site": "Palm Court Residences", "loc": "Fresno, CA", "m": "Sierra Grounds Co.", "sv": "8/14", "o": "Poor", "s": "Poor", "t": "Good", "u": "Good", "f": 3, "fx": [0, 1, 1, 1, 0], "last": "06/26/2026", "stale": false}, {"site": "Pinecrest Retail Center", "loc": "San Diego, CA", "m": "Alta Mesa Landscape Group", "sv": "5/8", "o": "Good", "s": "Good", "t": "Good", "u": "Fair", "f": 28, "fx": [3, 6, 6, 5, 8], "last": "12/06/2025", "stale": true}, {"site": "Prairie Wind Logistics", "loc": "Tucson, AZ", "m": "Sierra Grounds Co.", "sv": "11/14", "o": "Good", "s": "Good", "t": "Good", "u": "Critical", "f": 48, "fx": [12, 11, 9, 7, 9], "last": "08/04/2026", "stale": false}, {"site": "Bayview Tech Campus", "loc": "Tucson, AZ", "m": "Coastal Green Partners", "sv": "0/24", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Riverside Marketplace", "loc": "Portland, OR", "m": "Del Rio Landscape Maintenance", "sv": "0/14", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Willow Creek Apartments", "loc": "Reno, NV", "m": "Desert Bloom Services", "sv": "6/12", "o": "Poor", "s": "Poor", "t": "Fair", "u": "Fair", "f": 19, "fx": [1, 1, 5, 10, 2], "last": "10/23/2025", "stale": true}, {"site": "Desert Springs Plaza", "loc": "Boise, ID", "m": "Coastal Green Partners", "sv": "26/28", "o": "Good", "s": "Fair", "t": "Good", "u": "Good", "f": 19, "fx": [4, 6, 2, 5, 2], "last": "06/15/2026", "stale": false}, {"site": "Clearwater Corporate Center", "loc": "Scottsdale, AZ", "m": "Sierra Grounds Co.", "sv": "0/14", "o": null, "s": null, "t": null, "u": null, "f": 0, "fx": [0, 0, 0, 0, 0], "last": null, "ns": true}, {"site": "Fairway Estates HOA", "loc": "Sacramento, CA", "m": "Desert Bloom Services", "sv": "8/10", "o": "Good", "s": "Poor", "t": "Poor", "u": "Fair", "f": 43, "fx": [4, 12, 12, 7, 8], "last": "06/13/2026", "stale": false}, {"site": "Northgate Business Park", "loc": "Irvine, CA", "m": "Desert Bloom Services", "sv": "26/28", "o": "Poor", "s": "Critical", "t": "Critical", "u": "Good", "f": 14, "fx": [1, 6, 2, 1, 4], "last": "07/18/2026", "stale": false}, {"site": "Juniper Heights", "loc": "Salem, OR", "m": "Desert Bloom Services", "sv": "11/16", "o": "Fair", "s": "Good", "t": "Good", "u": "Fair", "f": 28, "fx": [2, 6, 7, 12, 1], "last": "12/12/2025", "stale": true}, {"site": "Vista del Sol Apartments", "loc": "Sacramento, CA", "m": "Coastal Green Partners", "sv": "9/12", "o": "Fair", "s": "Good", "t": "Good", "u": "Fair", "f": 28, "fx": [5, 1, 2, 20, 0], "last": "07/15/2026", "stale": false}, {"site": "Riverbend Industrial Park", "loc": "Salt Lake City, UT", "m": "Desert Bloom Services", "sv": "18/24", "o": "Good", "s": "Good", "t": "Good", "u": "Good", "f": 35, "fx": [4, 5, 6, 8, 12], "last": "08/05/2026", "stale": false}, {"site": "Cypress Point HOA", "loc": "Reno, NV", "m": "Coastal Green Partners", "sv": "11/12", "o": "Fair", "s": "Fair", "t": "Good", "u": "Fair", "f": 15, "fx": [2, 1, 4, 5, 3], "last": "08/01/2026", "stale": false}, {"site": "Canyon Vista Business Park", "loc": "Irvine, CA", "m": "Sierra Grounds Co.", "sv": "24/28", "o": "Good", "s": "Good", "t": "Fair", "u": "Fair", "f": 13, "fx": [1, 1, 4, 5, 2], "last": "07/26/2026", "stale": false}, {"site": "Summit Ridge Offices", "loc": "Austin, TX", "m": "Tierra Verde Landscaping", "sv": "26/32", "o": "Fair", "s": "Fair", "t": "Good", "u": "Fair", "f": 7, "fx": [2, 2, 1, 1, 1], "last": "05/16/2026", "stale": false}];
+const SITES_F=[{"n": "AustinLab", "loc": "Austin, TX", "m": "HPDS Product Specialist", "tot": 25, "done": 24, "h": [1, 1, 1, 1, 0, 0, 0, 0], "cur": 2, "d": "11/18/2026", "s": "In progress"}, {"n": "AustinTestPark", "loc": "Austin, TX", "m": "Unknown", "tot": 3, "done": 2, "h": [0, 0, 1, 2, 0, 0, 0, 0], "cur": 0, "d": "06/15/2026", "s": "In progress"}, {"n": "Pinecrest Retail Center", "loc": "Napa, CA", "m": "Copper Creek Irrigation", "tot": 11, "done": 8, "h": [0, 0, 1, 1, 0, 1, 1, 1], "cur": 0, "d": "08/05/2026", "s": null}, {"n": "Northgate Business Park", "loc": "Salem, OR", "m": "Desert Bloom Services", "tot": 3, "done": 1, "h": [0, 0, 0, 0, 2, 0, 0, 1], "cur": 0, "d": "08/15/2026", "s": null}, {"n": "Riverbend Industrial Park", "loc": "Denver, CO", "m": "Sierra Grounds Co.", "tot": 16, "done": 12, "h": [0, 0, 0, 0, 1, 0, 0, 0], "cur": 0, "d": "08/01/2026", "s": null}, {"n": "Meadowbrook Square", "loc": "Austin, TX", "m": "Del Rio Landscape Maintenance", "tot": 20, "done": 20, "h": [1, 1, 1, 1, 1, 1, 0, 1], "cur": 0, "d": "10/21/2026", "s": null}, {"n": "Copper Ridge Commerce Center", "loc": "Phoenix, AZ", "m": "Del Rio Landscape Maintenance", "tot": 11, "done": 7, "h": [1, 1, 1, 1, 0, 1, 0, 1], "cur": 0, "d": "07/15/2026", "s": null}, {"n": "Harbor View Offices", "loc": "Portland, OR", "m": "Alta Mesa Landscape Group", "tot": 17, "done": 16, "h": [1, 1, 1, 0, 1, 0, 0, 0], "cur": 0, "d": "09/28/2026", "s": null}, {"n": "Stonebridge Plaza", "loc": "Sacramento, CA", "m": "Desert Bloom Services", "tot": 4, "done": 1, "h": [1, 1, 0, 1, 0, 0, 0, 1], "cur": 0, "d": "08/12/2026", "s": null}, {"n": "Cypress Point HOA", "loc": "San Jose, CA", "m": "Unknown", "tot": 29, "done": 26, "h": [1, 1, 1, 1, 1, 1, 1, 2], "cur": 0, "d": "09/20/2026", "s": null}, {"n": "Willow Creek Apartments", "loc": "Boise, ID", "m": "Alta Mesa Landscape Group", "tot": 10, "done": 9, "h": [1, 0, 0, 0, 0, 0, 0, 0], "cur": 0, "d": "09/18/2026", "s": null}, {"n": "Oak Hollow Corporate Campus", "loc": "Las Vegas, NV", "m": "Tierra Verde Landscaping", "tot": 12, "done": 12, "h": [0, 0, 1, 1, 0, 0, 1, 1], "cur": 2, "d": "08/05/2026", "s": "In progress"}, {"n": "Sunset Ridge Shopping Center", "loc": "Tucson, AZ", "m": "Del Rio Landscape Maintenance", "tot": 12, "done": 12, "h": [0, 0, 0, 1, 1, 2, 0, 1], "cur": 0, "d": "06/15/2026", "s": null}, {"n": "Lakeshore Medical Plaza", "loc": "Fresno, CA", "m": "Coastal Green Partners", "tot": 3, "done": 1, "h": [0, 0, 0, 0, 0, 0, 0, 0], "cur": 2, "d": "10/01/2026", "s": "In progress"}, {"n": "Canyon Vista Business Park", "loc": "Reno, NV", "m": "Alta Mesa Landscape Group", "tot": 20, "done": 17, "h": [1, 1, 1, 1, 0, 0, 1, 1], "cur": 0, "d": "09/27/2026", "s": null}, {"n": "Maple Grove Townhomes", "loc": "Dallas, TX", "m": "Desert Bloom Services", "tot": 22, "done": 21, "h": [0, 1, 1, 0, 1, 0, 0, 0], "cur": 0, "d": "11/20/2026", "s": null}, {"n": "Silver Lake Distribution Center", "loc": "Albuquerque, NM", "m": "Desert Bloom Services", "tot": 28, "done": 27, "h": [0, 1, 0, 1, 0, 1, 1, 0], "cur": 0, "d": "10/11/2026", "s": null}, {"n": "Bayview Tech Campus", "loc": "Salt Lake City, UT", "m": "Copper Creek Irrigation", "tot": 18, "done": 14, "h": [1, 0, 1, 1, 0, 1, 1, 1], "cur": 0, "d": "09/22/2026", "s": null}, {"n": "Redwood Terrace", "loc": "San Diego, CA", "m": "Tierra Verde Landscaping", "tot": 20, "done": 17, "h": [1, 1, 1, 1, 1, 1, 1, 1], "cur": 0, "d": "07/01/2026", "s": null}, {"n": "Desert Springs Plaza", "loc": "Irvine, CA", "m": "Copper Creek Irrigation", "tot": 33, "done": 31, "h": [0, 0, 0, 1, 2, 0, 0, 1], "cur": 0, "d": "07/23/2026", "s": null}, {"n": "Highland Park Retail", "loc": "Scottsdale, AZ", "m": "Coastal Green Partners", "tot": 7, "done": 4, "h": [1, 0, 0, 0, 0, 0, 0, 0], "cur": 0, "d": "11/13/2026", "s": null}, {"n": "Granite Peak Offices", "loc": "Fort Collins, CO", "m": "Sierra Grounds Co.", "tot": 8, "done": 8, "h": [0, 0, 1, 0, 0, 0, 0, 0], "cur": 0, "d": "07/08/2026", "s": null}, {"n": "Cedar Bluff Senior Living", "loc": "Plano, TX", "m": "Coastal Green Partners", "tot": 36, "done": 36, "h": [1, 0, 1, 0, 0, 1, 1, 1], "cur": 0, "d": "07/26/2026", "s": null}, {"n": "Mission Hills Marketplace", "loc": "Mesa, AZ", "m": "Copper Creek Irrigation", "tot": 8, "done": 7, "h": [1, 0, 0, 1, 1, 0, 0, 0], "cur": 2, "d": "09/17/2026", "s": "In progress"}, {"n": "Palm Court Residences", "loc": "Eugene, OR", "m": "Alta Mesa Landscape Group", "tot": 36, "done": 34, "h": [0, 0, 0, 1, 1, 0, 0, 1], "cur": 0, "d": "10/16/2026", "s": null}, {"n": "Eagle Point Industrial", "loc": "Henderson, NV", "m": "Copper Creek Irrigation", "tot": 6, "done": 2, "h": [0, 0, 1, 0, 0, 0, 0, 0], "cur": 0, "d": "09/14/2026", "s": null}, {"n": "Brookside Commons", "loc": "Round Rock, TX", "m": "Sierra Grounds Co.", "tot": 36, "done": 34, "h": [1, 1, 1, 1, 1, 0, 1, 2], "cur": 0, "d": "07/23/2026", "s": null}, {"n": "Fairway Estates HOA", "loc": "Chandler, AZ", "m": "Sierra Grounds Co.", "tot": 20, "done": 19, "h": [1, 1, 0, 0, 0, 0, 1, 2], "cur": 0, "d": "11/17/2026", "s": null}, {"n": "Juniper Heights", "loc": "Spokane, WA", "m": "Tierra Verde Landscaping", "tot": 34, "done": 33, "h": [1, 1, 1, 1, 0, 1, 1, 1], "cur": 2, "d": "07/24/2026", "s": "In progress"}, {"n": "Vista del Sol Apartments", "loc": "Ontario, CA", "m": "Alta Mesa Landscape Group", "tot": 29, "done": 29, "h": [1, 1, 0, 1, 0, 0, 1, 1], "cur": 0, "d": "09/27/2026", "s": null}];
+const SURVEYS_F=[{"t": "Dry Visual Inspection", "wo": "100819", "sv": "Sierra Good", "sd": "03/28/2026", "cd": "04/03/2026", "s": "Completed"}, {"t": "Controller Audit", "wo": "100788", "sv": "Marcus Lee", "sd": "10/13/2026", "cd": "10/17/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100787", "sv": "Marcus Lee", "sd": "10/15/2026", "cd": "10/15/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100756", "sv": "Dana Ortiz", "sd": "10/06/2026", "cd": "10/12/2026", "s": "Completed"}, {"t": "Backflow Inspection", "wo": "100755", "sv": "Marcus Lee", "sd": "09/28/2026", "cd": "10/02/2026", "s": "Completed"}, {"t": "Dry Visual Inspection", "wo": "100709", "sv": "Sierra Good", "sd": "05/25/2026", "cd": "05/26/2026", "s": "Completed"}, {"t": "Dry Visual Inspection", "wo": "100741", "sv": "Marcus Lee", "sd": null, "cd": null, "s": "Not started"}, {"t": "Station by Station Wet", "wo": "100651", "sv": "Dana Ortiz", "sd": null, "cd": null, "s": "Not started"}, {"t": "Controller Audit", "wo": "100795", "sv": "Tom Walsh", "sd": "10/31/2026", "cd": null, "s": "In progress"}, {"t": "Backflow Inspection", "wo": "100603", "sv": "Sierra Good", "sd": null, "cd": null, "s": "Not started"}, {"t": "Station by Station Wet", "wo": "100489", "sv": "Dana Ortiz", "sd": "08/30/2026", "cd": "09/01/2026", "s": "Completed"}, {"t": "Dry Visual Inspection", "wo": "100665", "sv": "Sierra Good", "sd": "10/01/2026", "cd": "10/04/2026", "s": "Completed"}, {"t": "Backflow Inspection", "wo": "100519", "sv": "Priya Nair", "sd": "11/19/2026", "cd": null, "s": "In progress"}, {"t": "Dry Visual Inspection", "wo": "100481", "sv": "Priya Nair", "sd": "11/13/2026", "cd": "11/17/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100385", "sv": "Sierra Good", "sd": "10/24/2026", "cd": null, "s": "Paused"}, {"t": "Controller Audit", "wo": "100594", "sv": "Sierra Good", "sd": "05/20/2026", "cd": "05/21/2026", "s": "Completed"}, {"t": "Dry Visual Inspection", "wo": "100419", "sv": "Tom Walsh", "sd": "05/08/2026", "cd": "05/09/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100275", "sv": "Sierra Good", "sd": "08/19/2026", "cd": "08/23/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100441", "sv": "Sierra Good", "sd": "06/20/2026", "cd": "06/25/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100363", "sv": "Tom Walsh", "sd": "07/30/2026", "cd": "07/30/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100339", "sv": "Dana Ortiz", "sd": "06/14/2026", "cd": "06/16/2026", "s": "Completed"}, {"t": "Controller Audit", "wo": "100651", "sv": "Dana Ortiz", "sd": "10/28/2026", "cd": null, "s": "Paused"}, {"t": "Station by Station Wet", "wo": "100511", "sv": "Sierra Good", "sd": "05/26/2026", "cd": "05/28/2026", "s": "Completed"}, {"t": "Backflow Inspection", "wo": "100313", "sv": "Priya Nair", "sd": "06/10/2026", "cd": "06/11/2026", "s": "Completed"}, {"t": "Station by Station Wet", "wo": "100627", "sv": "Tom Walsh", "sd": "10/27/2026", "cd": null, "s": "In progress"}];
+const MAINT=[
+  {n:'Sierra Grounds Co',sites:9,total:46,active:12,across:8,high:8,mh:24,ms:41,ch:42,cs:32,last:'Jun 2, 2026',ago:114},
+  {n:'Alta Mesa Landscape Group',sites:5,total:12,active:3,across:5,high:8,mh:24,ms:41,ch:42,cs:32,last:'Jun 2, 2026',ago:114},
+  {n:'Del Rio Landscape Maintenance',sites:7,total:31,active:12,across:8,high:8,mh:24,ms:41,ch:42,cs:32,last:'Jun 2, 2026',ago:114},
+  {n:'Copper Creek Irrigation',sites:6,total:38,active:12,across:8,high:8,mh:24,ms:41,ch:42,cs:32,last:'Jun 2, 2026',ago:114}
+];
+const TYPES=[['Clogged Nozzle/s',10],['Station Not Operating',4],['Blocked Sprinkler Head/s',2],['Broken Sprinkler Head/s',9],['Damaged Drip Tubing',2],['Valve Box Lid Missing',7],['Potential Trip/ Fall Hazard',6],['Continuous Leak',12],['Over-spraying Head/s',17],['Broken Station Pipe',4],['Station Electrical Short',4],['Broken Mainline Pipe',9]];
+const SEV=[['High Impact','sev-high'],['Elevated Impact','sev-elev'],['Moderate Impact','sev-mod'],['Low Impact','sev-low'],['Informational','sev-info']];
+const FIND=[
+  {t:'Broken Station Pipe',site:'Cypress Point HOA',m:'Alta Mesa Landscape Group',st:15,sev:0,status:'In progress',age:181,rep:'Mar 6, 2026'},
+  {t:'Broken Station Pipe',site:'Cypress Point HOA',m:'Alta Mesa Landscape Group',st:15,sev:1,status:'Not started',age:181,rep:'Mar 6, 2026'},
+  {t:'Continuous Leak',site:'Pinecrest Retail Center',m:'Sierra Grounds Co.',st:8,sev:2,status:'Not started',age:96,rep:'May 20, 2026'},
+  {t:'Over-spraying Head/s',site:'Meadowbrook Square',m:'Tierra Verde Landscaping',st:22,sev:3,status:'Paused',age:44,rep:'Jul 11, 2026'},
+  {t:'Clogged Nozzle/s',site:'Harbor View Offices',m:'Coastal Green Partners',st:4,sev:4,status:'In progress',age:12,rep:'Aug 12, 2026'},
+  {t:'Valve Box Lid Missing',site:'Stonebridge Plaza',m:'Sierra Grounds Co.',st:3,sev:1,status:'Completed',age:63,rep:'Jun 22, 2026'},
+  {t:'Broken Mainline Pipe',site:'Copper Ridge Commerce Center',m:'Desert Bloom Services',st:1,sev:0,status:'In progress',age:29,rep:'Jul 26, 2026'}
+];
+const SITES=[
+  {n:'Riverbend Industrial Park',loc:'Denver, CO',m:'Tierra Verde Landscaping',tot:12,done:9,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'In progress'},
+  {n:'Pinecrest Retail Center',loc:'Napa, CA',m:'Sierra Grounds Co.',tot:12,done:11,h:[0,0,0,0,0,1,1],d:'03/05/2026',s:'Completed'},
+  {n:'Northgate Business Park',loc:'Salem, OR',m:'Desert Bloom Services',tot:8,done:6,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'Not started'},
+  {n:'Meadowbrook Square',loc:'Austin, TX',m:'Tierra Verde Landscaping',tot:12,done:10,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'Paused'},
+  {n:'Copper Ridge Commerce Center',loc:'Phoenix, AZ',m:'Desert Bloom Services',tot:6,done:4,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'Not started'},
+  {n:'Harbor View Offices',loc:'Portland, OR',m:'Coastal Green Partners',tot:12,done:12,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'In progress'},
+  {n:'Stonebridge Plaza',loc:'Sacramento, CA',m:'Sierra Grounds Co.',tot:10,done:7,h:[0,0,0,0,0,1,1],d:'02/18/2026',s:'Paused'}
+];
+const SURVEYS=[['03/08/2026','03/08/2026','Completed'],['N/A','N/A','In progress'],['03/08/2026','03/08/2026','Completed'],['03/08/2026','03/08/2026','Paused'],['03/08/2026','03/08/2026','Completed'],['03/08/2026','03/08/2026','Not started'],['03/08/2026','03/08/2026','Not started']];
+const MONTHS=[['Jan',96],['Feb',104],['Mar',88],['Apr',131],['May',147],['Jun',152],['Jul',139],['Aug',118]];
+const TOP=[['Clogged Nozzle/s',34],['Over-spraying Head/s',29],['Broken Sprinkler Head/s',24],['Continuous Leak',19],['Valve Box Lid Missing',17],['Blocked Sprinkler Head/s',15],['Damaged Drip Tubing',13],['Station Not Operating',12],['Broken Mainline Pipe',11],['Potential Trip/ Fall Hazard',9]];
+
+const S={landFilter:'All',findStatus:'All',findType:null,findQ:'',findSort:{k:null,d:1},mSort:{k:null,d:1},mQ:'',siteQ:'',surveyTab:'All',landSort:{k:null,d:1}};
+const hist=h=>`<span class="hist" aria-label="Surveyed in ${h.filter(Boolean).length} of the last 8 months">${h.map(x=>`<i class="${x?'on':''}"></i>`).join('')}<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1l3.5 6h-7z" fill="currentColor"/></svg></span>`;
+const sortTh=(label,key,state,cls='')=>{const on=state.k===key;return `<th class="${cls}" aria-sort="${on?(state.d>0?'ascending':'descending'):'none'}"><button class="sortbtn" type="button" data-sort="${key}">${label}${on?(state.d>0?ICON.up:ICON.down):ICON.sort}</button></th>`};
+const sortRows=(rows,st,get)=>st.k?[...rows].sort((a,b)=>{const x=get(a,st.k),y=get(b,st.k);return (x>y?1:x<y?-1:0)*st.d}):rows;
+const pct=(n,t)=>Math.round(n/t*100);
+const segs=(c,h,labels=true)=>Object.keys(COND).map((k,i)=>`<span class="c-${COND[k]}" style="flex:${c[i]};${labels?'':'min-width:0'}">${labels?c[i]:''}</span>`).join('');
+</script>
+<script>
+/* ---------- Original (Figma) version, isolated in its own shadow root ---------- */
+const HC=`
+/* Hybrid graphs follow the HydroPoint 2026 style guide palette */
+.toprow .track{background:#edf0f1}
+.hy-mixhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.hy-mix{display:flex;gap:3px;height:16px}
+.hy-mix i{border-radius:4px}
+.hy-mix.thin{height:10px}
+.hy-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hy-tile{padding:10px 12px;border-radius:8px;border:1px solid #e3e8ef}
+.hy-tile span{display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;font-weight:500;color:#42526b}
+.hy-tile span i{width:10px;height:10px;border-radius:3px}
+.hy-tile strong{display:block;font-size:22px;line-height:30px;font-weight:600;font-variant-numeric:tabular-nums;color:#0b1f33}
+.hy-tile small{font-size:12px;line-height:16px;color:#42526b}
+.hy-cats{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid #e3e8ef}
+.hy-cat{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;font-size:14px}
+.hy-delta.good{background:#ecf8f0;color:#166534}
+.hy-note{display:flex;gap:10px;padding:12px 14px;border-radius:8px;background:#f1f4f9;color:#42526b;font-size:14px;line-height:20px}
+.hy-note svg{flex:none;width:20px;height:20px;color:#5b687c}
+@media (max-width:860px){.hy-tiles{grid-template-columns:1fr 1fr}}
+/* View toggle: unselected Asset Map is a secondary button, same as Last 30 / YTD */
+#o-view .btn[aria-pressed="false"]{background:var(--brand-tint);border-color:transparent;color:var(--brand);font-weight:500}
+/* Final layout (Figma "Variation", node 1183:770):
+   white header card with rounded top, then one white block holding underline tabs and the overview cards */
+:host([data-final]) .body{padding-block:14px 64px}
+:host([data-final]) .app{gap:0}
+:host([data-final]) header.panel{border-radius:8px 8px 0 0}
+:host([data-final]) .filters{padding:14px 32px 24px}
+:host([data-final]) nav.tabsbar{background:#fff;border:0;border-radius:0;padding:0 16px;margin:0}
+:host([data-final]) .tab .tl{display:inline-flex;flex-direction:column}
+:host([data-final]) .tab .tl::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:700}
+:host([data-final]) .tabs{display:flex;background:none;padding:0;gap:8px;border-radius:0}
+:host([data-final]) .tab{height:48px;min-height:48px;padding:0 14px;border-radius:0;background:none;border-bottom:3px solid transparent}
+:host([data-final]) .tab:hover{background:#f4f8fb;color:var(--brand);border-bottom-color:#9cc3dc}
+:host([data-final]) .tab[aria-current="page"]{padding:0 28px;background:var(--brand-tint);color:var(--brand-strong);border-bottom-color:var(--brand);font-weight:700}
+:host([data-final]) #o-main{border:0!important;border-radius:0;background:#fff!important}
+:host([data-final]) #o-main>.page{padding:20px 16px 24px!important;background:none!important}
+:host([data-final]) #o-main .panel{box-shadow:none}
+/* Survey Tracker: muted past months, Aug in navy at 60% */
+:host([data-final]) .hy-bars{background:none}
+:host([data-final]){--radius:8px}
+:host([data-final]) #o-main>.page.hy-page{gap:12px}
+:host([data-final]) .hy-dist{display:flex;flex-direction:column;gap:20px;padding-top:4px}
+:host([data-final]) .hy-drow{display:grid;grid-template-columns:64px minmax(0,1fr) 170px;gap:16px;align-items:start}
+:host([data-final]) .hy-drow .nm{font-size:14px;font-weight:500;line-height:24px;color:#0e1c24}
+:host([data-final]) .hy-drow .hy-delta{justify-self:end;margin-top:1px}
+:host([data-final]) .hy-mix.big{height:24px}
+:host([data-final]) .hy-mix.big i{display:grid;place-items:center;min-width:26px;font-style:normal;font-size:12px;font-weight:500;color:#fff}
+:host([data-final]) .hy-drow .meta{margin:6px 0 0;font-size:12px;line-height:16px;color:#42526b}
+:host([data-final]) td.mcol{white-space:normal;max-width:200px;line-height:20px}
+:host([data-final]) .fcell{display:inline-flex;align-items:center;gap:10px}:host([data-final]) .fcell .mix{margin:0;width:104px}
+:host([data-final]) .kicker{margin:0 0 2px;font-size:14px;font-weight:500;color:#5c7280}
+:host([data-final]) .hy-ch h2.pgtitle,:host([data-final]) .crumb{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px}
+:host([data-final]) th.c,:host([data-final]) td.c{text-align:center}
+:host([data-final]) th.c .sortbtn{margin-inline:auto}
+:host([data-final]) .hist2{display:inline-flex;align-items:center;gap:5px}
+:host([data-final]) .hist2 i{width:10px;height:10px;border-radius:50%;background:#94a2ad}
+:host([data-final]) .hist2 i.done{background:#1b8a3a}
+:host([data-final]) .hist2 i.prog{background:#0a7fb0}
+:host([data-final]) .hist2 svg{color:#94a2ad;margin-left:2px}:host([data-final]) .hist2 svg.prog{color:#0a7fb0}
+:host([data-final]) .backlink{display:inline-flex;align-items:center;gap:2px;min-height:24px;margin:0 0 2px -4px;padding:0 4px;color:var(--brand);font-size:14px;font-weight:500;text-decoration:none;border-radius:4px}:host([data-final]) .backlink:hover{text-decoration:underline;text-underline-offset:2px}:host([data-final]) .backlink svg{width:16px;height:16px}
+:host([data-final]) .rptbtn{gap:8px;height:32px;padding:0 10px 0 14px;color:var(--brand);font-weight:600;border-color:var(--control)}:host([data-final]) .rptbtn:hover{background:var(--brand-tint);border-color:#9cc3dc;color:var(--brand)}
+:host([data-final]) .rp-drawer[hidden],:host([data-final]) .rp-scrim[hidden]{display:none}
+:host([data-final]) .rp-scrim{position:fixed;inset:0;background:rgba(14,28,36,.45);z-index:40}
+:host([data-final]) .rp-drawer{position:fixed;top:0;right:0;bottom:0;width:min(960px,100vw);display:flex;flex-direction:column;background:#fff;box-shadow:-8px 0 32px rgba(14,28,36,.18);z-index:41}
+:host([data-final]) .rp-top{display:flex;align-items:center;gap:16px;padding:12px 24px 12px 12px;padding-right:max(24px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);flex-wrap:wrap}
+:host([data-final]) .rp-x{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+:host([data-final]) .rp-x:hover{background:var(--brand-tint);color:var(--brand)}
+:host([data-final]) .rp-title{flex:1;min-width:200px;margin:0;font-size:15px;font-weight:400;line-height:22px}
+:host([data-final]) .rp-title b{font-weight:600;color:var(--ink)}
+:host([data-final]) .rp-export,:host([data-final]) .rp-top .btn{background:var(--brand);border-color:var(--brand);color:#fff}
+:host([data-final]) .rp-export:hover{background:#013b56}
+:host([data-final]) .rp-scroll{flex:1;overflow:auto;padding:24px;background:#f6f8fb}
+:host([data-final]) .rp-card{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+:host([data-final]) .rp-card.full{margin-top:4px}
+:host([data-final]) .rp-band{display:flex;align-items:center;gap:16px;padding:18px 24px;background:#013b56;color:#fff}
+:host([data-final]) .rp-band h3{margin:0;font-size:18px;font-weight:600;line-height:26px}
+:host([data-final]) .rp-band p{margin:0;font-size:14px;color:#e2eef5}
+:host([data-final]) .rp-band>div:nth-child(2){flex:1;min-width:0}
+:host([data-final]) .rp-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.14);flex:none}
+:host([data-final]) .rp-ic svg{width:22px;height:22px}
+:host([data-final]) .rp-when{display:flex;flex-direction:column;align-items:flex-end;font-size:14px;color:#e2eef5}
+:host([data-final]) .rp-sec{padding:20px 24px;border-top:1px solid var(--line)}
+:host([data-final]) .rp-sec:first-of-type{border-top:0}
+:host([data-final]) .rp-sec h4{margin:0 0 12px;font-size:16px;font-weight:600}
+:host([data-final]) .rp-info{display:grid;grid-template-columns:1fr 1fr minmax(220px,.9fr);gap:24px}
+:host([data-final]) .rp-dl{display:flex;flex-direction:column;gap:8px;margin:0}
+:host([data-final]) .rp-dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;font-size:14px}
+:host([data-final]) .rp-dl dt{color:#5c7280}:host([data-final]) .rp-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+:host([data-final]) .rp-areas{display:flex;flex-direction:column;gap:8px}
+:host([data-final]) .rp-area{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;background:var(--brand-tint);font-size:14px;font-weight:500;color:var(--brand-strong)}
+:host([data-final]) .cond-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;color:#fff;font-size:13px;font-weight:600}
+:host([data-final]) .rp-findings{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,.9fr);gap:24px}
+:host([data-final]) .rp-fcols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+:host([data-final]) .rp-f{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+:host([data-final]) .rp-f b{font-weight:600}:host([data-final]) .rp-f.zero{color:#5c7280}:host([data-final]) .rp-f.zero b{font-weight:400}
+:host([data-final]) .rp-sev{display:flex;flex-direction:column;gap:8px}
+:host([data-final]) .rp-total{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:8px;background:var(--brand-tint);color:var(--brand-strong);font-size:14px;font-weight:500}
+:host([data-final]) .rp-total b{font-size:22px;font-weight:600}
+:host([data-final]) .rp-sevrow{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #e3e8ef;border-radius:8px;font-size:14px}
+:host([data-final]) .rp-sevrow span{display:inline-flex;align-items:center;gap:8px}:host([data-final]) .rp-sevrow b{font-size:16px;font-weight:600}
+:host([data-final]) .rp-sevrow.zero{color:#5c7280}:host([data-final]) .rp-sevrow.zero b{font-weight:400}
+:host([data-final]) .sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+:host([data-final]) .rp-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:host([data-final]) .rp-photos figure{margin:0;display:flex;flex-direction:column;gap:6px}
+:host([data-final]) .rp-photos figcaption{font-size:12px;color:#42526b}
+:host([data-final]) .rp-ph{aspect-ratio:4/3;border-radius:8px;background:linear-gradient(160deg,#cfe0d2,#7da586 60%,#4f7a5a)}
+:host([data-final]) .rp-ph.ph1{background:linear-gradient(160deg,#e4e0d4,#a9b79a 55%,#5f7d5e)}
+:host([data-final]) .rp-ph.ph2{background:linear-gradient(160deg,#cfe3ef,#9cbf9a 55%,#4d7652)}
+@media (max-width:900px){:host([data-final]) .rp-info,:host([data-final]) .rp-findings{grid-template-columns:1fr}:host([data-final]) .rp-fcols{grid-template-columns:1fr}}
+:host([data-final]) .fcell{padding:4px 6px;margin:-6px -8px;border:2px solid transparent;border-radius:8px;cursor:default}
+:host([data-final]) .fcell:hover,:host([data-final]) .fcell:focus-visible{border-color:var(--brand);outline:0}
+:host([data-final]) .ftip{position:fixed;z-index:30;width:220px;padding:12px 14px;background:#fff;border:1px solid #e3e8ef;border-radius:10px;box-shadow:0 8px 24px rgba(14,28,36,.14);font-size:14px}
+:host([data-final]) .ftip[hidden]{display:none}
+:host([data-final]) .ftip .fh{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid #e3e8ef;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+:host([data-final]) .ftip .fh b{font-size:14px}
+:host([data-final]) .ftip .fr{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+:host([data-final]) .ftip .fr span{display:inline-flex;align-items:center;gap:8px}:host([data-final]) .ftip .fr b{font-weight:700}
+:host([data-final]) .dt-drawer{width:min(480px,100vw)}
+:host([data-final]) .dt-scroll{flex:1;overflow:auto;padding:20px 24px 32px}
+:host([data-final]) .dt-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:16px}
+:host([data-final]) .dt-name{flex:1;min-width:0}
+:host([data-final]) .dt-name h2{margin:0;font-size:24px;line-height:32px;font-weight:700;color:var(--ink)}
+:host([data-final]) .dt-name p{margin:0;font-size:14px;color:#5c7280}
+:host([data-final]) .dt-badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid #1b6f28;border-radius:6px;color:#1b6f28;font-size:13px;font-weight:600}
+:host([data-final]) .dt-badge.stale{border-color:#6b2a20;color:#6b2a20}
+:host([data-final]) .dt-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:host([data-final]) .dt-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;background:#f1f4f9;min-width:0}
+:host([data-final]) .dt-tile.row{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#42526b}
+:host([data-final]) .dt-tile .lab{font-size:12px;font-weight:500;color:#5c7280}
+:host([data-final]) .dt-tile b{font-size:15px;font-weight:600;color:var(--ink)}
+:host([data-final]) .dt-tile .tot{color:#b91c1c;font-size:18px}
+:host([data-final]) .dt-tile .sv{display:inline-flex;align-items:center;gap:8px}
+:host([data-final]) .dt-cond{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#fff;color:var(--ink);font-weight:500}
+:host([data-final]) .dt-link{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin:12px 0 4px;padding:0;border:0;background:none;color:var(--brand);font:600 14px var(--font,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:host([data-final]) .dt-link:hover{color:#013b56;text-decoration-thickness:2px}
+:host([data-final]) .dt-sec{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+:host([data-final]) .dt-sec h3{margin:0 0 10px;font-size:14px;font-weight:600;color:#42526b}
+:host([data-final]) .dt-pills{display:flex;gap:8px;margin-bottom:12px}
+:host([data-final]) .dt-pills button{height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+:host([data-final]) .dt-pills button.ok{background:#ecf8f0;color:#166534}
+:host([data-final]) .dt-pills button[aria-pressed="true"]{background:var(--brand);color:#fff}
+:host([data-final]) .dt-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+:host([data-final]) .dt-card{display:flex;gap:12px;padding:12px 14px;border:1px solid #e3e8ef;border-radius:8px}
+:host([data-final]) .dt-card .bar{width:3px;border-radius:2px;flex:none}
+:host([data-final]) .dt-cmain{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px}
+:host([data-final]) .dt-cmain b{font-size:14px;font-weight:600}
+:host([data-final]) .dt-cmain .part{font-weight:500;color:#42526b}
+:host([data-final]) .dt-cside{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px}
+:host([data-final]) .dt-cside .link{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+:host([data-final]) .dt-cside .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+:host([data-final]) .dt-more{margin:10px 0 0;font-size:12px}
+:host([data-final]) .rp-stack{display:flex;flex-direction:column;gap:16px}
+:host([data-final]) .rp-band.ctrl{background:#1e5378}
+:host([data-final]) .rp-band.light{background:var(--brand-tint);color:var(--ink)}
+:host([data-final]) .rp-band.light p,:host([data-final]) .rp-band.light .rp-when{color:#42526b}
+:host([data-final]) .rp-ic.sl{background:#c2410c;color:#fff;font-size:14px;font-weight:700;letter-spacing:-.02em}
+:host([data-final]) .rp-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,.9fr);gap:24px}
+:host([data-final]) .cond-tag.na{background:#fff;color:#42526b;border:1px solid #e3e8ef}
+:host([data-final]) .rp-sev .rp-area,:host([data-final]) .rp-sev .rp-total{margin:0}
+:host([data-final]) .rp-total span{max-width:70%}
+:host([data-final]) .rp-photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+:host([data-final]) .rp-ph{aspect-ratio:3/4}
+:host([data-final]) .rp-photos figcaption{font-size:13px;font-style:italic;font-weight:500;color:var(--brand)}
+:host([data-final]) .rp-info .rp-sev{grid-column:3}
+:host([data-final]) .latest{display:inline-flex;align-items:center;gap:12px}
+:host([data-final]) .sv-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid #01567d;border-radius:6px;color:#01567d;font-size:12px;font-weight:600}
+:host([data-final]) .lastsv{display:inline-flex;align-items:center;gap:12px}
+:host([data-final]) .stale-tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+:host([data-final]) .stale-tag i{width:10px;height:10px;border-radius:50%;background:#6b2a20}
+:host([data-final]) .legend .dot{width:12px;height:12px;border-radius:3px}
+:host([data-final]) .tablewrap th,:host([data-final]) .tablewrap td{padding-inline:16px}
+
+:host([data-final]) .hy-ch h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+:host([data-final]) .hy-ch{flex-wrap:wrap}
+:host([data-final]) .hy-ch .controls{gap:8px}
+:host([data-final]) .hy-mix.mid{height:12px}
+:host([data-final]) .toplist.wide .toprow{grid-template-columns:200px minmax(0,1fr) 28px}
+:host([data-final]) th.grp{background:var(--brand-tint)} :host([data-final]) td.grp{background:none}
+:host([data-final]) .hy-fmix{gap:2px;height:10px}:host([data-final]) .hy-fmix i{border-radius:2px}
+:host([data-final]) .type .track{background:#f1f4f8;border-radius:4px}:host([data-final]) .type .track i{background:#006fa9;border-radius:4px}
+:host([data-final]) .type b{font-weight:700}
+:host([data-final]) .type{width:100%}
+:host([data-final]) .types{column-gap:48px}
+:host([data-final]) .pair{grid-template-columns:32px auto}:host([data-final]) .pair span{letter-spacing:0}
+:host([data-final]) .hist i.on{background:#006fa9}
+:host([data-final]) .card>.utabs{margin-bottom:-4px}
+/* Table header · Tinted (default) */
+:host([data-th="tint"]) .mtable th{background:var(--brand-tint);color:var(--brand);padding:10px 12px;border-bottom:0}
+:host([data-th="tint"]) .mtable td:first-child{padding-left:12px}
+:host([data-th="tint"]) .mtable td:last-child{padding-right:12px}
+:host([data-final]) .hy-bcol i{background:rgba(120,150,173,.5)}
+:host([data-final]) .hy-bcol.now i{background:#01567d}
+/* 4px grid / 8px spacing snap — matches the Figma library */
+:host([data-final]) .rp-drawer{right:var(--drawer-right,0px) !important;width:min(960px,calc(100vw - var(--drawer-right,0px))) !important}
+:host([data-final]) .dt-drawer{width:min(480px,calc(100vw - var(--drawer-right,0px))) !important}
+:host([data-final]) tbody tr.rowclick{cursor:pointer}
+:host([data-final]) tbody tr.rowclick:hover td,:host([data-final]) tbody tr.rowclick:focus-within td{background:#edf4f9 !important}
+:host([data-final]) tbody tr.rowclick:hover .nm{text-decoration:underline;text-underline-offset:4px}
+:host([data-final]) .hy-tile > span,:host([data-final]) .legend > span{column-gap:8px !important;row-gap:8px !important}
+:host([data-final]) .hy-tile i[class*="c-"]{border-radius:4px !important}
+:host([data-final]){--radius:8px !important;--radius-md:8px !important}
+:host([data-final]) .btn,:host([data-final]) .btn.sm,:host([data-final]) .rptbtn,:host([data-final]) .rp-export,:host([data-final]) .iconbtn,:host([data-final]) .rp-x,:host([data-final]) .type,:host([data-final]) .input,:host([data-final]) .select,:host([data-final]) .cond-tag,:host([data-final]) .dt-badge,:host([data-final]) .dt-cond,:host([data-final]) .sv-badge{border-radius:8px !important}
+:host([data-final]) .btn,:host([data-final]) .link,:host([data-final]) .rp-open,:host([data-final]) .tab,:host([data-final]) .sortbtn,:host([data-final]) .logo,:host([data-final]) .hy-kpi,:host([data-final]) .stale-tag,:host([data-final]) .dt-link,:host([data-final]) .rp-photos figure,:host([data-final]) figure{column-gap:8px !important;row-gap:8px !important}
+:host([data-final]) .btn:not(.sm){padding-left:16px !important;padding-right:16px !important}
+:host([data-final]) .rptbtn{padding:0 8px 0 12px !important}
+:host([data-final]) .iconbtn,:host([data-final]) .rp-x{padding:0 !important;width:32px !important;height:32px !important;display:inline-grid !important;place-items:center !important}
+:host([data-final]) .type{padding:4px 8px !important;min-height:36px !important}
+:host([data-final]) .tab{padding:0 16px !important}
+:host([data-final]) .body{padding-top:16px !important}
+:host([data-final]) .filters{padding:12px 32px 16px !important}
+:host([data-final]) .idrow{padding-top:16px !important;padding-bottom:16px !important}
+:host([data-final]) .head,:host([data-final]) .hy-cats,:host([data-final]) .hy-note,:host([data-final]) .val,:host([data-final]) .warn{column-gap:12px !important;row-gap:12px !important}
+:host([data-final]) .hy-note{padding-left:16px !important;padding-right:16px !important}
+:host([data-final]) .hy-tile{padding-top:12px !important;padding-bottom:12px !important}
+:host([data-final]) .rp-area,:host([data-final]) .rp-sevrow,:host([data-final]) .dt-tile{padding:12px !important}
+:host([data-final]) .rp-f{padding-top:8px !important;padding-bottom:8px !important}
+:host([data-final]) .toplist{column-gap:16px !important;row-gap:16px !important}
+:host([data-final]) .hy-mix{column-gap:4px !important;row-gap:4px !important}
+:host([data-final]) .hist2{column-gap:4px !important;row-gap:4px !important}
+:host([data-final]) th{padding-top:12px !important;padding-bottom:12px !important}
+:host([data-final]) .rp-band{padding-top:16px !important;padding-bottom:16px !important}
+:host([data-final]) .cond-tag,:host([data-final]) .dt-badge,:host([data-final]) .sv-badge{height:28px !important;padding:0 12px !important}
+:host([data-final]) .dt-cond{padding:0 12px !important;column-gap:8px !important}
+:host([data-final]) .dt-cside .chip{padding:0 12px !important}
+:host([data-final]) .hy-drow .meta,:host([data-final]) p.meta{margin-top:8px !important}
+:host([data-final]) i.sq,:host([data-final]) .legend .dot,:host([data-final]) .sq{border-radius:4px !important}
+:host([data-final]) .dt-pills button{height:32px !important}
+:host([data-final]) .dt-card{padding:12px 16px !important}
+:host([data-final]) .dt-card .bar{width:4px !important}
+:host([data-final]) .ftip{padding:12px 16px !important;border-radius:8px !important}
+:host([data-final]) .ftip .fh{margin-bottom:8px !important}
+:host([data-final]) .ftip .fr{padding:4px 0 !important}
+:host([data-final]) .dt-sec h3{margin-bottom:12px !important}
+:host([data-final]) .dt-more{margin-top:12px !important}
+:host([data-final]) .hist2 i,:host([data-final]) .stale-tag i{width:12px !important;height:12px !important}
+:host([data-final]) .stale-tag{line-height:20px !important}
+:host([data-final]) .hy-fmix{height:8px !important}
+:host([data-final]) .rp-ic svg{width:20px !important;height:20px !important}
+:host([data-final]) .rp-dl div{grid-template-columns:144px minmax(0,1fr) !important}
+:host([data-final]) .hy-drow{grid-template-columns:64px minmax(0,1fr) 168px !important}
+:host([data-final]) .hy-mix.big i{min-width:28px !important}
+:host([data-final]) .fcell{padding:4px 8px !important;margin:-4px -8px !important;column-gap:8px !important;row-gap:8px !important}
+
+`;
+function mountOrig(hostId,HYB){
+const host=document.getElementById(hostId);
+const sr=host.attachShadow({mode:'open'});
+const CSS=`
+/* ── Hybrid: KPI cards and Survey Tracker from "Colour + original layout" ── */
+.hy-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hy-kpi{display:flex;flex-direction:column;gap:6px;padding:20px 24px;border:1px solid #e3e8ef;border-radius:8px;background:#fff}
+.hy-kpi .head{display:flex;align-items:center;gap:10px;min-height:32px}
+.hy-kpi .ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:var(--t);color:var(--c)}
+.hy-kpi .ic svg{width:18px;height:18px}
+.hy-kpi .head p{flex:1;margin:0;font-size:14px;line-height:20px;font-weight:500;color:#42526b}
+.hy-kpi .val{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.hy-kpi strong{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:#0b1f33}
+.hy-kpi .knote{font-size:13px;line-height:20px;color:#5b687c}
+.hy-kpi .link{min-height:32px;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;white-space:nowrap}
+.hy-kpi .link svg{width:16px;height:16px}
+.hy-delta{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.hy-delta svg{width:12px;height:12px}
+.hy-delta.bad{background:#fdeeee;color:#b91c1c}.hy-delta.flat{background:#f1f4f9;color:#42526b}
+.hy-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.hy-ch .t{display:flex;gap:12px;align-items:flex-start}
+.hy-ch .ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:#f1f4f9;color:#42526b}
+.hy-ch .ic svg{width:18px;height:18px}
+.hy-ch h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.hy-ch p{margin:0;font-size:14px;line-height:20px;color:#5b687c}
+.hy-ch .link{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-size:14px;font-weight:500;white-space:nowrap}
+.hy-ch .link svg{width:16px;height:16px}
+.hy-bars{display:flex;align-items:flex-end;gap:12px;height:200px;padding-top:24px;border-bottom:1px solid #e3e8ef;background:repeating-linear-gradient(to top,transparent 0,transparent 49px,#e3e8ef 49px,#e3e8ef 50px)}
+.hy-bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.hy-bcol span{font-size:12px;line-height:16px;color:#5b687c}
+.hy-bcol i{display:block;width:100%;max-width:44px;border-radius:4px 4px 0 0;background:#7896ad}
+.hy-bcol.now i{background:#152e54}
+.hy-bcol.now span{font-weight:600;color:#152e54}
+.hy-months{display:flex;gap:12px}
+.hy-months span{flex:1;text-align:center;font-size:13px;color:#5b687c}
+.hy-months .now{font-weight:600;color:#0b1f33}
+.hy-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hy-metric{padding:12px 0 0;border-top:1px solid #e3e8ef}
+.hy-metric strong{display:block;font-size:22px;line-height:30px;font-weight:600;font-variant-numeric:tabular-nums;color:#0b1f33}
+.hy-metric span{font-size:13px;line-height:20px;color:#42526b}
+@media (max-width:1100px){.hy-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hy-kpis,.hy-metrics{grid-template-columns:1fr}}
+
+:host([hidden]){display:none!important}
+:host{display:block;
+  --bg:#eaeff3; --surface:#ffffff; --line:#e9eff3; --control:#7d8e99;
+  --ink:#0e1c24; --muted:#5c7280; --tab-ink:#445c7e;
+  --brand:#01567d; --brand-strong:#013b56; --brand-tint:#edf4f9; --brand-tint-2:#e2eef5;
+  --track:#e9eff3; --row-tint:#f7fbfd; --pinned:#f2f8fb; --chip:#eef3f6;
+  --critical:#6a3b8a; --poor:#c74033; --fair:#ad6418; --good:#1b6f28; --info:#6b757d;
+  --up:#175c22; --down:#a8362a;
+  --st-progress:#0a7fb0; --st-idle:#5c7280; --st-paused:#ad6418; --st-done:#1b6f28;
+  --status-in-progress:var(--st-progress); --status-not-started:var(--st-idle); --status-paused:var(--st-paused); --status-completed:var(--st-done);
+  --radius:12px; --radius-sm:6px; --row-h:52px;
+  --font:'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;}
+*{box-sizing:border-box}
+.body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.45;min-height:100vh;
+  padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{display:flex;flex-direction:column;gap:12px;max-width:1600px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.idrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:18px 32px}
+.product{display:flex;align-items:center;gap:12px}
+.product h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.2px;color:var(--brand-strong)}
+.iconbtn{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:var(--radius-sm);background:var(--brand-tint);color:var(--brand);cursor:pointer}
+.context{display:flex;flex-wrap:wrap;gap:16px 28px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.label{font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.select,.input{height:36px;border:1px solid var(--control);border-radius:var(--radius-sm);background:var(--surface);padding:0 12px;font-size:13px;width:100%}
+.select{appearance:none;padding-right:32px;cursor:pointer;
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235c7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+.search{position:relative}
+.search .input{padding-right:36px}
+.search svg{position:absolute;right:11px;top:10px;color:var(--muted);pointer-events:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--control);background:var(--surface);font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.btn.sm{height:28px;padding:0 12px;font-size:12px}
+.btn.solid{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:500}
+.btn.soft{background:var(--brand-tint);border-color:transparent;color:var(--brand);font-weight:500}
+.logo{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:600;color:var(--brand-strong);letter-spacing:-.3px}
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 20px;padding:16px 32px;border-top:1px solid var(--line)}
+.w160{width:160px}.w236{width:236px}.w196{width:196px}.w140{width:140px}.w200{width:200px}
+.tabsbar{padding:6px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:8px;padding:4px;background:var(--track);border-radius:8px;max-width:100%}
+.tab{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--radius-sm);color:var(--tab-ink);font-weight:500;text-decoration:none}
+.tab:hover{background:rgba(1,86,125,.08)}
+.tab[aria-current="page"]{background:var(--brand);color:#fff}
+.page{padding:24px 32px 28px;display:flex;flex-direction:column;gap:40px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.c-critical{background:var(--critical)}.c-poor{background:var(--poor)}.c-fair{background:var(--fair)}.c-good{background:var(--good)}.c-info{background:var(--info)}
+.utabs{display:flex;flex-wrap:wrap;gap:4px 24px;border-bottom:2px solid var(--line)}
+.utab{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 0 8px;margin-bottom:-2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.utab b{font-weight:500;font-size:12px;color:#4f6370}
+.utab[aria-pressed="true"]{border-bottom-color:var(--brand);color:var(--ink);font-weight:500}
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tablewrap{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1100px;font-variant-numeric:tabular-nums}
+th{height:44px;padding:0 20px;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:left;white-space:nowrap}
+td{height:var(--row-h);padding:0 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th.grp{background:var(--brand-tint-2)} td.grp{background:var(--row-tint)}
+.sortbtn{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.stack{display:flex;flex-direction:column;gap:1px}
+.stack small{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)} .strong{font-weight:500}
+.cond{display:inline-flex;align-items:center;gap:8px}
+.mix{display:inline-flex;height:12px;border-radius:2px;overflow:hidden;vertical-align:middle;margin-right:10px}
+.mix i{display:block;height:100%}
+.pair{display:grid;grid-template-columns:36px auto;column-gap:8px;line-height:18px;align-items:baseline}
+.pair span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+.hot{color:var(--down);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 8px;border-radius:4px;font-weight:500;background:var(--chip)}
+.sev-high{background:#f2edf6;color:#56306f}.sev-elev{background:#fbecea;color:#a33628}.sev-mod{background:#fbf2e6;color:#7a4812}.sev-low{background:#eaf3eb;color:#1f5b27}.sev-info{background:var(--chip);color:#4e5861}
+.rowlink{display:flex;align-items:center;gap:12px;color:inherit}
+.rowlink:hover .nm{text-decoration:underline}
+.chev{color:var(--muted)}
+.hist{display:inline-flex;gap:4px;align-items:center}
+.hist i{width:7px;height:7px;border-radius:50%;background:#d3dce3}
+.hist i.on{background:var(--st-progress)}
+.hist svg{color:var(--muted)}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.pager .grp2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pager .select{height:28px;width:auto;font-size:12px}
+.empty{padding:28px 20px;color:var(--muted);text-align:center}
+.dist{display:flex;flex-direction:column;gap:18px}
+.drow{display:grid;grid-template-columns:56px minmax(0,1fr) 190px;gap:12px;align-items:center}
+.bar{display:flex;height:22px;border-radius:3px;overflow:hidden}
+.bar span{display:grid;place-items:center;min-width:26px;color:#fff;font-size:12px;font-weight:500}
+.bar-meta{margin-top:6px;font-size:12px;color:var(--muted)}
+.trend{font-size:12px;font-weight:500}
+.trend.up{color:var(--up)}.trend.down{color:var(--down)}.trend.flat{color:var(--muted)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.type{display:grid;grid-template-columns:184px minmax(0,1fr) 32px;gap:12px;align-items:center;min-height:34px;padding:2px 6px;margin:0 -6px;border:0;border-radius:var(--radius-sm);background:none;text-align:left;cursor:pointer}
+.type:hover{background:var(--row-tint)}
+.type[aria-pressed="true"]{background:var(--brand-tint)}
+.track{height:8px;border-radius:2px;background:var(--brand-tint);overflow:hidden}
+.track i{display:block;height:100%;background:var(--brand);border-radius:2px}
+.type b{font-size:12px;font-weight:600;text-align:right}
+.typehead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;color:var(--muted)}
+.typehead span:first-child{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:20px 16px}
+.stat .l{display:flex;align-items:center;gap:10px}
+.badge{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;flex:none}
+.stat p{margin:0;font-size:12px;font-weight:500;color:#4a5568}
+.stat strong{display:block;font-size:36px;line-height:1;font-weight:700;color:#1a202c}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.delta em{font-style:normal;color:var(--down);font-weight:600}
+.link{color:var(--brand);font-weight:600;font-size:12px;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;gap:6px;min-height:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cardhead h3{margin:0;font-size:16px;font-weight:700}
+.bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:190px;padding-bottom:4px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:52px;color:var(--muted);font-size:12px}
+.bcol i{display:block;width:100%;border-radius:4px 4px 0 0;background:#a2b5c4}
+.bcol.now{color:#1a202c;font-weight:700}.bcol.now i{background:#254b5c}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metric{background:var(--brand-tint);border-radius:8px;padding:12px}
+.metric strong{display:block;font-size:18px}.metric span{font-size:12px;color:var(--muted)}
+.toplist{display:flex;flex-direction:column;gap:14px}
+.toprow{display:grid;grid-template-columns:160px minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:12px;font-weight:500}
+.toprow .track{background:#f1f4f8;border-radius:4px}.toprow .track i{border-radius:4px}
+.toprow b{text-align:right}
+.callout{background:var(--brand-tint);color:var(--brand);border-radius:8px;padding:10px 16px;font-weight:500}
+.warn{display:flex;gap:10px;align-items:flex-start;background:#fff6f0;border:1px solid #f3d6bf;color:#7f4220;border-radius:8px;padding:12px;font-size:12px}
+.mtable{width:100%;min-width:0}
+.mtable th{background:none;color:var(--muted);padding:0 0 8px;height:auto;border-bottom:1px solid var(--line)}
+.mtable td{padding:12px 0;height:auto}
+.mtable .r{text-align:right}.mtable .c{text-align:center}
+.big{font-size:18px;font-weight:700}
+.crumb{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin:0}
+.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{text-decoration:underline}
+tr.pinned td{background:var(--pinned);border-bottom-color:#dde4ea}
+.subbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:20px 20px 12px;border-bottom:1px solid var(--line)}
+.count{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .idrow,.filters{padding-inline:16px}.page{padding:20px 16px}
+  .types{grid-template-columns:1fr}.type{grid-template-columns:140px minmax(0,1fr) 28px}
+  .drow{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+  .w160,.w236,.w196,.w140,.w200{width:100%}.field{flex:1 1 140px}
+  .toprow{grid-template-columns:120px minmax(0,1fr) 28px}.metrics{grid-template-columns:1fr}
+}
+@media (pointer:coarse){.btn,.tab,.utab,.select,.input{min-height:44px}.btn.sm{height:44px}}`;
+
+const HTML=`<div class="body"><div class="app">
+  <header class="panel">
+    <div class="idrow">
+      <div class="product">
+        <button class="iconbtn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <h1>SiteManager</h1>
+      </div>
+      <div class="context">
+        <div class="field w200"><label class="label" for="o-acct">Selected account</label>
+          <select class="select" id="o-acct"><option>SiteManager Testing</option><option>Retail West</option><option>Corporate Campuses</option></select></div>
+        <div class="field"><span class="label" id="o-viewlbl">View</span>
+          <div class="seg" role="group" aria-labelledby="o-viewlbl" id="o-view">
+            <button class="btn solid" type="button" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="5" rx="1" fill="currentColor"/><rect x="6.5" y="5" width="3" height="9" rx="1" fill="currentColor"/><rect x="11" y="2" width="3" height="12" rx="1" fill="currentColor"/></svg>Analytics</button>
+            <button class="btn" type="button" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Asset Map</button>
+          </div></div>
+      </div>
+      <div class="logo" aria-label="HydroPoint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="var(--brand-strong)"/></svg>HydroPoint</div>
+    </div>
+    <div class="filters">
+      <div class="field w160"><label class="label" for="o-state">State</label><select class="select" id="o-state"><option>All States</option><option>AZ</option><option>CA</option><option>CO</option><option>OR</option><option>TX</option></select></div>
+      <div class="field w236"><label class="label" for="o-site">Site</label><select class="select" id="o-site"><option>All Sites</option></select></div>
+      <div class="field w196"><label class="label" for="o-maint">Maintainer</label><select class="select" id="o-maint"><option>All Maintainers</option></select></div>
+      <div class="field w140"><label class="label" for="o-from">From</label><input class="input" type="date" id="o-from" value="2026-07-25"></div>
+      <div class="field w140"><label class="label" for="o-to">To</label><input class="input" type="date" id="o-to" value="2026-08-20"></div>
+      <div class="field"><span class="label" id="o-rangelbl">Range</span>
+        <div class="seg" role="group" aria-labelledby="o-rangelbl" id="o-range">
+          <button class="btn soft" type="button" aria-pressed="false">Last 30</button><button class="btn soft" type="button" aria-pressed="false">YTD</button><button class="btn solid" type="button" aria-pressed="true">Custom</button>
+        </div></div>
+    </div>
+  </header>
+  <nav class="panel tabsbar" aria-label="Analytics sections"><div class="tabs" id="o-tabs"></div></nav>
+  <main class="panel" id="o-main"></main>
+</div></div>`;
+sr.innerHTML='<style>'+CSS+(HYB?HC:'')+'</style>'+HTML;
+if(HYB){host.dataset.final='';
+  host.dataset.th='tint';
+  const tip=document.createElement('div');tip.className='ftip';tip.setAttribute('aria-hidden','true');tip.hidden=true;sr.appendChild(tip);
+  let tipT=null,tipFor=null;
+  const showTip=el=>{clearTimeout(tipT);tipFor=el;const v=el.dataset.fx.split(',').map(Number),t=v.reduce((a,b)=>a+b,0);
+    tip.innerHTML=`<div class="fh"><span>Findings</span><b>${t}</b></div>${['High','Elevated','Moderate','Low','Info'].map((n,i)=>`<div class="fr"><span><i class="sq c-${['critical','poor','fair','good','info'][i]}"></i>${n}</span><b>${v[i]}</b></div>`).join('')}`;
+    tip.hidden=false;const r=el.getBoundingClientRect(),h=tip.offsetHeight;const top=r.top-h-8<8?r.bottom+8:r.top-h-8;
+    tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';tip.style.top=top+'px'};
+  const hideTip=(now)=>{clearTimeout(tipT);tipT=setTimeout(()=>{tip.hidden=true;tipFor=null},now?0:120)};
+  sr.addEventListener('pointerover',e=>{const c=e.target.closest('.fcell');if(c)showTip(c);else if(e.target.closest('.ftip'))clearTimeout(tipT)});
+  sr.addEventListener('pointerout',e=>{if(e.target.closest('.fcell')||e.target.closest('.ftip'))hideTip()});
+  sr.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.fcell');if(c)showTip(c)});
+  sr.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.fcell'))hideTip(true)});
+  sr.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden)hideTip(true)});
+  window.addEventListener('scroll',()=>{if(!tip.hidden)hideTip(true)},true);
+  const dw=document.createElement('div');dw.innerHTML=`<div class="rp-scrim" hidden></div><aside class="rp-drawer" role="dialog" aria-modal="true" aria-labelledby="rp-title" hidden><div class="rp-top"><button type="button" class="rp-x" aria-label="Close report"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6M13 6l6 6-6 6"/></svg></button><h2 id="rp-title" class="rp-title"></h2><a class="link rp-open" href="#">Open full report</a><button class="btn rp-export" type="button">Export findings</button></div><div class="rp-scroll" tabindex="0" aria-label="Report"></div></aside><aside class="rp-drawer dt-drawer" role="dialog" aria-modal="true" aria-labelledby="dt-title" hidden><div class="dt-scroll"></div></aside>`;
+  while(dw.firstChild)sr.appendChild(dw.firstChild);
+  let lastBtn=null,dlast=null;
+  const ddr=sr.querySelector('.dt-drawer');
+  const drawer=sr.querySelector('.rp-drawer:not(.dt-drawer)'),scrim=sr.querySelector('.rp-scrim'),app=sr.querySelector('.app')||sr.querySelector('.body');
+  const setDR=()=>{const pane=sr.querySelector('.app');if(!pane)return;const r=pane.getBoundingClientRect();if(!r.width)return;const off=Math.max(0,Math.round(document.documentElement.clientWidth-r.right));sr.host.style.setProperty('--drawer-right',off+'px')};setDR();window.addEventListener('resize',setDR);
+  const closeR=()=>{drawer.hidden=true;scrim.hidden=true;if(app)app.inert=false;lastBtn&&lastBtn.isConnected&&lastBtn.focus()};
+  const openR=(wo,btn)=>{lastBtn=btn;RPT_SITE=btn.dataset.site?{n:btn.dataset.site,loc:btn.dataset.loc,d:btn.dataset.date}:(SITES_F.find(x=>location.hash==='#site-'+slug(x.n))||SITES_F[0]);const d=rptData(wo);
+    sr.querySelector('.rp-title').innerHTML=`<span class="muted">SiteManager Testing / ${d.site.n}</span> <b>${d.sv.t} ${d.startT} ${d.sv.sd||d.sv.cd}</b>`;
+    sr.querySelector('.rp-open').href='#report-'+wo;sr.querySelector('.rp-scroll').innerHTML=reportBody(d,false);sr.querySelector('.rp-scroll').scrollTop=0;
+    drawer.hidden=false;scrim.hidden=false;if(app)app.inert=true;sr.querySelector('.rp-x').focus()};
+  const closeD=(keep)=>{ddr.hidden=true;if(!keep){scrim.hidden=true;if(app)app.inert=false;dlast&&dlast.isConnected&&dlast.focus()}};
+  const DF=[['Leak - Drip Tubing','Netafim tube'],['Obstruction - Clogged Nozzle','MP1000 90'],['Operation - Station Not Operating',''],['Leak - Sprinkler Head','Rain Bird 1804'],['Coverage - Overspray','Hunter PGJ'],['Hardware - Valve Box Lid Missing',''],['Pressure - High','PRS-40'],['Electrical - Valve Short','Station 6'],['Leak - Lateral Pipe','3/4 in PVC'],['Coverage - Area Dry','Zone 4']];
+  let dState={row:null,tab:'open'};
+  const renderD=()=>{const r=dState.row;const SEVN=['High Impact','Elevated Impact','Moderate Impact','Low Impact','Informational'],SC=['critical','poor','fair','good','info'];
+    const open=Math.max(1,Math.round(r.f*.12)),done=r.f-open;let seed=r.f*31+r.site.length;const rnd=n=>{seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*n)};
+    const pool=[];r.fx.forEach((n,i)=>{for(let k=0;k<n;k++)pool.push(i)});
+    const mk=n=>Array.from({length:n},(_,i)=>{const f=DF[rnd(DF.length)],sv=pool[rnd(pool.length)]??2,m=3+rnd(6),d=1+rnd(27);return {f,sv,date:`${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}/2026`}});
+    const list=dState.tab==='open'?mk(open):mk(Math.min(done,8));
+    const cond=v=>`<span class="dt-cond"><i class="dot c-${v.toLowerCase()}"></i>${v}</span>`;
+    ddr.querySelector('.dt-scroll').innerHTML=`<div class="dt-head"><button type="button" class="rp-x dt-x" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6M13 6l6 6-6 6"/></svg></button><div class="dt-name"><h2 id="dt-title">${r.site}</h2><p>${r.loc}</p></div><span class="dt-badge${r.stale?' stale':''}">${r.stale?'Stale':'Complete'}</span></div>
+     <div class="dt-grid2"><div class="dt-tile"><span class="lab">Maintainer</span><b>${r.m}</b></div><div class="dt-tile"><span class="lab">Last survey</span><b>${r.last}</b></div></div>
+     <button type="button" class="dt-link" data-latest>View latest report<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+     <section class="dt-sec"><h3>Landscape condition</h3><div class="dt-grid2">${[['Overall',r.o],['Shrub',r.s],['Tree',r.t],['Turf',r.u]].map(c=>`<div class="dt-tile row"><span>${c[0]}</span>${cond(c[1])}</div>`).join('')}</div></section>
+     <section class="dt-sec"><h3>Findings by severity</h3><div class="dt-grid2">${SEVN.map((n,i)=>`<div class="dt-tile row"><span class="sv"><i class="sq c-${SC[i]}"></i>${n}</span><b>${r.fx[i]}</b></div>`).join('')}<div class="dt-tile row"><span>Total</span><b class="tot">${r.f}</b></div></div></section>
+     <section class="dt-sec"><h3>Findings (${r.f})</h3><div class="dt-pills" role="group" aria-label="Show findings"><button type="button" data-dtab="open" aria-pressed="${dState.tab==='open'}">${open} open</button><button type="button" data-dtab="done" class="ok" aria-pressed="${dState.tab==='done'}">${done} completed</button></div>
+       <ul class="dt-list">${list.map(x=>`<li class="dt-card"><i class="bar c-${SC[x.sv]}" aria-hidden="true"></i><div class="dt-cmain"><b>${x.f[0]}</b>${x.f[1]?`<span class="part">${x.f[1]}</span>`:''}<span class="muted">Created ${x.date}</span></div><div class="dt-cside"><span class="chip ${SEV[x.sv][1]}">${SEVN[x.sv]}</span><a class="link" href="#findings">Finding<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></li>`).join('')}</ul>
+       ${dState.tab==='done'&&done>8?`<p class="muted dt-more">Showing 8 of ${done} completed findings</p>`:''}</section>`};
+  const openD=(btn)=>{dlast=btn;dState={row:LAND_ROWS_F.find(x=>x.site===btn.dataset.details),tab:'open'};renderD();ddr.hidden=false;scrim.hidden=false;if(app)app.inert=true;ddr.querySelector('.dt-scroll').scrollTop=0;ddr.querySelector('.dt-x').focus()};
+  sr.addEventListener('click',e=>{setDR();const rc=e.target.closest('tr.rowclick');if(rc&&!e.target.closest('a,button,input,select,label')){const tg=rc.querySelector('a.rowlink,[data-rpt]');if(tg){tg.click();return}}
+    const dd=e.target.closest('[data-details]');if(dd){openD(dd);return}
+    const tb=e.target.closest('[data-dtab]');if(tb){dState.tab=tb.dataset.dtab;renderD();ddr.querySelector(`[data-dtab="${tb.dataset.dtab}"]`).focus();return}
+    if(e.target.closest('[data-latest]')){closeD(true);openR(dlast.dataset.wo,dlast);return}
+    if(e.target.closest('.dt-x')){closeD();return}
+    if(e.target===scrim&&!ddr.hidden){closeD();return}
+    const b=e.target.closest('[data-rpt]');if(b){openR(b.dataset.rpt,b);return}
+    if(e.target.closest('.rp-x')||e.target===scrim)closeR();
+    if(e.target.closest('.rp-open'))setTimeout(closeR,0)});
+  sr.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddr.hidden){e.preventDefault();closeD();return}if(e.key==='Escape'&&!drawer.hidden){e.preventDefault();closeR()}
+    const od=!ddr.hidden?ddr:!drawer.hidden?drawer:null;
+    if(e.key==='Tab'&&od){const f=[...od.querySelectorAll('button,a[href],[tabindex="0"]')];const first=f[0],last=f[f.length-1];const a=sr.activeElement;
+      if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
+  window.addEventListener('hashchange',()=>{if(!drawer.hidden||!ddr.hidden){drawer.hidden=true;ddr.hidden=true;scrim.hidden=true;if(app)app.inert=false}});}
+const $=id=>sr.getElementById(id);
+const O={landFilter:'All',findStatus:'All',findType:null,findQ:'',findSort:{k:null,d:1},mSort:{k:null,d:1},mQ:'',siteQ:'',surveyTab:'All',landSort:{k:null,d:1},sSort:{k:null,d:1},svSort:{k:null,d:1}};
+const pg=(label,pages)=>`<div class="pager"><div class="grp2"><span>Showing 1–25 of ${label}</span><label class="sr-only" for="opp-${slug(label)}">Rows per page</label><select class="select" id="opp-${slug(label)}"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><span>Page 1 of ${pages}</span></div><div class="grp2"><button class="btn sm" type="button">${ICON.left}Back</button><button class="btn sm" type="button">Next${ICON.right}</button></div></div>`;
+const sb=(id,ph,val='')=>`<div class="search" style="width:240px;max-width:100%"><label class="sr-only" for="${id}">${ph}</label><input class="input" id="${id}" type="search" placeholder="${ph}" value="${val}">${ICON.search}</div>`;
+const CN=Object.keys(COND);
+
+const HI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const HIC={site:HI('<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/>'),drop:HI('<path d="M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z"/>'),
+  findings:HI('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'),risk:HI('<path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17h.01"/>'),
+  surveys:HI('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11h6M9 15h4"/>'),up:HI('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:HI('<path d="M12 5v14M6 13l6 6 6-6"/>'),leaf:HI('<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l7-7"/>'),info:HI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),right:HI('<path d="m9 6 6 6-6 6"/>')};
+const HF={surveys:'--c:#0f766e;--t:#e6f6f4',stations:'--c:#0369a1;--t:#e8f4fd',findings:'--c:#c2410c;--t:#fff1e8',risk:'--c:#b91c1c;--t:#fdeeee'};
+const hDelta=(k,up,txt)=>`<span class="hy-delta ${k}">${up?HIC.up:''}${up?'<span class="sr-only">Up </span>':''}${txt}</span>`;
+const hKpi=(f,ic,label,val,extra,link,href)=>`<article class="hy-kpi" style="${HF[f]}"><div class="head"><span class="ic">${ic}</span><p>${label}</p>${link?`<a class="link" href="${href}" aria-label="${link}">View ${HIC.right}</a>`:''}</div><div class="val"><strong>${val}</strong>${extra}</div></article>`;
+function hKpis(){return `<div class="hy-kpis">
+  ${hKpi('surveys',HIC.site,'Sites in portfolio','86','<span class="knote">13 not yet surveyed</span>')}
+  ${hKpi('stations',HIC.drop,'Stations managed','4,812',hDelta('flat',0,'No change'),'View stations','#landscape')}
+  ${hKpi('findings',HIC.findings,'Active findings','201',hDelta('bad',1,'18% vs last period'),'View all findings','#findings')}
+  ${hKpi('risk',HIC.risk,'High risk sites','12',hDelta('bad',1,'18% open risks'))}</div>`}
+function hLand(){
+  const o=LAND_DIST[0].c,ot=o.reduce((a,b)=>a+b),C=['critical','poor','fair','good'],N=['Critical','Poor','Fair','Good'];
+  const mix=(c,thin)=>`<div class="hy-mix ${thin?'thin':''}">${c.map((v,i)=>v?`<i class="c-${C[i]}" style="flex:${v}"></i>`:'').join('')}</div>`;
+  const dl=t=>{const k=t[0]==='up'?'good':t[0]==='down'?'bad':'flat';const txt=t[1].replace(/^[▲▼—]\s*/,'').replace(' period','');return `<span class="hy-delta ${k}">${t[0]==='up'?HIC.up:t[0]==='down'?HIC.down:''}${t[0]==='up'?'<span class="sr-only">Up </span>':t[0]==='down'?'<span class="sr-only">Down </span>':''}${txt}</span>`};
+  return `<section class="panel card"><div class="hy-ch"><div class="t"><div><h3>Landscape Health</h3><p>Overall condition across 142 surveyed sites, vs. prior period</p></div></div><a class="link" href="#landscape">View landscape health ${HIC.right}</a></div>
+  <div class="hy-mixhead"><div role="img" aria-label="Overall: ${N.map((n,i)=>n+' '+o[i]).join(', ')}">${mix(o)}</div>${dl(LAND_DIST[0].t)}</div>
+  <div class="hy-tiles">${N.map((n,i)=>`<div class="hy-tile"><span><i class="c-${C[i]}"></i>${n}</span><strong>${Math.round(o[i]/ot*100)}%</strong><small>${o[i]} sites</small></div>`).join('')}</div>
+  <div class="hy-cats">${LAND_DIST.slice(1).map(d=>`<div class="hy-cat"><span>${d.k}</span><div role="img" aria-label="${d.k}: ${N.map((n,i)=>n+' '+d.c[i]).join(', ')}">${mix(d.c,1)}</div>${dl(d.t)}</div>`).join('')}</div>
+  <div class="hy-note">${HIC.info}<span>36 sites rated Poor or Critical overall · 13 of 155 sites not yet surveyed</span></div></section>`}
+function hSurvey(link=true){const max=Math.max(...MONTHS.map(m=>m[1]));
+  return `<section class="panel card"><div class="hy-ch"><div class="t"><div><h3>Survey Tracker</h3><p>Surveys completed per month, last 8 months</p></div></div>${link?`<a class="link" href="#surveys">View survey history ${HIC.right}</a>`:''}</div>
+  <div class="hy-bars" role="img" aria-label="Surveys completed per month: ${MONTHS.map(m=>m.join(' ')).join(', ')}. August is the current month.">${MONTHS.map((m,i)=>`<div class="hy-bcol ${i===7?'now':''}"><span>${m[1]}</span><i style="height:${Math.round(m[1]/max*150)}px"></i></div>`).join('')}</div>
+  <div class="hy-months" aria-hidden="true">${MONTHS.map((m,i)=>`<span class="${i===7?'now':''}">${m[0]}</span>`).join('')}</div>
+  <div class="hy-metrics"><div class="hy-metric"><strong>142</strong><span>sites surveyed in 8 months</span></div><div class="hy-metric"><strong style="color:#b91c1c">13</strong><span>never surveyed</span></div><div class="hy-metric"><strong>122</strong><span>average surveys per month</span></div></div></section>`}
+function oOverview(){
+  const max=Math.max(...MONTHS.map(m=>m[1])), tmax=TOP[0][1], o=LAND_DIST[0].c, ot=o.reduce((a,b)=>a+b);
+  const mini=(k,c,t)=>`<div class="drow" style="grid-template-columns:64px minmax(0,1fr) 150px"><b style="font-size:14px">${k}</b><div class="bar" style="height:10px;border-radius:4px">${c.map((n,i)=>`<span class="c-${COND[CN[i]]}" style="flex:${n};min-width:0"></span>`).join('')}</div><span class="trend ${t[0]}" style="text-align:right;font-size:13px">${t[1].replace(' period','')}</span></div>`;
+  return `<div class="page" style="gap:12px;background:var(--bg);padding:0">
+  <h2 class="sr-only">Portfolio Overview</h2>
+  ${HYB?hKpis():`  <div class="stats">
+    <div class="panel stat"><div class="l"><span class="badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><p>Sites in Portfolio</p><strong>86</strong></div></div></div>
+    <div class="panel stat"><div class="l"><span class="badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></span><div><p>Stations under management</p><strong>4,812</strong></div></div><a class="link" href="#landscape">View</a></div>
+    <div class="panel stat"><div class="l"><span class="badge">${ICON.findings.replace(/16/g,'22')}</span><div><p>Active Findings</p><strong>201<span class="delta"><em>▲ 18%</em> from last period</span></strong></div></div><a class="link" href="#findings">View</a></div>
+    <div class="panel stat"><div class="l"><span class="badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18v-6a6 6 0 0 1 12 0v6M4 18h16M12 3v1M4.5 6l.8.8M19.5 6l-.8.8"/></svg></span><div><p>High Risk Sites</p><strong>12<span class="delta"><em>▲ 18%</em> open risks</span></strong></div></div></div>
+  </div>`}
+  <div class="grid2">
+    ${HYB?hSurvey():`    <section class="panel card"><div class="cardhead"><div><h3>Survey Tracker</h3><p class="sub">Surveys completed per month, last 8 months</p></div><a class="link" href="#surveys">Survey Tracker ${ICON.right}</a></div>
+      <div class="bars" role="img" aria-label="Surveys completed per month: ${MONTHS.map(m=>m.join(' ')).join(', ')}.">${MONTHS.map((m,i)=>`<div class="bcol ${i===7?'now':''}"><span>${m[1]}</span><i style="height:${Math.round(m[1]/max*120)}px"></i><span>${m[0]}</span></div>`).join('')}</div>
+      <div class="metrics"><div class="metric"><strong>142</strong><span>sites surveyed in 8 months</span></div><div class="metric"><strong style="color:var(--down)">13</strong><span>never surveyed</span></div><div class="metric"><strong>122</strong><span>monthly average surveys completed</span></div></div></section>`}
+    <section class="panel card"><div class="cardhead"><div><h3>Most reported findings</h3><p class="sub">Top 10 of the 12 finding types</p></div><a class="link" href="#findings">Findings ${ICON.right}</a></div>
+      <div class="toplist">${TOP.map(t=>`<div class="toprow"><span>${t[0]}</span><span class="track"><i style="width:${t[1]/tmax*100}%${HYB?';background:#006fa9':''}"></i></span><b>${t[1]}</b></div>`).join('')}</div></section>
+    ${HYB?hLand():`<section class="panel card"><div class="cardhead"><div><h3>Landscape Health</h3><p class="sub">Overall condition across 142 surveyed sites, vs. prior period</p></div><a class="link" href="#landscape">Landscape Health ${ICON.right}</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div class="bar" style="height:24px;border-radius:6px;flex:1 1 320px;max-width:480px">${o.map((n,i)=>`<span class="c-${COND[CN[i]]}" style="flex:${n}">${n}</span>`).join('')}</div><span class="trend up" style="font-size:14px;font-weight:700">▲ +4 pts vs last</span></div>
+      <div class="legend">${CN.map((k,i)=>`<span><i class="dot c-${COND[k]}" style="border-radius:2px"></i>${k} – ${pct(o[i],ot)}%</span>`).join('')}</div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">
+      <div style="display:flex;flex-direction:column;gap:14px">${LAND_DIST.slice(1).map(d=>mini(d.k,d.c,d.t)).join('')}</div>
+      <div class="callout">36 sites rated Poor or Critical overall · 13 of 155 sites not yet surveyed</div></section>`}
+    <section class="panel card"><div class="cardhead"><h3>Maintainer Performance</h3><a class="link" href="#maintainers">Maintainer Insights ${ICON.right}</a></div>
+      <table class="mtable"><thead><tr><th>Maintainer</th><th class="c">Active findings</th><th class="r">Median time to close</th></tr></thead><tbody>
+        <tr><td><div class="stack"><b style="font-size:14px">Copper Creek Irrigation</b><small>No high-impact findings closed</small></div></td><td class="c"><div class="stack"><b style="font-size:15px">12</b><small>8 high impact</small></div></td><td class="r big" style="color:var(--down)">—<span class="sr-only"> no closures</span></td></tr>
+        <tr><td><div class="stack"><b style="font-size:14px">Sierra Grounds Co.</b><small>42% of high-impact closed</small></div></td><td class="c"><div class="stack"><b style="font-size:15px">12</b><small>8 high impact</small></div></td><td class="r big" style="color:var(--down)">41d</td></tr>
+        <tr><td><div class="stack"><b style="font-size:14px">Del Rio Landscape Maintenance</b><small>51% of high-impact closed</small></div></td><td class="c"><div class="stack"><b style="font-size:15px">9</b><small>5 high impact</small></div></td><td class="r big">34d</td></tr>
+      </tbody></table>
+      <div class="warn"><span>Maintainers with no closures rank first, not last. Needs finding closed date, not available today.</span></div></section>
+  </div></div>`;
+}
+
+function oLandscape(){
+  const rows=sortRows(LAND_ROWS.filter(r=>O.landFilter==='All'||O.landFilter==='Surveyed'||(O.landFilter==='Stale'&&r.stale)),O.landSort,(r,k)=>['o','s','t','u'].includes(k)?CN.indexOf(r[k]):k==='last'?r.last.split('/').reverse().join(''):r[k]);
+  const dist=LAND_DIST.map(d=>{const t=d.c.reduce((a,b)=>a+b);
+    return `<div class="drow"><span class="muted">${d.k}</span><div><div class="bar" role="img" aria-label="${d.k}: ${CN.map((n,i)=>`${n} ${d.c[i]}`).join(', ')}">${d.c.map((n,i)=>`<span class="c-${COND[CN[i]]}" style="flex:${n}">${n}</span>`).join('')}</div>
+      <div class="bar-meta">Total ${t} · ${[3,2,1,0].map(i=>`${CN[i]} ${d.c[i]} (${pct(d.c[i],t)}%)`).join(' · ')}</div></div><span class="trend ${d.t[0]}">${d.t[1]}</span></div>`}).join('');
+  const ft=[['All',155],['Surveyed',142],['Not surveyed',10],['Stale',5]];
+  return `<div class="page"><section><div class="head"><div><h2>Landscape Condition</h2><p class="sub">Most recent condition per surveyed site (%), vs. prior YTD period</p></div><div class="legend">${CN.map(k=>`<span><i class="dot c-${COND[k]}"></i>${k}</span>`).join('')}</div></div>
+     <div class="dist" style="padding-top:22px">${dist}</div></section>
+   <section style="display:flex;flex-direction:column;gap:12px">
+     <div class="toolbar"><div class="utabs" role="group" aria-label="Filter sites">${ft.map(f=>`<button class="utab" type="button" data-land="${f[0]}" aria-pressed="${O.landFilter===f[0]}">${f[0]} <b>${f[1]}</b></button>`).join('')}</div>
+       <div class="legend"><span><i class="dot c-critical"></i>High Impact</span><span><i class="dot c-poor"></i>Elevated</span><span><i class="dot c-fair"></i>Moderate</span><span><i class="dot c-good"></i>Low</span><span><i class="dot c-info"></i>Informational</span></div></div>
+     <div class="tablewrap"><div class="scroll"><table><thead><tr><th>Site</th><th>Maintainer</th><th>Surveyed</th>${sortTh('Overall','o',O.landSort,'grp')}${sortTh('Shrub','s',O.landSort,'grp')}${sortTh('Tree','t',O.landSort,'grp')}${sortTh('Turf','u',O.landSort,'grp')}<th>Findings</th>${sortTh('Last survey','last',O.landSort)}<th><span class="sr-only">Open</span></th></tr></thead><tbody>
+       ${rows.length?rows.map(r=>`<tr><td><div class="stack"><span>${r.site}</span><small>${r.loc}</small></div></td><td class="muted">${r.m}</td><td>${r.sv}</td>${['o','s','t','u'].map(k=>`<td class="grp">${condCell(r[k])}</td>`).join('')}
+         <td><span class="mix" aria-hidden="true"><i class="c-critical" style="width:14px"></i><i class="c-poor" style="width:18px"></i><i class="c-fair" style="width:16px"></i><i class="c-good" style="width:46px"></i><i class="c-info" style="width:10px"></i></span>${r.f}</td>
+         <td><div class="stack"><span class="muted">${r.last}</span>${r.stale?'<small>Stale</small>':''}</div></td><td><button class="iconbtn" style="background:none;color:var(--muted)" type="button" aria-label="Open ${r.site}">${ICON.right}</button></td></tr>`).join('')
+       :`<tr><td colspan="11" class="empty">No sites in this sample match “${O.landFilter}”.</td></tr>`}</tbody></table></div>${pg('155 sites',7)}</div></section></div>`;
+}
+
+function oMaintainers(){
+  const rows=sortRows(MAINT.filter(m=>m.n.toLowerCase().includes(O.mQ.toLowerCase())),O.mSort,(r,k)=>k==='last'?-r.ago:r[k]);
+  return `<div class="page"><section><div class="head"><div><h2>Maintainer Insights</h2><p class="sub">Findings volume, response speed and completion by maintainer for the selected period</p></div>${sb('omq','Search maintainer name…',O.mQ)}</div>
+   <div class="tablewrap" style="margin-top:20px"><div class="scroll"><table><thead><tr><th>Maintainer</th>${sortTh('Sites','sites',O.mSort)}${sortTh('Total findings','total',O.mSort)}${sortTh('Active findings','active',O.mSort)}${sortTh('High impact findings','high',O.mSort)}${sortTh('Median time to close','mh',O.mSort)}${sortTh('Completion rate','ch',O.mSort)}${sortTh('Last activity','last',O.mSort)}</tr></thead><tbody>
+    ${rows.length?rows.map(m=>`<tr><td>${m.n}</td><td>${m.sites}</td><td>${m.total}</td><td><div class="stack"><span>${m.active}</span><small>across ${m.across} sites</small></div></td><td class="hot">${m.high}</td>
+      <td><div class="pair"><span>HIGH</span><b class="hot">${m.mh}d</b><span>STD</span><b style="font-weight:400">${m.ms}d</b></div></td><td><div class="pair"><span>HIGH</span><b class="hot">${m.ch}%</b><span>STD</span><b style="font-weight:400">${m.cs}%</b></div></td>
+      <td><div class="stack"><span class="muted">${m.last}</span><small>${m.ago} days ago</small></div></td></tr>`).join(''):`<tr><td colspan="8" class="empty">No maintainer matches “${O.mQ}”.</td></tr>`}
+   </tbody></table></div>${pg('155 maintainers',7)}</div></section></div>`;
+}
+
+function oFindings(){
+  const tmax=Math.max(...TYPES.map(t=>t[1]));
+  const ok=f=>O.findStatus==='All'||(O.findStatus==='Active'&&['In progress','Not started'].includes(f.status))||f.status===O.findStatus;
+  const q=O.findQ.toLowerCase();
+  let rows=FIND.filter(f=>ok(f)&&(!O.findType||f.t===O.findType)&&(!q||(f.t+f.site+f.st).toLowerCase().includes(q)));
+  rows=sortRows(rows,O.findSort,(r,k)=>k==='sev'?-r.sev:r[k]);
+  const col=arr=>arr.map(t=>`<button class="type" type="button" data-type="${t[0]}" aria-pressed="${O.findType===t[0]}"><span>${t[0]}</span><span class="track"><i style="width:${t[1]/tmax*100}%"></i></span><b>${t[1]}</b></button>`).join('');
+  const st=[['All',86],['Active',45],['Paused',29],['Completed',12]];
+  return `<div class="page"><section><h2 style="margin:0;font-size:18px;font-weight:600">Findings</h2>
+   <div class="toolbar" style="padding-top:16px"><div class="utabs" role="group" aria-label="Filter by status">${st.map(s=>`<button class="utab" type="button" data-fstat="${s[0]}" aria-pressed="${O.findStatus===s[0]}">${s[0]} <b>${s[1]}</b></button>`).join('')}</div>
+     <div class="controls"><label class="sr-only" for="o-fstatus">Status</label><select class="select w140" id="o-fstatus"><option>Status</option><option>In progress</option><option>Not started</option><option>Paused</option><option>Completed</option></select>
+     <label class="sr-only" for="o-fage">Age</label><select class="select" id="o-fage" style="width:96px"><option>Age</option><option>&lt; 30d</option><option>30–90d</option><option>&gt; 90d</option></select>${sb('ofq','Search type, site or station',O.findQ)}</div></div>
+   <div class="typehead" style="padding-top:24px"><span>Finding types</span><span style="font-size:12px">Select a finding type to filter the table below</span></div>
+   <div class="types" style="padding-top:8px"><div>${col(TYPES.slice(0,6))}</div><div>${col(TYPES.slice(6))}</div></div></section>
+  <div class="tablewrap"><div class="scroll"><table><thead><tr><th>Finding</th><th>Site</th><th>Maintainer</th><th>Station</th>${sortTh('Severity','sev',O.findSort)}<th>Status</th>${sortTh('Age','age',O.findSort)}<th>Reported</th></tr></thead><tbody>
+   ${rows.length?rows.map(f=>`<tr><td class="strong">${f.t}</td><td>${f.site}</td><td>${f.m}</td><td>${f.st}</td><td><span class="chip ${SEV[f.sev][1]}">${SEV[f.sev][0]}</span></td><td>${chip(f.status)}</td><td>${f.age}d</td><td>${f.rep}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">No findings in this sample match these filters.</td></tr>`}
+  </tbody></table></div>${pg('86 findings',4)}</div></div>`;
+}
+
+const oHead=`<tr><th>Site name</th><th>Maintainer</th><th>Total surveys</th><th>Surveys completed</th><th>8 month history</th><th>Latest survey</th><th><span class="sr-only">Open</span></th></tr>`;
+function oRow(s,pinned){
+  const name=`<div class="stack"><span class="nm">${s.n}</span><small>${s.loc}</small></div>`;
+  return `<tr class="${pinned?'pinned':''}"><td>${pinned?`<div style="display:flex;gap:12px;align-items:center"><a class="iconbtn" href="#surveys" aria-label="Back to all sites" style="width:28px;height:28px;background:var(--surface);border:1px solid var(--control);color:var(--ink)">${ICON.left}</a>${name}</div>`:`<a class="rowlink" href="#site-${slug(s.n)}" style="text-decoration:none">${name}</a>`}</td>
+   <td>${s.m}</td><td class="strong">${String(s.tot).padStart(2,'0')}</td><td class="strong">${String(s.done).padStart(2,'0')}</td><td>${hist(s.h)}</td>
+   <td><span style="display:inline-flex;gap:12px;align-items:center">${s.d} ${chip(s.s)}${s.s==='Completed'?'<button class="btn sm" type="button">View report</button>':''}</span></td>
+   <td style="text-align:right">${pinned?'':`<a class="chev" href="#site-${slug(s.n)}" aria-label="Open ${s.n}">${ICON.right}</a>`}</td></tr>`;
+}
+function oSurveys(){
+  const rows=SITES.filter(s=>s.n.toLowerCase().includes(O.siteQ.toLowerCase()));
+  return `<div class="page"><section style="display:flex;flex-direction:column;gap:20px"><div class="head" style="align-items:center"><h2>Sites</h2>${sb('osq','Search site name...',O.siteQ)}</div>
+   <div class="tablewrap"><div class="scroll"><table><thead>${oHead}</thead><tbody>${rows.length?rows.map(s=>oRow(s)).join(''):`<tr><td colspan="7" class="empty">No site matches “${O.siteQ}”.</td></tr>`}</tbody></table></div>${pg('155 sites',4)}</div></section></div>`;
+}
+const oldSurveyRows=rows=>`     <thead><tr><th>Survey type</th><th>Work order</th><th>Surveyor</th><th>Start date</th><th>Completed date</th><th>Latest survey</th><th><span class="sr-only">Actions</span></th></tr></thead>
+     <tbody>${rows.length?rows.map(r=>`<tr><td class="strong">Station by Station Wet</td><td>100819</td><td>Sierra Good</td><td>${r[0]}</td><td>${r[1]}</td><td><span style="display:inline-flex;gap:12px;align-items:center">${r[2]==='In progress'||r[2]==='Not started'?'':'02/18/2026 '}${chip(r[2])}${r[2]==='Completed'?'<button class="btn sm" type="button">View report</button>':''}</span></td><td></td></tr>`).join(''):`<tr><td colspan="7" class="empty">No ${O.surveyTab.toLowerCase()} surveys in this sample.</td></tr>`}`;
+const siteSurveysF=()=>{
+  const SO=['In progress','Paused','Not started','Completed'];
+  const dk=d=>d?d.slice(6)+d.slice(0,2)+d.slice(3,5):'0';
+  const list=sortRows(SURVEYS_F.filter(r=>O.surveyTab==='All'||r.s===O.surveyTab),O.svSort,(r,k)=>k==='sd'||k==='cd'?dk(r[k]):k==='s'?SO.indexOf(r.s):k==='wo'?+r.wo:r[k]);
+  const rpt='<button class="btn sm rptbtn" type="button">Report<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>';
+  const dash='<span class="muted">—</span>';
+  return `<thead><tr><th>Survey type</th>${sortTh('Work order','wo',O.svSort)}<th>Surveyor</th>${sortTh('Start date','sd',O.svSort)}${sortTh('Completed date','cd',O.svSort)}${sortTh('Status','s',O.svSort)}<th><span class="sr-only">Actions</span></th></tr></thead>
+     <tbody>${list.length?list.map(r=>`<tr${r.s==='Completed'?' class="rowclick"':''}><td class="strong">${r.t}</td><td>${r.wo}</td><td>${r.sv}</td><td>${r.sd||dash}</td><td>${r.cd||dash}</td><td>${chip(r.s)}</td><td style="text-align:right">${r.s==='Completed'?rpt.replace('type="button"',`type="button" data-rpt="${r.wo}" aria-haspopup="dialog"`):''}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">No ${O.surveyTab.toLowerCase()} surveys at this site.</td></tr>`}`;
+};
+function oSite(id,L=SITES,RW=oRow,FIN=false){
+  const i=Math.max(0,L.findIndex(s=>slug(s.n)===id)), s=L[i];
+  const prev=L[(i-1+L.length)%L.length], next=L[(i+1)%L.length];
+  const tabs=FIN?[['All',104],['Completed',88],['In progress',6],['Paused',5],['Not started',5]]:[['All',155],['Completed',142],['In progress',10],['Paused',5],['Not started',5]];
+  const rows=SURVEYS.filter(r=>O.surveyTab==='All'||r[2]===O.surveyTab);
+  return `<div class="page"><section style="display:flex;flex-direction:column;gap:20px">
+   <div class="head" style="align-items:center"><h2 class="crumb"><a href="#surveys">Sites</a><span class="muted" aria-hidden="true">/</span><span>${s.n}</span></h2>
+     <div class="seg"><a class="btn sm" href="#site-${slug(prev.n)}" style="text-decoration:none">${ICON.left}Prev Site</a><a class="btn sm" href="#site-${slug(next.n)}" style="text-decoration:none">Next Site${ICON.right}</a></div></div>
+   <div class="tablewrap"><div class="scroll"><table><thead>${oHead}</thead><tbody>${RW(s,true)}</tbody>
+     <tbody><tr><td colspan="7" style="padding:0;height:auto;border-bottom:0"><div class="subbar"><div><p class="count">104 surveys at this site</p>
+       <div class="utabs" role="group" aria-label="Filter surveys">${tabs.map(t=>`<button class="utab" type="button" data-stab="${t[0]}" aria-pressed="${O.surveyTab===t[0]}">${t[0]} <b>${t[1]}</b></button>`).join('')}</div></div>
+       <div class="controls"><label class="sr-only" for="o-svs">Status</label><select class="select w140" id="o-svs"><option>All statuses</option><option>Completed</option><option>In progress</option><option>Paused</option><option>Not started</option></select>
+       <div class="search" style="width:180px"><label class="sr-only" for="o-wo">Work order number</label><input class="input" id="o-wo" type="search" placeholder="Work Order No.">${ICON.search}</div></div></div></td></tr></tbody>
+     ${FIN?siteSurveysF():oldSurveyRows(rows)}</tbody>
+   </table></div>${pg('104 surveys',5)}</div></section></div>`;
+}
+
+/* ── Final (HYB) pages: same visual language as the Portfolio Overview ── */
+const C4=['critical','poor','fair','good'],N4=['Critical','Poor','Fair','Good'];
+const hMix=(c,cls='')=>`<div class="hy-mix ${cls}">${c.map((v,i)=>v?`<i class="c-${C4[i]}" style="flex:${v}"></i>`:'').join('')}</div>`;
+const hTrend=t=>{const k=t[0]==='up'?'good':t[0]==='down'?'bad':'flat';const txt=t[1].replace(/^[▲▼—]\s*/,'').replace(' period','');return `<span class="hy-delta ${k}">${t[0]==='up'?HIC.up:t[0]==='down'?HIC.down:''}${t[0]==='up'?'<span class="sr-only">Up </span>':t[0]==='down'?'<span class="sr-only">Down </span>':''}${txt}</span>`};
+const hHead=(title,sub,right='')=>`<div class="hy-ch"><div class="t"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div></div>${right}</div>`;
+const hRank=(rows,cls='')=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="toplist ${cls}">${rows.map(r=>`<div class="toprow"><span>${r[0]}</span><span class="track"><i style="width:${r[1]/mx*100}%;background:#006fa9"></i></span><b>${r[1]}</b></div>`).join('')}</div>`};
+const hTiles=(vals,names,cls,unit)=>{const t=vals.reduce((a,b)=>a+b);return `<div class="hy-tiles">${names.map((n,i)=>`<div class="hy-tile"><span><i class="${cls[i]}"></i>${n}</span><strong>${Math.round(vals[i]/t*100)}%</strong><small>${vals[i]} ${unit}</small></div>`).join('')}</div>`};
+
+function hLandPage(){
+  const F={All:r=>true,Surveyed:r=>!r.ns,'Not surveyed':r=>r.ns,Stale:r=>r.stale}[O.landFilter];
+  const TOT={All:[155,7],Surveyed:[142,6],'Not surveyed':[10,1],Stale:[5,1]}[O.landFilter];
+  const dkey=d=>d?d.slice(6)+d.slice(0,2)+d.slice(3,5):'';
+  const sv=LAND_ROWS_F.filter(r=>!r.ns),nsr=LAND_ROWS_F.filter(r=>r.ns);
+  const base=O.landFilter==='All'?[...sv.slice(0,7),nsr[0],...sv.slice(7,17),nsr[1],...sv.slice(17),...nsr.slice(2)]:LAND_ROWS_F;
+  const all=sortRows(base.filter(F),O.landSort,(r,k)=>['o','s','t','u'].includes(k)?CN.indexOf(r[k]):k==='last'?dkey(r.last):k==='f'?r.f:r[k]);
+  const rows=all.slice(0,25);
+  const SEVC=['critical','poor','fair','good','info'];
+  const fmix=r=>{const w=104;return `<span class="mix hy-fmix" aria-hidden="true">${r.fx.map((n,i)=>n?`<i class="c-${SEVC[i]}" style="width:${Math.max(4,Math.round(n/r.f*w))}px"></i>`:'').join('')}</span>`};
+  const cc=v=>v?condCell(v):'<span class="muted">—<span class="sr-only">Not surveyed</span></span>';
+  const pager=`<div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${TOT[0]} sites</span><label class="sr-only" for="opp-land">Rows per page</label><select class="select" id="opp-land"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><span>Page 1 of ${TOT[1]}</span></div><div class="grp2"><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${TOT[1]>1?'':'disabled'}>Next${ICON.right}</button></div></div>`;
+  const dist=LAND_DIST.map(d=>{const t=d.c.reduce((a,b)=>a+b);
+    return `<div class="hy-drow"><span class="nm">${d.k}</span><div><div class="hy-mix big" role="img" aria-label="${d.k}: ${N4.map((n,i)=>n+' '+d.c[i]).join(', ')}">${d.c.map((n,i)=>`<i class="c-${C4[i]}" style="flex:${n}">${n}</i>`).join('')}</div>
+      <p class="meta">Total ${t} · ${[3,2,1,0].map(i=>`${N4[i]} ${d.c[i]} (${pct(d.c[i],t)}%)`).join(' · ')}</p></div>${hTrend(d.t)}</div>`}).join('');
+  const ft=[['All',155],['Surveyed',142],['Not surveyed',10],['Stale',5]];
+  return `<div class="page hy-page">
+  <section class="panel card">${hHead('Landscape Health','Most recent condition per surveyed site (%), vs. prior YTD period',`<div class="legend">${N4.map((n,i)=>`<span><i class="dot c-${C4[i]}"></i>${n}</span>`).join('')}</div>`)}
+    <div class="hy-dist">${dist}</div></section>
+  <section class="panel card">
+    <div class="toolbar"><div class="utabs" role="group" aria-label="Filter sites">${ft.map(f=>`<button class="utab" type="button" data-land="${f[0]}" aria-pressed="${O.landFilter===f[0]}">${f[0]} <b>${f[1]}</b></button>`).join('')}</div>
+      <div class="legend"><span><i class="dot c-critical"></i>High Impact</span><span><i class="dot c-poor"></i>Elevated Impact</span><span><i class="dot c-fair"></i>Moderate Impact</span><span><i class="dot c-good"></i>Low Impact</span><span><i class="dot c-info"></i>Informational</span></div></div>
+    <div class="tablewrap"><div class="scroll"><table><thead><tr><th>Site</th><th>Maintainer</th><th>Surveyed</th>${sortTh('Overall','o',O.landSort)}${sortTh('Shrub','s',O.landSort)}${sortTh('Tree','t',O.landSort)}${sortTh('Turf','u',O.landSort)}${sortTh('Findings','f',O.landSort)}${sortTh('Last survey','last',O.landSort)}<th><span class="sr-only">Open</span></th></tr></thead><tbody>
+       ${rows.length?rows.map(r=>`<tr><td><div class="stack"><span>${r.site}</span><small>${r.loc}</small></div></td><td class="muted mcol">${r.m}</td><td>${r.sv}</td>${['o','s','t','u'].map(k=>`<td>${cc(r[k])}</td>`).join('')}
+         <td>${r.ns?'<span class="muted">—</span>':`<span class="fcell" tabindex="0" data-fx="${r.fx.join(',')}" aria-label="${r.f} findings: High ${r.fx[0]}, Elevated ${r.fx[1]}, Moderate ${r.fx[2]}, Low ${r.fx[3]}, Info ${r.fx[4]}">${fmix(r)}<span>${r.f}</span></span>`}</td>
+         <td>${r.ns?'<span class="muted">Not surveyed</span>':`<span class="lastsv">${r.last}${r.stale?'<span class="stale-tag"><i aria-hidden="true"></i>Stale</span>':''}</span>`}</td><td style="text-align:right">${r.ns?'':`<button class="btn sm rptbtn" type="button" data-details="${r.site}" data-wo="${(SURVEYS_F.filter(x=>x.s==='Completed')[r.f%17]||SURVEYS_F[0]).wo}" data-site="${r.site}" data-loc="${r.loc}" data-date="${r.last}" aria-haspopup="dialog" aria-label="Details for ${r.site}">Details<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>`}</td></tr>`).join('')
+       :`<tr><td colspan="10" class="empty">No sites match “${O.landFilter}”.</td></tr>`}</tbody></table></div>${pager}</div></section></div>`;
+}
+
+function hMaintPage(){
+  const rows=sortRows(MAINT.filter(m=>m.n.toLowerCase().includes(O.mQ.toLowerCase())),O.mSort,(r,k)=>k==='last'?-r.ago:r[k]);
+  const byTotal=[...MAINT].sort((a,b)=>b.total-a.total).map(m=>[m.n,m.total]);
+  const byActive=[...MAINT].sort((a,b)=>b.active-a.active).map(m=>[m.n,m.active]);
+  const pair=(h,s,u)=>`<div class="pair"><span>High</span><b class="hot">${h}${u}</b><span>Std</span><b style="font-weight:400">${s}${u}</b></div>`;
+  return `<div class="page hy-page"><h2 class="sr-only">Maintainer Insights</h2>
+  <div class="grid2">
+   <section class="panel card">${hHead('Total findings by maintainer','All findings reported at their sites in the selected period')}${hRank(byTotal,'wide')}</section>
+   <section class="panel card">${hHead('Active findings by maintainer','Findings still open today')}${hRank(byActive,'wide')}</section>
+  </div>
+  <section class="panel card">${hHead('Maintainers','Findings volume, response speed and completion for the selected period',sb('omq','Search maintainer name…',O.mQ))}
+   <div class="tablewrap"><div class="scroll"><table><thead><tr><th>Maintainer</th>${sortTh('Sites','sites',O.mSort)}${sortTh('Total findings','total',O.mSort)}${sortTh('Active findings','active',O.mSort)}${sortTh('High impact findings','high',O.mSort)}${sortTh('Median time to close','mh',O.mSort)}${sortTh('Completion rate','ch',O.mSort)}${sortTh('Last activity','last',O.mSort)}</tr></thead><tbody>
+    ${rows.length?rows.map(m=>`<tr><td class="strong">${m.n}</td><td>${m.sites}</td><td>${m.total}</td><td><div class="stack"><span>${m.active}</span><small>across ${m.across} sites</small></div></td><td class="hot">${m.high}</td>
+      <td>${pair(m.mh,m.ms,'d')}</td><td>${pair(m.ch,m.cs,'%')}</td>
+      <td><div class="stack"><span class="muted">${m.last}</span><small>${m.ago} days ago</small></div></td></tr>`).join(''):`<tr><td colspan="8" class="empty">No maintainer matches “${O.mQ}”.</td></tr>`}
+   </tbody></table></div>${pg('155 maintainers',7)}</div></section></div>`;
+}
+
+function hFindPage(){
+  const tmax=Math.max(...TYPES.map(t=>t[1]));
+  const ok=f=>O.findStatus==='All'||(O.findStatus==='Active'&&['In progress','Not started'].includes(f.status))||f.status===O.findStatus;
+  const q=O.findQ.toLowerCase();
+  let rows=FIND.filter(f=>ok(f)&&(!O.findType||f.t===O.findType)&&(!q||(f.t+f.site+f.st).toLowerCase().includes(q)));
+  rows=sortRows(rows,O.findSort,(r,k)=>k==='sev'?-r.sev:r[k]);
+  const sorted=[...TYPES].sort((a,b)=>b[1]-a[1]);
+  const col=arr=>arr.map(t=>`<button class="type" type="button" data-type="${t[0]}" aria-pressed="${O.findType===t[0]}"><span>${t[0]}</span><span class="track"><i style="width:${t[1]/tmax*100}%"></i></span><b>${t[1]}</b></button>`).join('');
+  const half=Math.ceil(sorted.length/2);
+  const st=[['All',86],['Active',45],['Paused',29],['Completed',12]];
+  const clear=O.findType?`<button class="btn sm soft" type="button" data-type="">Clear “${O.findType}”</button>`:'';
+  return `<div class="page hy-page"><h2 class="sr-only">Findings</h2>
+  <section class="panel card">${hHead('Findings by type','Select a type to filter the table below',clear)}
+   <div class="types"><div>${col(sorted.slice(0,half))}</div><div>${col(sorted.slice(half))}</div></div></section>
+  <section class="panel card">${hHead('All findings',`${rows.length} shown${O.findType?' · '+O.findType:''}`,`<div class="controls"><label class="sr-only" for="o-fstatus">Status</label><select class="select w140" id="o-fstatus"><option>Status</option><option>In progress</option><option>Not started</option><option>Paused</option><option>Completed</option></select>
+     <label class="sr-only" for="o-fage">Age</label><select class="select" id="o-fage" style="width:96px"><option>Age</option><option>&lt; 30d</option><option>30–90d</option><option>&gt; 90d</option></select>${sb('ofq','Search type, site or station',O.findQ)}</div>`)}
+   <div class="utabs" role="group" aria-label="Filter by status">${st.map(s=>`<button class="utab" type="button" data-fstat="${s[0]}" aria-pressed="${O.findStatus===s[0]}">${s[0]} <b>${s[1]}</b></button>`).join('')}</div>
+   <div class="tablewrap"><div class="scroll"><table><thead><tr><th>Finding</th><th>Site</th><th>Maintainer</th><th>Station</th>${sortTh('Severity','sev',O.findSort)}<th>Status</th>${sortTh('Age','age',O.findSort)}<th>Reported</th></tr></thead><tbody>
+   ${rows.length?rows.map(f=>`<tr><td class="strong">${f.t}</td><td>${f.site}</td><td>${f.m}</td><td>${f.st}</td><td><span class="chip ${SEV[f.sev][1]}">${SEV[f.sev][0]}</span></td><td>${chip(f.status)}</td><td>${f.age}d</td><td>${f.rep}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">No findings in this sample match these filters.</td></tr>`}
+  </tbody></table></div>${pg('86 findings',4)}</div></section></div>`;
+}
+
+const hHist=s=>{const done=s.h.filter(x=>x===1).length,prog=s.h.filter(x=>x===2).length;
+  return `<span class="hist2" role="img" aria-label="Last 8 months: ${done} completed, ${prog} in progress, ${8-done-prog} with no survey. This month: ${s.cur===2?'survey in progress':'no survey yet'}.">${s.h.map(x=>`<i class="${x===1?'done':x===2?'prog':''}"></i>`).join('')}<svg class="${s.cur===2?'prog':''}" width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5l6 10.5H1z" fill="currentColor"/></svg></span>`};
+function hSvRow(s,pinned){
+  const name=`<div class="stack"><span class="nm">${s.n}</span><small>${s.loc}</small></div>`;
+  return `<tr class="${pinned?'pinned':'rowclick'}"><td>${pinned?name:`<a class="rowlink" href="#site-${slug(s.n)}" style="text-decoration:none">${name}</a>`}</td>
+    <td>${s.m}</td><td class="c strong">${s.tot}</td><td class="c strong">${s.done}</td><td class="c">${hHist(s)}</td>
+    <td>${s.d}</td>
+    <td style="text-align:right">${pinned?'':`<a class="chev" href="#site-${slug(s.n)}" aria-label="Open ${s.n}">${ICON.right}</a>`}</td></tr>`;
+}
+function hSurveysPage(){
+  const q=O.siteQ.toLowerCase();
+  const dk=d=>d.slice(6)+d.slice(0,2)+d.slice(3,5);
+  const rows=sortRows(SITES_F.filter(s=>s.n.toLowerCase().includes(q)),O.sSort,(r,k)=>k==='d'?dk(r.d):k==='n'||k==='m'?r[k].toLowerCase():r[k]).slice(0,25);
+  const total=q?rows.length:155, pages=q?1:7;
+  return `<div class="page hy-page"><section class="panel card"><div class="hy-ch"><div class="t"><div><p class="kicker">All sites</p><h2 class="pgtitle">Sites</h2></div></div>${sb('osq','Search site name...',O.siteQ)}</div>
+   <div class="tablewrap"><div class="scroll"><table><thead><tr>${sortTh('Site name','n',O.sSort)}${sortTh('Maintainer','m',O.sSort)}${sortTh('Total surveys','tot',O.sSort,'c')}${sortTh('Surveys completed','done',O.sSort,'c')}<th class="c">8 month history</th>${sortTh('Latest survey','d',O.sSort)}<th><span class="sr-only">Open</span></th></tr></thead>
+   <tbody>${rows.length?rows.map(s=>hSvRow(s)).join(''):`<tr><td colspan="7" class="empty">No site matches “${O.siteQ}”.</td></tr>`}</tbody></table></div>
+   <div class="pager"><div class="grp2"><span>Showing 1–${rows.length} of ${total} sites</span><span>Page 1 of ${pages}</span></div><div class="grp2"><label class="sr-only" for="opp-sv">Rows per page</label><select class="select" id="opp-sv"><option>25 / page</option><option>50 / page</option><option>100 / page</option></select><button class="btn sm" type="button" disabled>${ICON.left}Back</button><button class="btn sm" type="button" ${pages>1?'':'disabled'}>Next${ICON.right}</button></div></div></div></section></div>`;
+}
+
+/* ── Survey report: side panel + full page (Final) ── */
+let RPT_SITE=null;
+const rptData=wo=>{
+  let sv=SURVEYS_F.find(r=>r.wo===wo)||SURVEYS_F.find(r=>r.s==='Completed');
+  const site=RPT_SITE||SITES_F[0];
+  if(site.d)sv={...sv,sd:site.d,cd:site.d};
+  let seed=+sv.wo+site.n.length*7;const rnd=n=>{seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*n)};
+  const pick=a=>a[rnd(a.length)];
+  const FT=['Operation - Station Not Operating','Leak - Mainline Pipe','Leak - Lateral Pipe','Leak - Valve','Leak - Sprinkler Head','Leak - Nozzle','Leak - Drip Tubing','Leak - Continuous Flow','Electrical - No Connect','Electrical - Valve Short','Electrical - Overcurrent','Electrical - Decoder','Electrical - Wire / Wire Splice','Electrical - Controller','Obstruction - Blocked Head','Obstruction - Clogged Nozzle','Obstruction - Raise/Lower Head','Pressure - Low','Pressure - High','Coverage - Overspray','Coverage - Area Wet','Coverage - Area Dry','Hardware - Valve Box Lid Missing','Safety - Trip Hazard'];
+  const COND=['Good','Good','Good','Fair','Poor'];
+  const names=['Front Side Turf SM6','Back Left Turf','Back Right Shrubs','Entry Planters','Parking Island Trees','Side Yard Drip','Courtyard Turf','Front Shrub Bed','Rear Slope Shrubs'];
+  const ctrl='TestWTPro3CAF-WT1';
+  const counts=FT.map(()=>0),sevT=[0,0,0,0,0];
+  const start=sv.sd||'06/04/2026';let mins=16*60+53;
+  const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')}${h>=12?'pm':'am'}`};
+  const startT=fmtT(mins);
+  const stations=names.map((nm,i)=>{mins+=6+rnd(14);const sev=[0,0,0,0,0];const hasF=rnd(9)<4;
+    if(hasF){const k=1+rnd(2);for(let j=0;j<k;j++){const sIdx=[0,1,1,2,2,2,3,4][rnd(8)];sev[sIdx]++;sevT[sIdx]++;counts[rnd(FT.length)]++}}
+    const turf=/Turf/.test(nm);
+    return {no:i+1,nm,time:fmtT(mins),brand:pick(['Hunter','Rain Bird','Toro']),type:turf?'Spray Head':pick(['Spray Head','Drip','Bubbler']),model:turf?pick(['Pro-Spray','1804','570Z']):pick(['XCZ-100','1401','PCS-050']),heads:4+rnd(12),
+      plant:turf?pick(['Warm Turf','Cool Turf']):pick(['Shrubs','Trees','Groundcover']),soil:pick(['Clay Loam','Sandy Loam','Loam']),sun:pick(['Sunny Most','Partial Shade','Full Sun']),slope:pick(['None 0-5%','Low 5-10%']),
+      sc:pick(COND),lc:pick(COND),sev,tot:sev.reduce((a,b)=>a+b,0)}});
+  const total=sevT.reduce((a,b)=>a+b,0);
+  const area=['Turf/Grass areas','Tree areas','Shrub areas','Overall'].map(a=>[a,pick(COND)]);
+  return {sv,site,FT,counts,total,sev:sevT,area,stations,ctrl,startT,withF:stations.filter(x=>x.tot).length};
+};
+const SEVN5=['High impact','Elevated impact','Moderate impact','Low impact','Informational'],SEVC5=['critical','poor','fair','good','info'];
+const sevTiles=(sev,lead)=>`<div class="rp-sev">${lead}${SEVN5.map((n,i)=>`<div class="rp-sevrow${sev[i]?'':' zero'}"><span><i class="sq c-${SEVC5[i]}"></i>${n}</span><b>${sev[i]}</b></div>`).join('')}</div>`;
+const condTile=(label,v)=>`<div class="rp-area"><span>${label}</span>${v==='n/a'?'<span class="cond-tag na">n/a</span>':`<span class="cond-tag c-${v.toLowerCase()}">${v}</span>`}</div>`;
+const dl=rows=>`<dl class="rp-dl">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`;
+function reportBody(d,full){
+  const {sv,site,FT,counts,total,sev,area,stations,ctrl,startT,withF}=d;
+  const half=Math.ceil(FT.length/2);
+  const ft=arr=>arr.map(([f,c])=>`<div class="rp-f${c?'':' zero'}"><span>${f}</span><b>${c||'—'}</b></div>`).join('');
+  const pairs=FT.map((f,i)=>[f,counts[i]]);
+  const email=sv.sv.split(' ')[0][0].toLowerCase()+sv.sv.split(' ')[1].toLowerCase()+'@hydropoint.com';
+  const bldg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h5a1 1 0 0 1 1 1v11H14M8 7h2M8 11h2M8 15h2"/></svg>';
+  const wifi='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7 12.5a7.5 7.5 0 0 1 10 0"/><rect x="9" y="15" width="6" height="6" rx="1"/></svg>';
+  const survey=`<article class="rp-card${full?' full':''}">
+   <header class="rp-band"><span class="rp-ic" aria-hidden="true">${bldg}</span><div><h3>SiteManager Testing / ${site.n}</h3><p>3928 Katzman Dr. ${site.loc} 78728 USA</p></div><div class="rp-when"><span>${startT} ${sv.sd||sv.cd}</span><span>${sv.sv}</span></div></header>
+   <div class="rp-sec rp-info">
+     ${dl([['Survey type',sv.t],['Work order ID',sv.wo],['Date/time started',`${startT} ${sv.sd||sv.cd}`],['Total controllers','1'],['Total stations',String(stations.length)]])}
+     ${dl([['Surveyor name',sv.sv],['Surveyor phone','512-751-8250'],['Surveyor email',email],['Escorted by','n/a'],['Total assets','42'],['New assets','0']])}
+     <div class="rp-areas">${area.map(a=>condTile(a[0],a[1])).join('')}</div>
+   </div>
+   <div class="rp-sec rp-findings">
+     <div class="rp-flist"><h4>Findings by type</h4><div class="rp-fcols"><div>${ft(pairs.slice(0,half))}</div><div>${ft(pairs.slice(half))}</div></div></div>
+     ${sevTiles(sev,`<div class="rp-total"><span>Total findings captured</span><b>${total}</b></div>`)}
+   </div>
+   <div class="rp-sec"><h4>Photos</h4><div class="rp-photos">${[1,2,3,4].map(i=>`<figure><div class="rp-ph ph${(i-1)%3}" role="img" aria-label="Survey photo ${i} (placeholder)"></div><figcaption>Image ${i}</figcaption></figure>`).join('')}</div></div>
+  </article>`;
+  const controller=`<article class="rp-card"><header class="rp-band ctrl"><span class="rp-ic" aria-hidden="true">${wifi}</span><div><h3>${ctrl}</h3></div></header>
+   <div class="rp-sec rp-two">${dl([['Controller brand','WeatherTRAK'],['Controller model','n/a'],['Serial number','10059748']])}
+     ${sevTiles([0,0,0,0,0],`${condTile('Controller condition','n/a')}<div class="rp-total"><span>Stations with findings</span><b>${withF}/${stations.length}</b></div><div class="rp-total"><span>Findings assigned to controller</span><b>0</b></div>`)}</div></article>`;
+  const st=stations.map(x=>`<article class="rp-card"><header class="rp-band light"><span class="rp-ic sl" aria-hidden="true">SL</span><div><h3>${x.no} - ${x.nm}</h3><p>${ctrl}</p></div><div class="rp-when"><span>${x.time} ${sv.sd||sv.cd}</span><span>${sv.sv}</span></div></header>
+   <div class="rp-sec rp-info">${dl([['Sprinkler head brand',x.brand],['Sprinkler head type',x.type],['Sprinkler head model',x.model],['Total head count',String(x.heads)]])}${dl([['Plant type',x.plant],['Soil type',x.soil],['Sun exposure',x.sun],['Station slope',x.slope]])}
+     ${sevTiles(x.sev,`${condTile('Station condition',x.sc)}${condTile('Landscape condition',x.lc)}<div class="rp-total"><span>Total findings captured</span><b>${x.tot}</b></div>`)}</div></article>`).join('');
+  return `<div class="rp-stack">${survey}${controller}${st}</div>`;
+}
+const exportSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+function hReportPage(wo){
+  const d=rptData(wo);
+  return `<div class="page hy-page"><section class="panel card">
+   <div class="head" style="align-items:flex-end"><div><a class="backlink" href="#site-${slug(d.site.n)}">${ICON.left}${d.site.n}</a><h2 class="crumb"><a href="#surveys">Sites</a><span class="muted" aria-hidden="true">/</span><a href="#site-${slug(d.site.n)}">${d.site.n}</a><span class="muted" aria-hidden="true">/</span><span>${d.sv.t} · ${d.sv.cd}</span></h2></div>
+   <button class="btn" type="button" style="background:var(--brand);color:#fff;border-color:var(--brand)">${exportSvg}Export findings</button></div>
+   ${reportBody(d,true)}</section></div>`;
+}
+
+const OTABS=[['overview','Portfolio Overview'],['surveys','Survey Tracker'],['findings','Findings'],['maintainers','Maintainer Insights'],['landscape','Landscape Health']];
+function render(){
+  const h=(location.hash||'#overview').slice(1);
+  const key=h.startsWith('site-')||h.startsWith('report-')?'surveys':(OTABS.some(t=>t[0]===h)?h:'overview');
+  $('o-tabs').innerHTML=OTABS.map(t=>`<a class="tab" href="#${t[0]}" ${t[0]===key?'aria-current="page"':''}>${ICON[t[0]]}${HYB?`<span class="tl" data-t="${t[1]}">${t[1]}</span>`:t[1]}</a>`).join('');
+  const m=$('o-main');m.style.background=key==='overview'?'transparent':'';m.style.border=key==='overview'?'0':'';
+  m.innerHTML=HYB&&h.startsWith('report-')?hReportPage(h.slice(7)):h.startsWith('site-')?(HYB?oSite(h.slice(5),SITES_F,hSvRow,true).replace('<div class="page"><section style="display:flex;flex-direction:column;gap:20px">','<div class="page hy-page"><section class="panel card">').replace('<div class="head" style="align-items:center"><h2 class="crumb">',`<div class="head" style="align-items:flex-end"><div><a class="backlink" href="#surveys">${ICON.left}All sites</a><h2 class="crumb">`).replace('</span></h2>\n     <div class="seg">','</span></h2></div>\n     <div class="seg">').replace('<th>Total surveys</th><th>Surveys completed</th><th>8 month history</th>','<th class="c">Total surveys</th><th class="c">Surveys completed</th><th class="c">8 month history</th>').replaceAll('<button class="btn sm" type="button">View report</button>','<button class="btn sm rptbtn" type="button">Report<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>').replace(/(<button class="btn sm rptbtn"[\s\S]*?<\/button>)(<\/span><\/td>)<td><\/td>/g,'$2<td style="text-align:right">$1</td>'):oSite(h.slice(5))):(HYB?{overview:oOverview,surveys:hSurveysPage,findings:hFindPage,maintainers:hMaintPage,landscape:hLandPage}:{overview:oOverview,surveys:oSurveys,findings:oFindings,maintainers:oMaintainers,landscape:oLandscape})[key]();
+}
+function rr(fid){const pos=fid&&$(fid)?.selectionStart;render();if(fid){const el=$(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}}
+if(HYB)window.renderFinal=render; else window.renderOrig=render;
+window.addEventListener('hashchange',()=>{if(!host.hidden){O.surveyTab='All';render()}});
+$('o-main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,view=(location.hash||'#overview').slice(1);
+  if(d.land){O.landFilter=d.land;return rr()}
+  if(d.fstat){O.findStatus=d.fstat;return rr()}
+  if(d.type!==undefined){O.findType=d.type&&O.findType!==d.type?d.type:null;return rr()}
+  if(d.stab){O.surveyTab=d.stab;return rr()}
+  if(d.sort){const st=view==='maintainers'?O.mSort:view==='findings'?O.findSort:view==='surveys'?O.sSort:view.startsWith('site-')?O.svSort:O.landSort;st.d=st.k===d.sort?-st.d:1;st.k=d.sort;rr();sr.querySelector(`[data-sort="${d.sort}"]`)?.focus()}
+});
+$('o-main').addEventListener('input',e=>{const id=e.target.id;
+  if(id==='ofq'){O.findQ=e.target.value;rr(id)} if(id==='omq'){O.mQ=e.target.value;rr(id)} if(id==='osq'){O.siteQ=e.target.value;rr(id)}});
+['o-range','o-view'].forEach(gid=>$(gid).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...$(gid).children].forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.className='btn '+(on?'solid':(gid==='o-range'?'soft':''))})}));
+if(!host.hidden)render();
+}
+mountOrig('final',true);
+</script>
+</body></html>
