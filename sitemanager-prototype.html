@@ -1531,5 +1531,9 @@ $('o-main').addEventListener('input',e=>{const id=e.target.id;
 if(!host.hidden)render();
 }
 mountOrig('final',true);
+// embedded in the case study: grow to content height, keep drawers inside the visible part of the page
+if(window.parent!==window){const h=document.getElementById('final');const st=document.createElement('style');
+ st.textContent='.body{min-height:0!important;padding-bottom:16px!important}.rp-drawer,.rp-scrim{top:var(--et,0px)!important;bottom:auto!important;height:var(--eh,100vh)!important}';
+ h.shadowRoot.appendChild(st);document.documentElement.style.overflow='hidden';}
 </script>
 </body></html>

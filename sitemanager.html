@@ -96,8 +96,10 @@ a{color:var(--green)}
 .blk .eyebrow{margin-bottom:4px}
 .blk h3{margin:0;font-size:24px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
 .blk p{margin:6px 0 0;font-size:18px;color:var(--ink2);max-width:42em}
-.proto{margin-top:24px;height:min(820px,82vh);border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#EAEFF3}
-.proto iframe{display:block;width:100%;height:100%;border:0}
+.proto{position:relative;margin-top:24px;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#EAEFF3}
+.proto iframe{display:block;width:100%;height:1800px;border:0}
+.rail{transition:opacity .25s,visibility 0s}
+body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
 .blk p.cap{max-width:none;margin-top:16px;text-align:center;font-style:italic;font-size:16px}
 .cap .full{margin-left:12px;font-style:normal;font-size:15px;font-weight:500;color:var(--green);white-space:nowrap}
 .changes h3{margin:0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.02em}
@@ -183,14 +185,14 @@ a{color:var(--green)}
 .arch{margin-top:40px;border-radius:16px;overflow:hidden}
 .road{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:center;margin-top:var(--gap-sec);padding:24px;border-radius:8px;background:var(--plate)}
 .road h3{display:flex;align-items:center;gap:12px;margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
-.road h3 img{width:40px;height:40px}
+.road h3 .ic,.why h4 .ic{flex:none;width:40px;height:40px}
 .road p{margin:0;font-size:16px;color:#000;letter-spacing:-.01em}
 @media (max-width:760px){.road{grid-template-columns:1fr}}
 
 /* portfolio overview */
 .solhead .sub{margin:4px 0 0;font-size:18px;color:var(--ink2)}
 .solhead .p em{font-style:italic}
-.annot{margin-top:56px;border-radius:12px;overflow:hidden;background:var(--plate)}
+.annot{width:100%;margin-top:40px;padding:clamp(12px,3vw,40px);box-sizing:border-box}
 .expl{margin-top:84px}
 .expl .p{margin-top:8px}
 .ecards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 0;padding:0;list-style:none}
@@ -202,26 +204,34 @@ a{color:var(--green)}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:84px}
 .why>div{display:flex;flex-direction:column;gap:54px;padding:24px;border-radius:8px;background:var(--plate)}
 .why h4{display:flex;align-items:center;gap:12px;margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
-.why h4 img{width:40px;height:40px}
+
 .why p{margin:0;font-size:16px;color:#000}
 @media (max-width:760px){.why{grid-template-columns:1fr}}
 
 /* survey tracker */
-.ba{display:grid;grid-template-columns:92px 1fr;gap:4px;margin-top:64px;transition:grid-template-columns .5s cubic-bezier(.2,.8,.2,1)}
-.ba.flip{grid-template-columns:1fr 92px}
-.ba>div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;border-radius:12px;min-height:0}
-.ba .bf{background:#F7F7F7;padding:20px 10px}.ba .af{background:#EEEEEE}
-.ba h3{margin:0;font-size:16px;font-weight:700;font-style:italic;color:var(--ink2)}
-.ba button{appearance:none;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:inherit}
-.ba .vw{position:relative;width:100%;overflow:hidden;border-radius:6px;flex:1}
-.ba .bf .vw video{height:100%;width:auto;max-width:none;min-width:100%;object-fit:cover;object-position:left top}
-.ba .bf .vw{height:545px}
-.ba .af .vw{max-height:545px}
-.ba.flip .bf .vw{height:auto}.ba.flip .bf .vw video{width:100%;height:auto}
-.ba.flip .af .vw{height:545px}.ba.flip .af .vw video{height:100%;width:auto;max-width:none;object-fit:cover;object-position:left top}
-.ba .cap{margin:6px 0 0}
-.ba .hint{font-size:12px;color:var(--muted);text-align:center}
-@media (max-width:760px){.ba,.ba.flip{grid-template-columns:1fr}.ba .bf .vw,.ba.flip .af .vw{height:auto}.ba .vw video{width:100%!important;height:auto!important}}
+.ba{--sh:92px;--vh:545px;display:flex;gap:4px;margin-top:64px}
+.ba .side{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 20px 16px;border-radius:12px;border:1px solid transparent;overflow:hidden;cursor:pointer;
+ width:var(--sh);flex:none;transition:width .6s cubic-bezier(.65,0,.35,1),background-color .3s,padding .6s cubic-bezier(.65,0,.35,1)}
+.ba .side:not(.open){padding-left:8px;padding-right:8px}
+.ba .bf{background:#F1EFEA;border-color:#E4E0D6}
+.ba .af{background:#EAF4EC;border-color:#CFE6D5}
+.ba .bf:not(.open):hover{background:#E8E4DB}.ba .af:not(.open):hover{background:#DDEEE1}
+.ba .side.open{width:calc(100% - var(--sh) - 4px);cursor:default}
+.ba .side.open.af{background:linear-gradient(160deg,#EDF6EF 0%,#F6FAF7 100%)}
+.ba .side.open.bf{background:#F4F2EE}
+.ba .lab{appearance:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:6px}
+.ba .side.open .lab{cursor:default}
+.ba h3{margin:0;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap}
+.ba .bf h3{background:#E6E4DF;color:#55534F}.ba .af h3{background:#D7EEDC;color:#1B6B30}
+.ba .exp{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:#fff;border:1px solid var(--hair);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:opacity .3s,transform .3s}
+.ba .side.open .exp{opacity:0;transform:scale(.6);height:0;margin-top:-8px;border:0}
+.ba .side:not(.open):hover .exp{transform:scale(1.08)}
+.ba .vw{position:relative;width:100%;height:var(--vh);border-radius:6px;overflow:hidden}
+.ba .vw video{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;object-fit:cover}
+.ba .side:not(.open) .vbtn{opacity:0;pointer-events:none}
+.ba .cap{margin:2px 0 0;white-space:nowrap;transition:opacity .3s}
+.ba .side:not(.open) .cap{opacity:0;height:0;margin:0;overflow:hidden}
+@media (max-width:760px){.ba{flex-direction:column}.ba .side,.ba .side.open{width:100%;cursor:default}.ba .exp{display:none}.ba .vw{height:auto;aspect-ratio:1600/874}.ba .vw video{width:100%;height:100%}.ba .side:not(.open) .cap{opacity:1;height:auto;margin-top:2px}.ba .side:not(.open) .vbtn{opacity:1;pointer-events:auto}}
 .uj{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:84px}
 .uj>div{border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:28px}
 .uj .old{background:#fff}
@@ -407,15 +417,15 @@ a{color:var(--green)}
    <div class="blk">
     <p class="eyebrow">Solution</p>
     <h3>Turned data-heavy survey reports into clear, actionable portfolio insights</h3>
-    <div class="proto"><iframe src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" loading="lazy"></iframe></div>
+    <div class="proto" id="proto"><iframe id="protoFrame" src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" scrolling="no"></iframe></div>
     <p class="cap">Vibecoded prototype you can explore <a class="full" href="sitemanager-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></p>
    </div>
    <div class="changes">
     <h3>What changed?</h3>
     <ol class="chg">
-     <li><div class="ln" aria-hidden="true"><span></span>01</div><h4>Simplified complex data</h4><p>Five analytics views organized around recurring facility management tasks</p></li>
-     <li><div class="ln" aria-hidden="true"><span></span>02</div><h4>Enabled cross-site comparison</h4><p>Comparative visualizations and scalable data tables to identify patterns across sites</p></li>
-     <li><div class="ln" aria-hidden="true"><span></span>03</div><h4>Connected insights to action</h4><p>Direct access to existing site-level maintenance workflows</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>01</div><h4>Monitor all sites from a single dashboard</h4><p>View landscape conditions, recurring issues and maintainer performance across the portfolio.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>02</div><h4>Spot critical sites without reading individual reports</h4><p>Compare landscape health and finding severity to prioritize maintenance.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>03</div><h4>Track months of inspections across locations</h4><p>Identify gaps in survey coverage and access historical reports from one table.</p></li>
     </ol>
    </div>
    <div class="blk">
@@ -500,7 +510,7 @@ a{color:var(--green)}
   </div>
   <img class="arch" src="assets/img/sitemanager/architecture.webp" alt="Information architecture: inputs (facility manager decisions and survey report data) branch into five management questions — Monitor, Verify, Prioritize, Compare, Evaluate — which map to Portfolio Overview, Survey Tracker, Findings, Landscape Condition and Maintainer Insights" width="2310" height="1325" loading="lazy">
   <div class="road">
-   <h3><img src="assets/img/sitemanager/icon-tradeoff.webp" alt="" width="40" height="40">Roadblock</h3>
+   <h3><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="30" height="10" rx="1.5"/><path d="M11 12l-5 10M19 12l-5 10M27 12l-5 10M35 14l-4 8"/><path d="M10 22v13M30 22v13M10 6v6M30 6v6M7 35h6M27 35h6"/></svg>Roadblock</h3>
    <p>What managers wanted to know wasn't always supported by existing survey data but the team didn’t have the bandwidth or the time to introduce new data collection requirements. Hence, I had to work around the already existing data in the survey reports.</p>
   </div>
  </section>
@@ -523,8 +533,8 @@ a{color:var(--green)}
    </ul>
   </div>
   <div class="why">
-   <div><h4><img src="assets/img/sitemanager/icon-tradeoff.webp" alt="" width="40" height="40">Why summary-led?</h4><p>Site-centric and exception-based approaches answered narrower questions. A summary-led view helped managers assess overall portfolio performance before deciding where to investigate.</p></div>
-   <div><h4><img src="assets/img/sitemanager/icon-tradeoff.webp" alt="" width="40" height="40">Accepted trade-off</h4><p>An additional navigation step for detailed analysis in exchange for a less cluttered landing page.</p></div>
+   <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 27c0-3-4-5.5-4-11a10 10 0 0 1 20 0c0 5.5-4 8-4 11z"/><path d="M15 31h10M17 35h6"/><path d="M20 13v6M17 16h6"/></svg>Why summary-led?</h4><p>Site-centric and exception-based approaches answered narrower questions. A summary-led view helped managers assess overall portfolio performance before deciding where to investigate.</p></div>
+   <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v28M12 34h16M8 11h24"/><circle cx="20" cy="6" r="1.5"/><path d="M8 11 3 23a5 5 0 0 0 10 0zM32 11l-5 12a5 5 0 0 0 10 0z"/></svg>Accepted trade-off</h4><p>An additional navigation step for detailed analysis in exchange for a less cluttered landing page.</p></div>
   </div>
  </section>
 
@@ -536,8 +546,16 @@ a{color:var(--green)}
    <p class="p" style="color:#000">Managers previously had to open individual sites to locate survey histories and reports, making inspection coverage difficult to track across the portfolio.</p>
   </div>
   <div class="ba" data-ba>
-   <div class="bf"><button type="button" data-ba-btn aria-pressed="false" aria-label="Show the before experience larger"><h3>Before</h3></button><div class="vw"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Before: the existing Asset Map experience for finding surveys"></video></div><span class="hint" aria-hidden="true">Tap to expand</span></div>
-   <div class="af"><h3>After</h3><div class="vw"><video data-v src="assets/img/sitemanager/survey-tracker.mp4" poster="assets/img/sitemanager/survey-tracker-poster.webp" muted loop playsinline preload="metadata" aria-label="After: the Survey Tracker, a table of every site with survey totals, an 8 month history and the latest survey"></video></div><p class="cap">GIF: New experience to view surveys</p></div>
+   <div class="side bf" data-side="before">
+    <button type="button" class="lab" aria-expanded="false"><h3>Before</h3><span class="exp" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg></span><span class="sr"> (show larger)</span></button>
+    <div class="vw"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Before: the existing Asset Map experience for finding and opening survey reports"></video></div>
+    <p class="cap">GIF: Existing experience to access survey reports</p>
+   </div>
+   <div class="side af open" data-side="after">
+    <button type="button" class="lab" aria-expanded="true"><h3>After</h3><span class="exp" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg></span><span class="sr"> (show larger)</span></button>
+    <div class="vw"><video data-v src="assets/img/sitemanager/survey-tracker.mp4" poster="assets/img/sitemanager/survey-tracker-poster.webp" muted loop playsinline preload="metadata" aria-label="After: the Survey Tracker, a table of every site with survey totals, an 8 month history and the latest survey"></video></div>
+    <p class="cap">GIF: New experience to view surveys</p>
+   </div>
   </div>
   <div class="uj">
    <div class="old"><span class="pill">Before</span><h3>Existing user journey</h3>
@@ -708,11 +726,29 @@ document.querySelectorAll('video[data-v]').forEach(v=>{
  if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!user)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)}
 });
 
-// ── before / after swap
-document.querySelectorAll('[data-ba]').forEach(ba=>{const b=ba.querySelector('[data-ba-btn]'),hint=ba.querySelector('.hint');
- const tog=()=>{const f=!ba.classList.contains('flip');ba.classList.toggle('flip',f);b.setAttribute('aria-pressed',f);b.setAttribute('aria-label',f?'Show the after experience larger':'Show the before experience larger');if(hint)hint.textContent=f?'Tap to shrink':'Tap to expand'};
- b.addEventListener('click',tog);ba.querySelector('.bf .vw').addEventListener('click',tog);ba.querySelector('.bf .vw').style.cursor='pointer'});
+// ── before / after: click either side to bring it forward
+document.querySelectorAll('[data-ba]').forEach(ba=>{const sides=[...ba.querySelectorAll('.side')];
+ const fit=()=>{const w=ba.clientWidth-96-40;ba.style.setProperty('--vh',Math.round(Math.max(200,w)/1.83)+'px')};
+ const open=t=>{sides.forEach(x=>{const o=x===t;x.classList.toggle('open',o);x.querySelector('.lab').setAttribute('aria-expanded',o)})};
+ sides.forEach(x=>x.addEventListener('click',e=>{if(e.target.closest('.vbtn'))return;if(!x.classList.contains('open'))open(x)}));
+ new ResizeObserver(fit).observe(ba);fit()});
 
+// ── prototype stage: full desktop width, full height, no inner scrolling
+(()=>{const box=document.getElementById('proto'),fr=document.getElementById('protoFrame');if(!box||!fr)return;
+ const size=()=>{box.style.width='';box.style.marginLeft='';const vw=document.documentElement.clientWidth;
+  if(vw>=1100){const w=Math.min(1440,vw-48),pl=box.parentElement.getBoundingClientRect().left;box.style.width=w+'px';box.style.marginLeft=((vw-w)/2-pl)+'px'}};
+ let host=null,doc=null;
+ const fit=()=>{if(!doc||!host)return;const h=Math.ceil(host.getBoundingClientRect().height);if(Math.abs(fr.offsetHeight-h)>1)fr.style.height=h+'px'};
+ const view=()=>{if(!host)return;const r=fr.getBoundingClientRect(),top=Math.max(0,-r.top),bot=Math.min(innerHeight,r.bottom);
+  host.style.setProperty('--et',top+'px');host.style.setProperty('--eh',Math.max(0,bot-Math.max(0,r.top))+'px');
+  const rail=document.querySelector('.rail'),rb=rail?rail.getBoundingClientRect():{top:0,bottom:0};document.body.classList.toggle('theater',r.top<rb.bottom+16&&r.bottom>rb.top-16&&box.getBoundingClientRect().left<220)};
+ fr.addEventListener('load',()=>{try{doc=fr.contentDocument;host=doc.getElementById('final');
+  const ro=new ResizeObserver(fit);ro.observe(doc.body);if(host)ro.observe(host);fit();view();
+  fr.contentWindow.addEventListener('hashchange',()=>{setTimeout(()=>{fit();const t=box.getBoundingClientRect().top;if(t<0)scrollTo({top:t+scrollY-24,behavior:'auto'})},30)});
+  fr.contentWindow.addEventListener('click',()=>setTimeout(fit,60));}catch(e){}});
+ let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;view()})},{passive:true});
+ addEventListener('resize',()=>{size();fit();view()});size();
+})();
 // ── decision tabs
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
 const sel=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()};
