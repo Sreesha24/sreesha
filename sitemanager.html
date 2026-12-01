@@ -591,7 +591,6 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
    <h3 id="dec-h">Key design decisions behind Survey Tracker</h3>
    <div class="tabs" role="tablist" aria-labelledby="dec-h">
     <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Structuring survey data</button>
-    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Report accessibility</button>
     <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Comparing survey history</button>
    </div>
 
@@ -618,17 +617,11 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
     </ol>
     <p class="dp" style="margin-top:40px">Layered drill-down gave survey histories room to scale, <b>but changing pages risked disorienting managers.</b> To solve that, here’s what I did:</p>
     <img class="annotated" data-zoom src="assets/img/sitemanager/sm-decision-annotated.webp" alt="Annotated site page: 1 Clear hierarchy, breadcrumbs establish the current scope. 2 Visual continuity, the selected site row becomes the page header with the same table details. 3 Less backtracking, Previous and Next enable direct site switching. 4 Scalable browsing, status tabs with counts help narrow large survey histories. 5 Open side drawer for details, review individual survey reports without leaving the survey history" width="2046" height="1012" loading="lazy">
-    <div class="dnav"><span></span><button type="button" class="next" data-goto="1"><span><small>Next decision</small>Report accessibility</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-   </div>
-
-   <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-    <p class="dk">Decision 02</p>
-    <h4 class="dh">Report accessibility</h4>
-    <p class="soon">This decision is being written up. Check back soon.</p>
-    <div class="dnav"><button type="button" class="prev" data-goto="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Structuring survey data</span></button><button type="button" class="next" data-goto="2"><span><small>Next decision</small>Comparing survey history</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="dnav"><span></span><button type="button" class="next" data-goto="1"><span><small>Next decision</small>Comparing survey history</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
    </div>
 
    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+    <p class="dk">Decision 02</p>
     <h4 class="dh">Making months of survey history scannable</h4>
     <p class="dp" style="color:#6E6E73">Bringing hundreds of survey histories into one table solved data access. It also raised a harder question: <span style="color:#1D1D1F">how could managers compare months of inspection activity without an overwhelmingly dense table?</span></p>
     <h5 class="dsub" style="font-size:32px;margin-top:48px">What I explored</h5>
@@ -660,7 +653,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
      </table>
     </div>
     <ul class="legend"><li><span class="dots"><i></i></span>Survey completed</li><li><span class="dots"><i class="n"></i></span>No survey</li><li><span class="dots"><i class="t"></i></span>Current month</li></ul>
-    <div class="dnav"><button type="button" class="prev" data-goto="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Report accessibility</span></button></div>
+    <div class="dnav"><button type="button" class="prev" data-goto="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Structuring survey data</span></button></div>
    </div>
   </div>
  </section>
