@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // stagger indexes for nav items and top links
-  document.querySelectorAll('.ruler__list > li, .toplinks > *').forEach((el, i, all) => {
+  document.querySelectorAll('.ruler__list > li, .toplinks > *, .hero__logos > li').forEach((el, i, all) => {
     const list = el.parentElement.children; el.style.setProperty('--i', [...list].indexOf(el));
   });
   // drop the intro class once it has played, so later hover/transition styles aren't affected
