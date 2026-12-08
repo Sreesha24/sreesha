@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmerseVR — Sreesha Suresh</title>
+<meta name="description" content="Designing a no-code VR lesson-planning platform that helps educators build immersive lessons without 3D expertise. Winner of 4 Indigo Design Awards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/apple-garamond-light-italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://framerusercontent.com">
+<link rel="stylesheet" href="css/cta.css">
+<link rel="stylesheet" href="css/case-study.css">
+<style>
+/* ImmerseVR-only additions, built from the shared case-study tokens */
+.hero .logo{width:auto;height:56px}
+.cs-img{display:block;width:100%;height:auto;border-radius:12px;background:var(--plate2)}
+.fig{margin:40px 0 0}
+
+/* walkthrough video (loads YouTube only on click) */
+.yt{position:relative;margin-top:24px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141312}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt button{appearance:none;position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.yt button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt .play{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border-radius:999px;background:rgba(20,19,18,.86);color:#fff;font:500 16px Inter,sans-serif;transition:background .2s,transform .2s}
+.yt button:hover .play{background:#141312;transform:scale(1.03)}
+
+/* 01 quote */
+.quote{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin:48px 0 0;padding:48px;border-radius:12px;background:var(--plate)}
+.quote blockquote{margin:0}
+.quote blockquote p{margin:0;font-size:clamp(20px,.8vw + 14px,24px);line-height:1.5;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.quote figcaption{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--muted)}
+.quote figcaption b{display:block;color:var(--ink);font-weight:600}
+.quote figcaption img{flex:none;width:auto;height:72px;border-radius:8px}
+@media (max-width:860px){.quote{grid-template-columns:1fr;padding:28px 20px}}
+.lede{margin-top:20px;max-width:46em}
+.motive{margin-top:72px}
+
+/* 02 research methods */
+.mth{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 0;padding:0;list-style:none}
+.mth li{display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:12px;background:#F0F0EF}
+.mth h3{display:flex;align-items:center;gap:10px;margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.mth .n{margin:-12px 0 0;font-size:15px;color:var(--muted)}
+.mth dl{margin:auto 0 0;display:flex;flex-direction:column;gap:14px}
+.mth dt{font-size:14px;color:var(--muted)}
+.mth dd{margin:2px 0 0;font-size:17px;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.mth .big{display:flex;align-items:baseline;gap:8px;font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-.02em}
+.mth .big span{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+@media (max-width:860px){.mth{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;align-items:center;margin:24px 0 0;padding:0;list-style:none}
+.shots img{width:100%;height:auto;border-radius:8px}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+.sub2{margin-top:var(--gap-sec)}
+.road h3{white-space:nowrap}
+
+/* insights: reuse the numbered "What changed?" pattern */
+.ins .chg h4{font-size:20px;line-height:1.4;letter-spacing:-.01em}
+.ins .chg p{margin-top:16px;padding-left:14px;border-left:2px solid var(--green);font-size:16px;line-height:1.55;color:#3A3935}
+.ins .chg p b{color:var(--ink);font-weight:600}
+
+/* 03 strategy */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0 0;padding:0;list-style:none}
+.qs li{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:12px;font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.qs li span{font-size:14px;font-weight:600;color:var(--green)}
+@media (max-width:860px){.qs{grid-template-columns:1fr}}
+.uj .old{border:1px solid var(--line)}
+.uj .q{margin:-12px 0 0;font-size:18px;color:var(--ink2)}
+.task{margin:40px 0 0;padding:40px 48px;border-radius:12px;background:var(--green-tint);text-align:center}
+.task p{margin:0;font-size:15px;font-weight:600;color:var(--green)}
+.task blockquote{margin:12px auto 0;max-width:28em;font-size:clamp(22px,1vw + 14px,28px);line-height:1.4;font-weight:500;letter-spacing:-.02em}
+.task .obs{margin-top:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.task ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:10px 0 0;padding:0;list-style:none}
+.task li{padding:6px 14px;border-radius:999px;background:#fff;font-size:15px;color:var(--ink2)}
+.task li b{font-weight:600;color:var(--ink)}
+@media (max-width:760px){.task{padding:28px 20px}}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.tests>li{display:flex;flex-direction:column;padding:16px 16px 28px;border-radius:12px;background:var(--plate)}
+.tests .vis{border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:16/9}
+.tests .vis img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.tests h4{margin:20px 12px 0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tests .tag{margin:16px 12px 0;align-self:flex-start}
+.tag.nt{background:#EEEDE8;color:#3A3935}
+.tests ul{margin:12px 12px 0;padding-left:20px;font-size:16px;line-height:1.5;color:var(--ink2)}
+.tests ul li+li{margin-top:6px}
+.tests .brk{margin:20px 12px 0;padding-top:16px;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.tests .brk b{font-weight:600}
+@media (max-width:860px){.tests{grid-template-columns:1fr}}
+.pivot{margin-top:84px;padding:48px;border-radius:12px;background:var(--green-tint);border:1px solid #CFE6D5}
+.pivot .eyebrow{color:var(--green);font-weight:600}
+.pivot .h2{max-width:30ch}
+.pivot .chips div{background:#fff}
+.pivot .chips b{font-size:24px;line-height:1.3}
+@media (max-width:760px){.pivot{padding:28px 20px}}
+
+/* 04 solution phases */
+.pain{margin:28px 0 0;padding:20px 24px;border-radius:8px;background:#F5F5F7}
+.pain p{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.pain blockquote{margin:6px 0 0;font-size:20px;line-height:1.45;font-weight:500;letter-spacing:-.015em;color:#1D1D1F}
+.ph-img{margin:40px 0 0}
+.ph-img+.ph-img{margin-top:32px}
+.ph-img figcaption{margin-top:12px;text-align:center;font-size:14px;color:#6B6A66}
+.ph-img img{border:1px solid var(--hair)}
+.sfs{display:flex;flex-direction:column;gap:24px;margin-top:48px}
+.sf{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 40px;align-items:center;padding:24px;border-radius:12px;background:var(--plate)}
+.sf img{width:100%;border-radius:8px}
+.sf h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.sf ul{margin:20px 0 0;padding:0;list-style:none}
+.sf li{display:flex;gap:12px;font-size:17px;line-height:1.5;color:var(--ink)}
+.sf li+li{margin-top:14px}
+.sf li svg{flex:none;margin-top:3px;color:var(--green)}
+@media (max-width:900px){.sf{grid-template-columns:1fr}}
+.ns .wrapup{margin-top:32px;padding:32px;border-radius:12px;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.ns .wrapup svg{color:var(--green)}
+.ns .wrapup p{margin:0;font-size:18px;line-height:1.55;color:var(--ink)}
+@media (max-width:640px){.ns .wrapup{grid-template-columns:1fr;padding:24px 20px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- left rail (wide screens): site menu + section nav -->
+<aside class="rail" aria-label="Page navigation">
+ <div class="mwrap" data-menu>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-a" aria-label="Menu"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span></button>
+  <ul class="mpop" id="menu-a">
+   <li><a href="index.html">Home</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#contact-footer">Contact</a></li>
+  </ul>
+ </div>
+ <nav class="secnav" aria-label="Sections"><ol data-secnav></ol></nav>
+</aside>
+
+<!-- top bar (smaller screens) -->
+<div class="tbar">
+ <div class="mwrap" data-menu>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-b" aria-label="Menu"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span></button>
+  <ul class="mpop" id="menu-b">
+   <li><a href="index.html">Home</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#contact-footer">Contact</a></li>
+  </ul>
+ </div>
+ <nav aria-label="Sections"><ol data-secnav></ol></nav>
+</div>
+
+<main id="main">
+ <!-- HERO -->
+ <header class="hero wrap">
+  <img class="logo" src="assets/img/logo-iu.webp" alt="Indiana University" width="176" height="166">
+  <h1 class="h1">Designing a VR lesson-planning platform that helps educators build immersive lessons without 3D expertise</h1>
+  <img class="hero-art" src="https://framerusercontent.com/images/CNAQrG0xB1BLx2N950Q1hLMrzY.png?scale-down-to=2048" alt="An educator wearing a VR headset builds a lesson in ImmerseVR: a floating lesson-builder window shows a 3D terrain model with the steps panel, object library and interaction cards around it" width="3924" height="2536" fetchpriority="high">
+  <dl class="meta">
+   <div><dt>Team</dt><dd>Team lead, VR technical advisor, educator partners, 1 Product Designer</dd></div>
+   <div><dt>My role</dt><dd>Solo UX Designer<br>Research → interaction design → validation</dd></div>
+   <div><dt>Platform</dt><dd>Extended Reality, Web<br>Emergent Technology Lab, IU</dd></div>
+   <div><dt>Deliverables</dt><dd>No-code VR lesson builder<br>Instructor &amp; student dashboards</dd></div>
+  </dl>
+ </header>
+
+ <!-- TL;DR -->
+ <section class="tldr-wrap wrap" id="tldr" data-nav="TL;DR" aria-labelledby="tldr-h">
+  <p class="tldr-label" aria-hidden="true">Here’s a Quick <em>TL;DR version</em><svg width="52" height="40" viewBox="0 0 52 40" fill="none"><path d="M2 4c10-3 22-3 30 4 6 5 9 14 10 26" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M33 26c3 3 6 6 9 9 3-5 5-9 7-12" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  <h2 class="sr" id="tldr-h">TL;DR</h2>
+  <div class="card">
+   <div class="row2">
+    <h3>What is ImmerseVR?</h3>
+    <p>A no-code VR lesson builder that enables educators to create immersive, interactive 3D learning experiences without technical expertise.</p>
+   </div>
+   <div class="row2">
+    <h3>My Role</h3>
+    <div><p>Solo UX Designer leading research → interaction design → validation</p><p>I collaborated with a small XR team to translate educator needs into spatial workflows.</p></div>
+   </div>
+   <div class="blk">
+    <p class="eyebrow">Problem</p>
+    <h3>73% of educators were interested in teaching with VR. Only 12% succeeded</h3>
+    <p>Most VR platforms aren’t designed around how educators teach, making VR lessons hard to plan, customize and scale in real classrooms.</p>
+   </div>
+   <div class="blk">
+    <p class="eyebrow">Solution</p>
+    <h3>A familiar, slide-like way to build VR lessons in 3 phases</h3>
+    <p class="cap protosub">Here’s a quick walkthrough of the product</p>
+    <div class="yt" data-yt="Csl3fObXGCo">
+     <button type="button" aria-label="Play the ImmerseVR product walkthrough video (loads YouTube)"><img src="https://i.ytimg.com/vi_webp/Csl3fObXGCo/sddefault.webp" alt="" width="640" height="480" loading="lazy"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Watch walkthrough</span></button>
+    </div>
+   </div>
+   <div class="changes">
+    <h3>What changed?</h3>
+    <ol class="chg">
+     <li><div class="ln" aria-hidden="true"><span></span>01</div><h4>Build lessons step by step, like slides</h4><p>Each step pairs a preset 3D scene with content overlays and a defined purpose.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>02</div><h4>Add interactivity without technical logic</h4><p>Guided interaction cards define what happens when a student touches or selects an object.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>03</div><h4>Check understanding inside VR</h4><p>Built-in assessment blocks test students while they’re immersed in the experience.</p></li>
+    </ol>
+   </div>
+   <div class="blk">
+    <p class="eyebrow">Impact</p>
+    <h3>Recognized globally and funded for medical training</h3>
+    <p>The platform won and was nominated for international design awards, and secured funding to continue development.</p>
+    <div class="stats">
+     <div class="stat k"><small>Indigo Design Awards 2026</small><div><b>4<span>categories won</span></b><p>UX, Interface &amp; Navigation, Apps for Digital Design, Virtual Reality (VR) Design, Interactive Design</p></div></div>
+     <div class="stat g"><small>UX Design Award 2026</small><div><b>Nominee</b><p>Excellent user experience in Web/XR, among 500+ submissions from 49 countries</p></div></div>
+     <div class="stat l"><small>Indiana University Health</small><div><b>MoU</b><p>Awarded funding and signed an MoU to develop the platform for medical training</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 01 CORE PROBLEM -->
+ <section class="sec wrap" id="problem" data-nav="Core problem" aria-labelledby="problem-h">
+  <p class="eyebrow">01 / Core Problem</p>
+  <div class="split">
+   <h2 class="h2" id="problem-h">Most VR platforms aren’t designed around how educators teach, making VR lessons hard to plan, customize and scale</h2>
+   <p class="p" style="color:#000">As a Product Designer at the Emergent Technology Lab at Indiana University, I collaborated with K-12 educators and university professors to understand VR-based teaching initiatives. Early conversations revealed the same pattern.</p>
+  </div>
+  <figure class="quote">
+   <blockquote><p>“I know what I want my students to learn, but when I open most VR tools, I’m not sure where to begin or how to turn my lesson into something usable.”</p></blockquote>
+   <figcaption><span><b>Prof. Zeb Wood</b>Media Arts and Science, Luddy School of Informatics</span></figcaption>
+  </figure>
+  <div class="again motive"><strong>This wasn’t a motivation problem. Educators wanted to use VR.</strong><p>So why weren’t they?</p></div>
+ </section>
+
+ <!-- 02 RESEARCH -->
+ <section class="sec wrap" id="research" data-nav="Research" aria-labelledby="research-h">
+  <p class="eyebrow">02 / Research</p>
+  <div class="split">
+   <h2 class="h2" id="research-h">To find out, we researched three user groups to understand where VR lesson planning breaks down</h2>
+   <p class="p" style="color:#000">Attitudes, workflows and real behaviour, from a broad survey down to watching educators use VR tools in person.</p>
+  </div>
+  <ol class="mth">
+   <li>
+    <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 9 1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15 9h1M15 15h1"/></svg>Survey</h3>
+    <p class="n">36 responses · 19 instructors, 17 students</p>
+    <dl><div><dt>Goal</dt><dd>Understand attitudes toward VR and current tool usage</dd></div>
+     <div><dt>Finding</dt><dd><span class="big">73%<span>interested in VR teaching</span></span><span class="big">12%<span>succeeded</span></span></dd></div></dl>
+   </li>
+   <li>
+    <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg>User interviews</h3>
+    <p class="n">12 participants</p>
+    <dl><div><dt>Goal</dt><dd>Deeply understand their workflows and mental models</dd></div>
+     <div><dt>Finding</dt><dd>Educators focus on the lesson and whether students understand and perform well. They’re used to building lessons on slides.</dd></div></dl>
+   </li>
+   <li>
+    <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>In-person observations</h3>
+    <p class="n">4 sessions</p>
+    <dl><div><dt>Goal</dt><dd>Analyze real vs. stated behaviour and drop-off points</dd></div>
+     <div><dt>Finding</dt><dd>Most educators felt uncomfortable and stopped when they saw the 3D interface. The gap was guided progression for non-technical users.</dd></div></dl>
+   </li>
+  </ol>
+  <figure style="margin:0">
+   <ul class="shots">
+    <li><img src="https://framerusercontent.com/images/zFCcqQRPKLNilXLcUVRJzVccZ0.png?scale-down-to=1024" alt="Remote research call with the team: product designer (me), team lead, VR technical advisor and a university professor who uses VR to teach" width="1385" height="476" loading="lazy"></li>
+    <li><img src="https://framerusercontent.com/images/8etc3aOOKrrGlockZfQcIKfO4.png" alt="User interview over video call with a participant, face blurred" width="439" height="137" loading="lazy"></li>
+    <li><img src="https://framerusercontent.com/images/r06CW3fMffrcIrR0X7MYwrnubM.png" alt="Another user interview over video call, participant’s face blurred" width="442" height="138" loading="lazy"></li>
+   </ul>
+   <figcaption class="cap">Screenshots from user interviews</figcaption>
+  </figure>
+
+  <div class="sub2" data-sub>
+   <div class="split">
+    <h2 class="h2">Next, we analyzed 8 VR platforms educators repeatedly mentioned in interviews</h2>
+    <p class="p" style="color:#000">Comparing each tool’s description, features, functionality, primary users and workflow model.</p>
+   </div>
+   <img class="cs-img fig" data-zoom src="https://framerusercontent.com/images/fvjiv4ATfutDKxa4rv2PegtDEko.png?scale-down-to=2048" alt="Competitive analysis table of VR platforms including Engage VR, Prisms VR, Mbryonic, CoSpaces and others, comparing description, features, functionality, primary users and workflow model" width="3216" height="1736" loading="lazy">
+   <div class="road">
+    <h3><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Main finding</h3>
+    <div class="road__txt">
+     <p>Every platform was designed for <b>content creators</b> (3D artists, game developers).</p>
+     <p class="road__call">Not for educators, who think in <b>learning objectives, not polygons.</b></p>
+    </div>
+   </div>
+  </div>
+
+  <div class="sub2 ins" data-sub>
+   <p class="eyebrow">Key insights</p>
+   <h2 class="h2">The problem was the complexity of existing VR lesson creation tools for non-technical users</h2>
+   <div class="changes" style="margin-top:40px">
+    <ol class="chg">
+     <li><div class="ln" aria-hidden="true"><span></span>01</div><h4>Drop-offs happened at first contact. The 3D interface was intimidating and the learning curve was high</h4><p><b>My learning:</b> The barrier was at the start of the product. Educators never got far enough to experience value, and the tools and mechanics were unfamiliar to non-technical users.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>02</div><h4>Existing VR tools nudged users to think about the 3D space more than the learning outcome</h4><p><b>My learning:</b> Existing tools were designed for 3D artists and game developers. They required a steep learning curve and increased cognitive load.</p></li>
+     <li><div class="ln" aria-hidden="true"><span></span>03</div><h4>Even completed lessons failed: students got lost in open environments without structure</h4><p><b>My learning:</b> Students weren’t sure what to interact with and progress wasn’t measurable. Without structure, even finished VR lessons made learning ineffective.</p></li>
+    </ol>
+   </div>
+  </div>
+ </section>
+
+ <!-- 03 DESIGN STRATEGY -->
+ <section class="sec wrap" id="strategy" data-nav="Design strategy" aria-labelledby="strategy-h">
+  <p class="eyebrow">03 / Design strategy</p>
+  <div class="split">
+   <h2 class="h2" id="strategy-h">I treated this as a mental model problem, not a usability one</h2>
+   <p class="p" style="color:#000">Most VR tools try to make 3D interfaces easier with better tutorials, simpler controls and guided onboarding. But the research told me something different: educators weren’t struggling with complexity. They were struggling with unfamiliarity.</p>
+  </div>
+  <div class="road">
+   <h3><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>The reframe</h3>
+   <div class="road__txt">
+    <p class="road__call" style="margin-top:0">This shifted my focus from <b>teaching educators to use VR</b> to <b>designing VR that matches their mental model.</b></p>
+   </div>
+  </div>
+  <ul class="qs" aria-label="Questions that guided ideation">
+   <li><span>Question 01</span>How might we build on existing habits instead of replacing them?</li>
+   <li><span>Question 02</span>What do educators already know how to do?</li>
+   <li><span>Question 03</span>Where does confidence break down?</li>
+  </ul>
+
+  <div class="sub2" data-sub>
+   <p class="eyebrow">Ideation</p>
+   <h2 class="h2">With these questions in mind, I explored two approaches to VR lesson creation to test my assumption</h2>
+   <div class="uj" style="margin-top:40px">
+    <div class="old"><span class="pill">Mental model A</span><h3>Scene-first</h3><p class="q">What if we made existing VR workflows easier?</p>
+     <ol class="flow"><li class="s"><span>01</span>Start</li><li class="a" aria-hidden="true">→</li><li class="s"><span>02</span>Build or edit 3D environment</li><li class="a" aria-hidden="true">→</li><li class="s"><span>03</span>Add lesson details</li></ol></div>
+    <div class="old"><span class="pill">Mental model B</span><h3>Lesson-first</h3><p class="q">What if we flipped the workflow entirely?</p>
+     <ol class="flow"><li class="s"><span>01</span>Start</li><li class="a" aria-hidden="true">→</li><li class="s"><span>02</span>Define learning goals</li><li class="a" aria-hidden="true">→</li><li class="s"><span>03</span>Add VR when needed</li></ol></div>
+   </div>
+  </div>
+
+  <div class="sub2" data-sub>
+   <p class="eyebrow">User testing</p>
+   <div class="split">
+    <h2 class="h2">I asked 8 educators to complete the same task with both prototypes</h2>
+    <p class="p" style="color:#000">We created quick, low-fidelity prototypes for both directions and tested them against the same task.</p>
+   </div>
+   <div class="task">
+    <p>The task</p>
+    <blockquote>“Create a 2-step VR lesson on your subject that you can teach this week.”</blockquote>
+    <p class="obs">What we observed</p>
+    <ul aria-label="What we observed"><li>Where educators hesitate</li><li>How confident they felt at each step</li><li>Whether they could complete the task without help</li></ul>
+   </div>
+   <ul class="tests">
+    <li>
+     <div class="vis"><img data-zoom src="https://framerusercontent.com/images/J0hZcWvSZvDAsDyAv1xwna1W4z8.png" alt="Scene-first prototype: an empty 3D canvas asking the user to select an environment to begin, with an educator wondering “Where do I begin?”" width="1051" height="522" loading="lazy"></div>
+     <span class="tag nt">Mental model A · Scene-first</span>
+     <h4>Educators felt intimidated about where to even begin</h4>
+     <ul><li>They hesitated at the blank canvas</li><li>Better onboarding doesn’t fix an unfamiliar starting point</li></ul>
+     <p class="brk"><b>Where confidence broke:</b> the moment they saw the 3D environment</p>
+    </li>
+    <li>
+     <div class="vis"><img data-zoom src="https://framerusercontent.com/images/DnQF2mIyDMQNWvpITGqYYmltkE.png?scale-down-to=2048" alt="Lesson-first prototype: a lesson page for “How Mountains Form” listing learning goals and lesson sections before any VR scene" width="1920" height="1079" loading="lazy"></div>
+     <span class="tag nt">Mental model B · Lesson-first</span>
+     <h4>Started stronger. Educators liked defining goals first</h4>
+     <ul><li>The interface still felt unfamiliar and the learning curve was high</li><li>Lacked visual anchors they trusted</li></ul>
+     <p class="brk"><b>Where confidence broke:</b> translating goals into VR structure</p>
+    </li>
+   </ul>
+  </div>
+
+  <div class="pivot" data-sub>
+   <p class="eyebrow">The pivot</p>
+   <h2 class="h2">Slides don’t just provide a familiar interface. They provide structure and progression, the backbone of every lesson</h2>
+   <div class="chips">
+    <div><b>100%</b><span>of educators used slide-based tools (PowerPoint, Google Slides, Keynote)</span></div>
+    <div><b>Plan, teach, think</b><span>Slides are how educators do all three</span></div>
+    <div><b>4-part structure</b><span>Every lesson follows Context → Content → Activity → Assessment</span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 04 SOLUTION -->
+ <section class="sec wrap" id="solution" data-nav="Solution" aria-labelledby="solution-h">
+  <p class="eyebrow">04 / The solution</p>
+  <div class="split solhead">
+   <h2 class="h2" id="solution-h">Designing a familiar way to build VR lessons in 3 phases</h2>
+   <p class="p" style="color:#000">Build, Interact and Assess follow the way educators already structure a lesson, so each phase answers one pain point from research.</p>
+  </div>
+
+  <div class="dec" style="margin-top:48px">
+   <h3 id="phase-h" class="sr">The three phases of the lesson builder</h3>
+   <div class="tabs" role="tablist" aria-labelledby="phase-h">
+    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Phase 1: Build</button>
+    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Phase 2: Interact</button>
+    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Phase 3: Assess</button>
+   </div>
+
+   <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+    <p class="dk">Phase 01</p>
+    <h4 class="dh">Build: every step is a self-contained unit, like a slide</h4>
+    <div class="pain"><p>User pain point</p><blockquote>“I know what I want to teach, but when I open VR tools, I don’t know where to start.”</blockquote></div>
+    <p class="dp">In Build, educators add steps the way they’d add slides. Each step has:</p>
+    <div class="chips"><div><b>A scene</b><span>3D environment selected from presets</span></div><div><b>Content overlays</b><span>2D text, images, prompts</span></div><div><b>A defined purpose</b><span>Context, exploration, reflection, assessment</span></div></div>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/H6oQryRSNL9s3CaVjRObum4b8.png?scale-down-to=2048" alt="Build phase in the lesson builder: a steps list on the left like a slide panel, the 3D scene canvas in the center and scene settings with environment presets on the right" width="3840" height="2166" loading="lazy"><figcaption>Build phase: steps panel, scene canvas and environment presets</figcaption></figure>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/FxaKrdtpnMDpFqrUq6fzval9yC0.png?scale-down-to=2048" alt="Annotated Build screen explaining the slide-like steps panel, preset environments and content overlays" width="4096" height="1711" loading="lazy"><figcaption>Annotated: how Build mirrors slide tools</figcaption></figure>
+    <div class="dnav"><span></span><button type="button" class="next" data-goto="1"><span><small>Next phase</small>Interact</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+   </div>
+
+   <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+    <p class="dk">Phase 02</p>
+    <h4 class="dh">Interact: guided interaction cards instead of technical logic</h4>
+    <div class="pain"><p>User pain point</p><blockquote>“I don’t know how to make my VR scene interactive, and I don’t understand technical logic.”</blockquote></div>
+    <p class="dp">The Interact phase uses simple, guided interaction cards that let educators define what happens when a student touches or selects an object. <b>These interactions become reusable flow cards</b> that can be applied to multiple objects across the lesson.</p>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/KUL6IfSRR6bn1mfFl2dyzr0Vs.png?scale-down-to=2048" alt="Interact phase: an object selected in the scene with an interaction panel on the right to add what happens on touch or select" width="3840" height="2204" loading="lazy"><figcaption>Interact phase: adding an interaction to an object</figcaption></figure>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/Tqj8m6z69KCfcWAZEshVsE7KM.png?scale-down-to=2048" alt="Annotated Add Interaction dialog: trigger and response choices, suggested interactions and reusable interaction cards" width="3426" height="1635" loading="lazy"><figcaption>Annotated: building an interaction from guided choices</figcaption></figure>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/kYfHnSscYmIWZMlJmQl0p3yxz5M.png?scale-down-to=2048" alt="Four-step interaction card flow: choose a trigger, pick a response, set feedback and apply the card to an object in the scene" width="4096" height="1538" loading="lazy"><figcaption>Interaction cards become reusable flows across the lesson</figcaption></figure>
+    <div class="dnav"><button type="button" class="prev" data-goto="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous phase</small>Build</span></button><button type="button" class="next" data-goto="2"><span><small>Next phase</small>Assess</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+   </div>
+
+   <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+    <p class="dk">Phase 03</p>
+    <h4 class="dh">Assess: built-in assessment blocks inside the VR lesson</h4>
+    <div class="pain"><p>User pain point</p><blockquote>“I can’t tell if students actually understood the lesson in VR.”</blockquote></div>
+    <p class="dp">The Assess phase lets educators insert built-in assessment blocks directly into the VR lesson. <b>These blocks help instructors test students while they’re immersed</b> in the experience.</p>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/Qpv116hIpmLf8C9Q2ZWuiJB9U.png?scale-down-to=2048" alt="Assess phase: a 3D model in the scene with an assessment block being configured in the right panel" width="3140" height="1840" loading="lazy"><figcaption>Assess phase: adding an assessment to a step</figcaption></figure>
+    <figure class="ph-img"><img class="cs-img" data-zoom src="https://framerusercontent.com/images/Y5tUmPsLVnKdaIMOebdKQcUO4A8.png?scale-down-to=2048" alt="Annotated Insert Assessment Block dialog showing assessment types such as multiple choice and object identification" width="3426" height="1635" loading="lazy"><figcaption>Annotated: choosing an assessment type</figcaption></figure>
+    <div class="dnav"><button type="button" class="prev" data-goto="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous phase</small>Interact</span></button></div>
+   </div>
+  </div>
+
+  <div class="sub2" data-sub>
+   <p class="eyebrow">Supporting features</p>
+   <div class="split">
+    <h2 class="h2">Beyond the lesson builder, we designed instructor and student dashboards</h2>
+    <p class="p" style="color:#000">These dashboards give instructors and students one place to create, manage and access VR lessons, turning the platform into an LMS.</p>
+   </div>
+   <div class="sfs">
+    <div class="sf">
+     <img data-zoom src="https://framerusercontent.com/images/EslNhFiy4YOlemuGgDMRhTKt7Q.png?scale-down-to=2048" alt="Instructor dashboard: “Welcome back, Prof. Zeb” with lesson insights, quick actions and a grid of the instructor’s VR lessons" width="3840" height="3056" loading="lazy">
+     <div><h3>Instructor dashboard</h3><ul>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Centralizes lesson creation, editing and publishing in one workspace</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Enables easy reuse and iteration of lessons across classes</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Controls student access and lesson distribution like an LMS</li>
+     </ul></div>
+    </div>
+    <div class="sf">
+     <img data-zoom src="https://framerusercontent.com/images/dO4oLUWaaFFwL1CPeY4Znps7oxw.png?scale-down-to=2048" alt="Student dashboard: “Welcome back, Alex” with assigned classes as lesson cards, upcoming lessons and announcements" width="5760" height="3900" loading="lazy">
+     <div><h3>Student dashboard</h3><ul>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Gives students a clear entry point to assigned VR lessons</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Explore 3D lessons on desktop as a backup, and exit the VR space anytime</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Supports guided, self-paced exploration of VR lessons</li>
+     </ul></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 05 NEXT PHASE -->
+ <section class="sec wrap ns" id="next" data-nav="Next phase" aria-labelledby="next-h">
+  <p class="eyebrow">05 / Next phase</p>
+  <div class="split">
+   <h2 class="h2" id="next-h">That’s a wrap! Next, taking ImmerseVR to medical training</h2>
+   <p class="p" style="color:#000">The project has been <b>awarded funding from Indiana University</b> and has <b>signed an MoU with IU Health</b> to further develop this platform to train medical students.</p>
+  </div>
+  <div class="wrapup">
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>
+   <p>This is an exciting step for us to lead this project to deployment.</p>
+  </div>
+ </section>
+
+ <!-- 06 KEY LEARNINGS -->
+ <section class="sec wrap" id="learnings" data-nav="Key learnings" aria-labelledby="learn-h">
+  <div class="learn">
+   <p class="eyebrow">06 / KEY TAKEAWAYS</p>
+   <h2 class="h2" id="learn-h">Taking the time to reflect</h2>
+   <div class="lcards">
+    <div><h3>Failure shaped the direction</h3><p>Multiple iterations failed, and that helped shape the right direction.</p></div>
+    <div><h3>Familiar beats simple</h3><p>Familiar user mental models reduce fear of complex tools and help users ease into new interfaces.</p></div>
+    <div><h3>Bold ideas need evidence</h3><p>Working on an unconventional idea taught me that strong ideas need stronger communication and data.</p></div>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
+
+<div class="site-end">
+<section class="cta wrap" id="contact" aria-label="Work with me">
+ <div class="cta__inner">
+  <h2 class="cta__title"><a href="mailto:sreesha24@gmail.com">Wor<em>k</em> w<em>i</em>th me</a></h2>
+  <span class="cta__badge" aria-label="Open to full-time roles"><span class="cta__badge-text" aria-hidden="true">Open to full-time roles</span><span class="cta__caret" aria-hidden="true"></span></span>
+  <svg class="garden garden--back" id="gardenBack" aria-hidden="true"></svg>
+  <svg class="garden garden--front" id="gardenFront" aria-hidden="true"></svg>
+ </div>
+</section>
+<footer class="footer" id="contact-footer">
+ <p class="footer__meta">© 2026 Sreesha Suresh</p>
+ <nav class="footer__links" aria-label="Contact links">
+  <a class="lk" href="https://drive.google.com/file/d/1b1VnWoGGykMFzYRLNkzvDyww56HtdHeI/view?usp=sharing" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">resume</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
+  <a class="lk" href="https://www.linkedin.com/in/sreesha-suresh/" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">linkedin</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
+  <button type="button" class="lk lk--copy" data-copy="sreesha24@gmail.com" aria-label="Copy email address sreesha24@gmail.com"><span class="lk__b">[</span><span class="lk__t">sreesha24@gmail.com</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span><span class="lk__toast" aria-hidden="true">copied</span></button>
+  <a class="lk" href="https://x.com/sreesha24" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">X</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
+ </nav>
+ <p class="footer__meta is-empty" id="lastVisitor">last visitor: <span></span></p>
+</footer>
+</div>
+<p class="sr" id="copyStatus" role="status" aria-live="polite"></p>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── missing images: keep the layout with a quiet placeholder
+const ph=i=>{const w=+i.getAttribute('width')||16,h=+i.getAttribute('height')||9;
+ i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#F2F2F0"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Inter,sans-serif" font-size="${Math.max(12,Math.round(w/40))}" fill="#6B6A66">Image coming soon</text></svg>`);};
+document.querySelectorAll('main img').forEach(i=>{if(i.complete&&i.naturalWidth===0&&!i.src.startsWith('data:'))ph(i);else i.addEventListener('error',()=>ph(i),{once:true})});
+
+// ── menus (same behaviour as SiteManager)
+const canHover=matchMedia('(hover:hover) and (pointer:fine)');
+document.querySelectorAll('[data-menu]').forEach(m=>{const b=m.querySelector('.mbtn');let t;
+ const set=o=>{clearTimeout(t);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ const close=()=>set(false);
+ m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&canHover.matches)set(true)});
+ m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&canHover.matches){clearTimeout(t);t=setTimeout(close,250)}});
+ b.addEventListener('click',e=>{e.stopPropagation();const hoverOpen=canHover.matches&&m.matches(':hover');set(hoverOpen?true:!m.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(!m.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus()}});});
+
+// ── section nav + scroll spy
+const secs=[...document.querySelectorAll('[data-nav]')];
+document.querySelectorAll('[data-secnav]').forEach(ol=>ol.innerHTML=secs.map(s=>`<li><a href="#${s.id}"><i aria-hidden="true"></i><span>${s.dataset.nav}</span></a></li>`).join(''));
+const spy=()=>{const y=innerHeight*.35;let cur=null;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y)cur=s}
+ document.querySelectorAll('[data-secnav] a').forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ const ta=cur&&document.querySelector(`.tbar [data-secnav] a[href="#${cur.id}"]`);if(ta){const ol=ta.closest('ol');if(ol.scrollWidth>ol.clientWidth){const l=ta.offsetLeft-ol.offsetLeft-8;if(Math.abs(ol.scrollLeft-l)>40)ol.scrollTo({left:l,behavior:RM?'auto':'smooth'})}}};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy()})},{passive:true});addEventListener('resize',spy);spy();
+
+// ── walkthrough video: swap the poster for YouTube only when asked
+document.querySelectorAll('[data-yt]').forEach(box=>{const b=box.querySelector('button');b.addEventListener('click',()=>{
+ const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+ f.title='ImmerseVR product walkthrough';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.replaceChildren(f);f.focus()})});
+
+// ── click any screenshot to see it full size
+(()=>{const d=document.getElementById('zoom'),im=d.querySelector('img');
+ document.querySelectorAll('[data-zoom]').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label',(i.alt||'Image')+', view larger');
+  const open=()=>{im.src=i.currentSrc||i.src;im.alt=i.alt;d.showModal()};
+  i.addEventListener('click',open);i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+ d.querySelector('.zx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});})();
+
+// ── phase tabs
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+const sel=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();sel((i+d+tabs.length)%tabs.length,true)}})});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.goto;sel(i);const box=document.querySelector('.tabs');scrollTo({top:box.getBoundingClientRect().top+scrollY-24,behavior:RM?'auto':'smooth'});tabs[i].focus({preventScroll:true})}));
+})();
+</script>
+<script src="js/garden.js"></script>
+<script>
+(()=>{const st=document.getElementById('copyStatus');document.querySelectorAll('.lk--copy').forEach(b=>{let t;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){}b.classList.add('is-copied');if(st){st.textContent='';setTimeout(()=>st.textContent='Email address copied',30)}clearTimeout(t);t=setTimeout(()=>b.classList.remove('is-copied'),1800)})})})();
+(()=>{const el=document.getElementById('lastVisitor');if(!el||location.protocol==='file:')return;let seen=false;try{seen=sessionStorage.getItem('lv-sent')==='1'}catch(e){}
+ fetch('/api/last-visitor',{method:seen?'GET':'POST'}).then(r=>r.json()).then(({last})=>{try{sessionStorage.setItem('lv-sent','1')}catch(e){}if(last){el.querySelector('span').textContent=last;el.classList.remove('is-empty')}}).catch(()=>{})})();
+</script>
+</body>
+</html>
