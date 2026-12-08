@@ -21,7 +21,6 @@ html.js.intro .toplinks > * { animation: in-down .5s cubic-bezier(.2,.8,.2,1) bo
 
 /* hero: photo pops, name fades up, then the bio lines and credentials settle in */
 html.js.intro .avatar { animation: pop .7s cubic-bezier(.3,1.4,.5,1) .35s both; }
-html.js.intro .hero__title { animation: in-up .5s cubic-bezier(.2,.8,.2,1) .55s both; }
 html.js.intro .hero__copy > p { animation: in-up .6s cubic-bezier(.2,.8,.2,1) both; }
 html.js.intro .hero__copy > p:nth-child(1) { animation-delay: .75s; }
 html.js.intro .hero__copy > p:nth-child(2) { animation-delay: .85s; }

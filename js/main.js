@@ -2,6 +2,44 @@
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- 1. Name types itself in; hovering the name or photo pops up the GIF ---------- */
+  const nameEl = document.getElementById('typedName');
+  const roleEl = document.getElementById('typedRole');
+  const caret = document.querySelector('.hero__title .caret');
+  const NAME = 'Sreesha Suresh', ROLE = ' · Product Designer';
+  if (nameEl && roleEl) {
+    if (reduceMotion) {
+      nameEl.textContent = NAME; roleEl.textContent = ROLE; caret.classList.add('is-done');
+    } else {
+      const full = NAME + ROLE; let i = 0;
+      const tick = () => {
+        i += 1;
+        nameEl.textContent = full.slice(0, Math.min(i, NAME.length));
+        roleEl.textContent = i > NAME.length ? full.slice(NAME.length, i) : '';
+        if (i < full.length) setTimeout(tick, full[i - 1] === '·' ? 260 : 45 + Math.random() * 55);
+        else caret.classList.add('is-done');
+      };
+      setTimeout(tick, 750);   // starts right after the photo pops in
+    }
+  }
+  const heroName = document.querySelector('.hero__name');
+  const pop = heroName && heroName.querySelector('.tw-pop');
+  if (pop) {
+    new Image().src = 'assets/img/hover-product-designer.gif';   // preload
+    const typedEl = heroName.querySelector('.hero__typed');
+    const show = () => {
+      // sit just past the end of the name/title line
+      pop.style.left = `${typedEl.offsetLeft + typedEl.offsetWidth + 24}px`;
+      pop.classList.add('is-on');
+    };
+    const hide = () => pop.classList.remove('is-on');
+    [typedEl, document.getElementById('avatar')].forEach((el) => {
+      el.addEventListener('pointerenter', show);
+      el.addEventListener('pointerleave', hide);
+    });
+    typedEl.addEventListener('click', () => (pop.classList.contains('is-on') ? hide() : show()));   // tap on phones
+  }
+
   /* ---------- 2. 3D swivel avatar ---------- */
   const avatar = document.getElementById('avatar');
   const card = avatar.querySelector('.avatar__card');
