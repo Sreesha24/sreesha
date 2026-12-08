@@ -30,13 +30,15 @@ a{color:var(--green)}
 /* ───────── left rail: menu + section nav ───────── */
 .rail{position:fixed;left:var(--navx);top:40px;z-index:20;width:150px;font:14px/1 Inter,sans-serif;display:none}
 @media (min-width:1280px){.rail{display:block}}
-.mbtn{appearance:none;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px 0 12px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:border-color .2s}
+.mbtn{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:border-color .2s}
 .mbtn:hover{border-color:#BDBDB6}
 .mbtn .bars{position:relative;width:16px;height:11px}
 .mbtn .bars b{position:absolute;left:0;width:16px;height:1.6px;background:currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .mbtn .bars b:nth-child(1){top:0}.mbtn .bars b:nth-child(2){top:4.7px}.mbtn .bars b:nth-child(3){top:9.4px}
 .open>.mbtn .bars b:nth-child(1){transform:translateY(4.7px) rotate(45deg)}.open>.mbtn .bars b:nth-child(2){opacity:0}.open>.mbtn .bars b:nth-child(3){transform:translateY(-4.7px) rotate(-45deg)}
-.mpop{position:absolute;top:48px;left:0;min-width:180px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--hair);border-radius:12px;box-shadow:0 12px 32px rgba(20,19,18,.10);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.mwrap{position:relative}
+.mpop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}   /* hover bridge between button and menu */
+.mpop{position:absolute;top:52px;left:0;min-width:180px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--hair);border-radius:12px;box-shadow:0 12px 32px rgba(20,19,18,.10);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
 .open>.mpop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
 .mpop a{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
 .mpop a:hover{background:var(--plate)}
@@ -397,7 +399,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 <!-- left rail (wide screens): site menu + section nav -->
 <aside class="rail" aria-label="Page navigation">
  <div class="mwrap" data-menu>
-  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-a"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>Menu</button>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-a" aria-label="Menu"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span></button>
   <ul class="mpop" id="menu-a">
    <li><a href="index.html">Home</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#contact-footer">Contact</a></li>
   </ul>
@@ -408,7 +410,7 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 <!-- top bar (smaller screens) -->
 <div class="tbar">
  <div class="mwrap" data-menu>
-  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-b"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>Menu</button>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu-b" aria-label="Menu"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span></button>
   <ul class="mpop" id="menu-b">
    <li><a href="index.html">Home</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#contact-footer">Contact</a></li>
   </ul>
@@ -747,9 +749,15 @@ const ph=i=>{const w=+i.getAttribute('width')||16,h=+i.getAttribute('height')||9
 document.querySelectorAll('main img').forEach(i=>{if(i.complete&&i.naturalWidth===0&&!i.src.startsWith('data:'))ph(i);else i.addEventListener('error',()=>ph(i),{once:true})});
 
 // ── menus
-document.querySelectorAll('[data-menu]').forEach(m=>{const b=m.querySelector('.mbtn');
- const close=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')};
- b.addEventListener('click',e=>{e.stopPropagation();const o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+const canHover=matchMedia('(hover:hover) and (pointer:fine)');
+document.querySelectorAll('[data-menu]').forEach(m=>{const b=m.querySelector('.mbtn');let t;
+ const set=o=>{clearTimeout(t);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ const close=()=>set(false);
+ // mouse: opens on hover, closes shortly after the pointer leaves the button + menu
+ m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&canHover.matches)set(true)});
+ m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&canHover.matches){clearTimeout(t);t=setTimeout(close,250)}});
+ // click/tap/keyboard still toggles; with a mouse, a click on a hover-opened menu keeps it open
+ b.addEventListener('click',e=>{e.stopPropagation();const hoverOpen=canHover.matches&&m.matches(':hover');set(hoverOpen?true:!m.classList.contains('open'))});
  document.addEventListener('click',e=>{if(!m.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus()}});});
 
