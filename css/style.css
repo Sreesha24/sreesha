@@ -235,9 +235,9 @@ button.lk { background: none; border: 0; padding: 0; margin: 0; font: inherit; c
 .footer .lk__toast { bottom: calc(100% + 6px); }
 
 /* ---------- Hero ---------- */
-.hero {   /* compact intro: name, three-line bio, then credentials + client logos */
+.hero {   /* compact intro: name, three-line bio, then credentials + client logos — centred as one block, text left-aligned */
   padding: 200px 0 0;
-  display: flex; flex-direction: column; gap: 28px;
+  display: grid; justify-content: center; justify-items: start; row-gap: 28px;
 }
 .hero__intro { display: flex; flex-direction: column; gap: 12px; }
 .hero__name { display: flex; align-items: center; gap: 8px; }

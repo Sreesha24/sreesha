@@ -112,8 +112,8 @@
     const vh = window.innerHeight;
     // strip takes ~60% of the screen, but always leaves room for the logos above it
     const navH = vw <= 1100 ? 72 : 48;   // keep clear of the top bar / top edge
-    const gap = parseFloat(getComputedStyle(clientsEl.parentElement).rowGap) || 72;   // space between logos and strip
-    const room = vh - clientsEl.offsetHeight - gap - navH;
+    const gap = clientsEl ? parseFloat(getComputedStyle(clientsEl.parentElement).rowGap) || 72 : 0;   // space between logos and strip
+    const room = vh - (clientsEl ? clientsEl.offsetHeight : 0) - gap - navH;
     const h = Math.max(200, Math.min(vh * (vw < 760 ? 0.55 : 0.46), vw < 760 ? (vw / 470) * CANVAS_H : 1e9, room, CANVAS_H));
     // once the strip takes over it grows up into the gap under the logos (desktop / tablet only)
     const hFull = vw < 760 ? h : Math.max(h, Math.min(vh * 0.62, CANVAS_H, room + gap - 28));
