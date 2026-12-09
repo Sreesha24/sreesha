@@ -655,6 +655,39 @@ body{background:var(--bg);color:var(--ink)}
 :root{--sec-gap:clamp(80px,8vw,120px)}
 .v-sec,#intro.v-sec,.v-head--gap{margin-top:var(--sec-gap)}
 #discovery .v-head--gap{margin-top:var(--sec-gap)}
+
+/* design direction cards */
+.dds{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0}
+.dd{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dd:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(0,0,0,.22)}
+.dd-top{display:flex;align-items:center;gap:14px;padding:24px 24px 20px}
+.dd-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px}
+.dd h3{margin:0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.dd-top p{margin:4px 0 0;font-size:14px}
+.dd ul{list-style:none;margin:0;padding:4px 24px 24px;display:flex;flex-direction:column}
+.dd ul li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;font-size:16px;line-height:1.45;font-weight:500;border-top:1px solid}
+.dd ul li svg{flex:none;margin-top:2px}
+/* customer: green */
+.dd--c{background:#1B6A2C;color:#fff}
+.dd--c .dd-ic{background:rgba(255,255,255,.14)}
+.dd--c .dd-top p{color:#DCEDDF}
+.dd--c ul li{border-color:rgba(255,255,255,.22)}
+.dd--c ul li svg{color:#A8E0B2}
+/* business: white, outlined */
+.dd--b{background:#fff;border:1px solid #E4E4E0;color:var(--ink)}
+.dd--b .dd-ic{background:#EEF5EF;color:var(--accent)}
+.dd--b .dd-top p{color:var(--mute)}
+.dd--b ul li{border-color:#ECECE8}
+.dd--b ul li svg{color:var(--accent)}
+/* constraints: hatched, signals limits */
+.dd--k{background:repeating-linear-gradient(135deg,#F1F1EE 0 10px,#EAEAE6 10px 11px);border:1px dashed #BDBDB7;color:var(--ink)}
+.dd--k .dd-ic{background:#fff;color:var(--ink);border:1px solid #DADAD5}
+.dd--k .dd-top p{color:#5E5E5A}
+.dd--k ul li{border-color:#D6D6D1}
+.dd--k ul li span{background:#F1F1EE;box-shadow:0 0 0 3px #F1F1EE;border-radius:2px}
+.dd--k ul li svg{color:#5E5E5A}
+@media (max-width:960px){.dds{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.dd:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -754,7 +787,7 @@ body{background:var(--bg);color:var(--ink)}
    <div><p class="v-mono v-eyebrow">Design direction</p><h2 class="v-h2">Using the discovery to define the design direction</h2></div>
    <p class="v-body">I balanced customer needs, business goals, and the realities of building on an existing platform and a tight timeline.</p>
   </div>
-  <ul class="v-cards v-cards--dark"><li><div class="v-card-hd"><h3>Customer goal</h3></div><ul><li>Identify risks before they escalate</li><li>Greater operational control</li><li>Make confident, data-backed resource decisions</li></ul></li><li><div class="v-card-hd"><h3>Business goal</h3></div><ul><li>Drive recurring usage between inspections</li><li>Protect existing user habits</li><li>Strengthen enterprise value proposition</li></ul></li><li><div class="v-card-hd"><h3>Constraints</h3></div><ul><li>Existing platform dependencies</li><li>Limited to existing survey data</li><li>3 week MVP developer handoff timeline</li></ul></li></ul>
+  <ul class="dds"><li class="dd dd--c"><div class="dd-top"><span class="dd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><div><h3>Customer goal</h3><p>What facility managers need</p></div></div><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Identify risks before they escalate</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Greater operational control</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Make confident, data-backed resource decisions</span></li></ul></li><li class="dd dd--b"><div class="dd-top"><span class="dd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="m5 8 5-4 4 3 6-4"/></svg></span><div><h3>Business goal</h3><p>What HydroPoint needs</p></div></div><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Drive recurring usage between inspections</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Protect existing user habits</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Strengthen enterprise value proposition</span></li></ul></li><li class="dd dd--k"><div class="dd-top"><span class="dd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><h3>Constraints</h3><p>What we had to design within</p></div></div><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M20 6v12"/></svg><span>Existing platform dependencies</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M20 6v12"/></svg><span>Limited to existing survey data</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M20 6v12"/></svg><span>3 week MVP developer handoff timeline</span></li></ul></li></ul>
  </section>
 </main>
 
@@ -889,7 +922,7 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 // reveal on enter, staggered within a group
-const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08]];
+const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08]];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 groups.forEach(([sel,st])=>{const by=new Map();document.querySelectorAll('main '+sel).forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.classList.add('rv');el.style.setProperty('--d',(i*st)+'s');io.observe(el)})});
 // focus: the section in view sits at full size, neighbours ease back slightly
