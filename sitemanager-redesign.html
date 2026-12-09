@@ -438,21 +438,6 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .lead{display:grid;grid-template-columns:1fr;gap:20px}
 .lead h2{max-width:24ch}
 .lead .p{max-width:56ch}
-.journey{margin-top:72px;padding:0}
-.journey h3{margin:0 0 32px;font-size:20px;text-align:center}
-.jsteps{position:relative}
-.jsteps::before{content:"";position:absolute;left:10%;right:10%;top:36px;height:2px;background:var(--hair)}
-.jsteps li{position:relative;flex:1;font-size:16px}
-.jsteps svg{box-sizing:content-box;width:32px;height:32px;padding:20px;margin-bottom:16px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.jsteps b{font-size:14px;color:var(--muted)}
-.jsteps li.hot svg{background:var(--green);border-color:var(--green);color:#fff}
-.jsteps li.hot span{font-weight:600;color:var(--green)}
-.loop::before{left:10%;right:10%}
-.loop svg{left:calc(10% - 12px)}
-.again{margin-top:28px}
-.again strong{display:block;background:none;font:italic 400 clamp(30px,2.4vw + 12px,46px)/1.2 "AG",Georgia,serif;letter-spacing:0;max-width:760px;margin:0 auto}
-.again strong span{color:var(--green)}
-.again p{margin-top:14px}
 .center{text-align:center;max-width:760px;margin:0 auto}
 .center h2{margin:0 auto}
 .center .p{margin:20px auto 0;max-width:58ch}
@@ -494,6 +479,9 @@ body{background:var(--bg);color:var(--ink)}
 .v-plate{background:var(--plate);border-radius:32px;padding:clamp(16px,3vw,48px);overflow:hidden}
 .v-plate img,.v-plate video{display:block;width:100%;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px -12px rgba(0,0,0,.18)}
 .v-plate--hero{margin-top:40px;padding:0;background:none;border-radius:0}
+.v-plate--bare{padding:0;background:none;border-radius:0}
+.v-plate--bare video{border-radius:24px;box-shadow:none}
+.v-plate--bare .vbtn{right:16px;bottom:16px}
 .v-plate--hero img{border-radius:24px;box-shadow:none}
 .v-sec{margin-top:clamp(96px,10vw,160px)}
 .v-rows{margin:0;border-top:1px solid #E3E3E3}
@@ -619,19 +607,22 @@ body{background:var(--bg);color:var(--ink)}
    <p class="v-body">Each inspection generated a 100–200-page report containing landscape conditions, irrigation issues and their severity. Managers had no way to compare this information across sites.</p>
   </div>
   <figure class="v-fig">
-   <div class="v-plate"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
+   <div class="v-plate v-plate--bare"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
    <figcaption class="v-mono v-cap">Existing experience to access and review survey reports</figcaption>
   </figure>
-  <div class="v-journey">
-   <p class="v-mono v-eyebrow">Existing user journey</p>
-   <ol><li><span class="v-ji"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="13" r="6"/><path d="M24 19v16"/><path d="M14 34c0 3 4.5 5 10 5s10-2 10-5-4.5-5-10-5"/></svg></span><span class="v-mono">01</span><span>Select a site</span></li><li><span class="v-ji"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 10h24M6 18h18M6 26h10"/><circle cx="31" cy="29" r="8"/><path d="m37 35 6 6"/></svg></span><span class="v-mono">02</span><span>Locate surveys</span></li><li><span class="v-ji"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="7" width="28" height="36" rx="2"/><path d="M18 5v5h12V5M17 20h2M23 20h9M17 28h2M23 28h9M17 36h2M23 36h9"/></svg></span><span class="v-mono">03</span><span>Open survey reports</span></li><li class="hot"><span class="v-ji"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h15a5 5 0 0 1 5 5v22a4 4 0 0 0-4-4H4zM44 11H29a5 5 0 0 0-5 5v22a4 4 0 0 1 4-4h16z"/><path d="M9 19h9M9 25h9M30 19h9M30 25h9" stroke-linecap="round"/></svg></span><span class="v-mono">04</span><span>Review 100+ pages</span></li><li><span class="v-ji"><svg viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 5 3 44h46L26 5z"/><path d="M26 19v12M26 37v.5"/></svg></span><span class="v-mono">05</span><span>Spot critical issues</span></li></ol>
+  <div class="journey">
+   <h3>Existing user journey</h3>
+   <ol class="jsteps">
+    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="13" r="6"/><path d="M24 19v16"/><path d="M14 34c0 3 4.5 5 10 5s10-2 10-5-4.5-5-10-5"/></svg><b>01</b><span>Select a site</span></li>
+    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 10h24M6 18h18M6 26h10"/><circle cx="31" cy="29" r="8"/><path d="m37 35 6 6"/></svg><b>02</b><span>Locate surveys</span></li>
+    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="7" width="28" height="36" rx="2"/><path d="M18 5v5h12V5M17 20h2M23 20h9M17 28h2M23 28h9M17 36h2M23 36h9"/></svg><b>03</b><span>Open survey reports</span></li>
+    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h15a5 5 0 0 1 5 5v22a4 4 0 0 0-4-4H4zM44 11H29a5 5 0 0 0-5 5v22a4 4 0 0 1 4-4h16z"/><path d="M9 19h9M9 25h9M30 19h9M30 25h9" stroke-linecap="round"/></svg><b>04</b><span>Review 100+ pages</span></li>
+    <li><svg viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 5 3 44h46L26 5z"/><path d="M26 19v12M26 37v.5"/></svg><b>05</b><span>Spot critical issues</span></li>
+   </ol>
+   <div class="loop" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none"><path d="M3 15 13 4l10 11" stroke="#141312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="again"><strong>Now imagine repeating this across 300+ sites every month</strong><p>Some sites were surveyed weekly, increasing the volume of reports managers had to review</p></div>
   </div>
  </section>
- <div class="v-statement wrap" role="note">
-  <p class="v-mono">The real problem</p>
-  <p class="v-quote">“Now imagine repeating this across 300+ sites, every month.”</p>
-  <p class="v-sub">Some sites were surveyed weekly, increasing the volume of reports managers had to review.</p>
- </div>
 
  <!-- 02 SOLUTION OVERVIEW -->
  <section class="v-sec wrap" id="solution" data-nav="Solution overview" aria-labelledby="solution-h">
