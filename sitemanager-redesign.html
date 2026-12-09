@@ -800,6 +800,9 @@ body{background:var(--bg);color:var(--ink)}
 .totop:hover,.totop:focus-visible{color:var(--accent)}
 .v-display{font-size:clamp(28px,1.5vw + 14.4px,40px)}
 .v-display{max-width:none;text-wrap:balance}
+/* back icon: line thickens to 2px on hover (4.8 units = 2px at 20px in a 48-unit box) */
+.back--ic svg{transition:transform .35s var(--ease),color .25s,stroke-width .25s var(--ease)}
+.back--ic:hover svg,.back--ic:focus-visible svg{stroke-width:4.8}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
