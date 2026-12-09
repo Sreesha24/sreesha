@@ -392,6 +392,26 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--hair);font-size:15px}
 .foot a{color:var(--ink);text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot nav{display:flex;gap:24px}
+
+/* ───────── redesign draft additions ───────── */
+.intro{display:flex;flex-direction:column;gap:72px}
+.impact{margin-top:clamp(72px,7vw,120px)}
+.impact .h3i{margin:0;font-size:24px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
+.sol{list-style:none;margin:64px 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(56px,6vw,96px);width:min(100%,960px);margin-left:auto;margin-right:auto}
+.sol li{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:center}
+.sol li:nth-child(even) .sol-img{order:2}
+.sol-img{aspect-ratio:426/277;background:#E4E4E0;border-radius:8px}
+.sol h3{margin:0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
+.sol p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--ink2)}
+@media (max-width:760px){.sol li{grid-template-columns:1fr}.sol li:nth-child(even) .sol-img{order:0}}
+.disc{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.disc li{display:flex;flex-direction:column;border:1px solid #E5E5E5;border-radius:12px;background:#fff;overflow:hidden}
+.disc img{width:100%;aspect-ratio:569/492;object-fit:cover;cursor:zoom-in;border-bottom:1px solid #E5E5E5}
+.disc-txt{padding:20px 20px 24px}
+.disc h3{display:flex;align-items:center;gap:12px;margin:0;font-size:18px;line-height:1.4;font-weight:600}
+.disc p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--muted)}
+@media (max-width:960px){.disc{grid-template-columns:1fr;max-width:569px}}
+#discovery .dir{margin-top:48px}
 </style>
 </head>
 <body>
@@ -433,56 +453,39 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
   </dl>
  </header>
 
- <!-- TL;DR -->
- <section class="tldr-wrap wrap" id="tldr" data-nav="TL;DR" aria-labelledby="tldr-h">
-  <p class="tldr-label" aria-hidden="true">Here’s a Quick <em>TL;DR version</em><svg width="52" height="40" viewBox="0 0 52 40" fill="none"><path d="M2 4c10-3 22-3 30 4 6 5 9 14 10 26" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M33 26c3 3 6 6 9 9 3-5 5-9 7-12" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-  <h2 class="sr" id="tldr-h">TL;DR</h2>
-  <div class="card">
-   <div class="row2">
-    <h3>What is SiteManager?</h3>
-    <p>An enterprise platform for facility managers to monitoring irrigation assets, landscape health and maintenance across large commercial portfolios.</p>
-   </div>
-   <div class="row2">
-    <h3>My Role</h3>
-    <div><p>Sole Product Designer (0→1)</p><p>Within my second week at HydroPoint, I had 3 weeks to learn the domain, make sense of complex survey data and design the analytics experience from scratch.</p></div>
-   </div>
-   <div class="blk">
-    <p class="eyebrow">Problem</p>
-    <h3>300+ sites. Hundreds of reports. Difficult to spot critical issues</h3>
-    <p>Facility managers had to dig through 100–200-page survey reports to identify critical issues and determine which sites needed attention with no shorter way.</p>
-   </div>
-   <div class="blk">
-    <p class="eyebrow">Solution</p>
-    <h3>Turned data-heavy survey reports into clear, actionable portfolio insights</h3>
-    <p class="cap protosub">Vibecoded prototype you can explore</p>
-    <div class="proto" id="proto"><iframe id="protoFrame" src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype" scrolling="no"></iframe></div>
-   </div>
-   <div class="changes">
-    <h3>What changed?</h3>
-    <ol class="chg">
-     <li><div class="ln" aria-hidden="true"><span></span>01</div><h4>Monitor all sites from a single dashboard</h4><p>View landscape conditions, recurring issues and maintainer performance across the portfolio.</p></li>
-     <li><div class="ln" aria-hidden="true"><span></span>02</div><h4>Spot critical sites without reading individual reports</h4><p>Compare landscape health and finding severity to prioritize maintenance.</p></li>
-     <li><div class="ln" aria-hidden="true"><span></span>03</div><h4>Track months of inspections across locations</h4><p>Identify gaps in survey coverage and access historical reports from one table.</p></li>
-    </ol>
-   </div>
-   <div class="blk">
-    <p class="eyebrow">Impact</p>
-    <h3>Early results from the 30-day pilot across 10 accounts</h3>
-    <p>This helped evaluate early adoption, workflow efficiency and priorities for V2.0.</p>
-    <div class="stats">
-     <div class="stat k"><small>adoption</small><div><b>9/10</b><p>Accounts adopted Analytics</p></div></div>
-     <div class="stat g"><small>efficiency</small><div><b>79%<span>28 min → 6 min</span></b><p>Less time to identify at-risk sites</p></div></div>
-     <div class="stat l"><small>Weekly engagement</small><div><b>3x</b><p>Average weekly Analytics visits per active account</p></div></div>
-    </div>
-   </div>
+ <!-- INTRO -->
+ <section class="sec wrap intro" id="intro" data-nav="Overview" aria-labelledby="intro-h">
+  <h2 class="sr" id="intro-h">Overview</h2>
+  <div class="row2">
+   <h3>What is SiteManager?</h3>
+   <p>SiteManager is HydroPoint's enterprise platform that helps facility managers monitor irrigation assets, landscape health and maintenance across commercial properties.</p>
+  </div>
+  <div class="row2">
+   <h3>My Role</h3>
+   <div><p>Solo Lead Product Designer (0→1)</p><p>Within my second week at HydroPoint, I owned the end-to-end design of SiteManager analytics experience. I had 3 weeks to learn the domain, make sense of complex survey data and design the product from 0→1 while collaborating with Product Manager, 2 engineers and VP of Product.</p></div>
+  </div>
+ </section>
+
+ <!-- IMPACT -->
+ <section class="wrap blk impact" id="impact" data-nav="Impact" aria-labelledby="impact-h">
+  <p class="eyebrow">Impact</p>
+  <h2 class="h3i" id="impact-h">Results from the 30-day pilot across 10 accounts</h2>
+  <p>This helped evaluate early adoption, workflow efficiency and bug fixes before wider roll-out</p>
+  <div class="stats">
+   <div class="stat k"><small>adoption</small><div><b>9/10</b><p>Accounts adopted Analytics</p></div></div>
+   <div class="stat g"><small>efficiency</small><div><b>79%<span>28 min → 6 min</span></b><p>Less time to identify at-risk sites</p></div></div>
+   <div class="stat l"><small>Weekly engagement</small><div><b>3x</b><p>Average weekly Analytics visits per active account</p></div></div>
   </div>
  </section>
 
  <!-- 01 CORE PROBLEM -->
  <section class="sec wrap" id="problem" data-nav="Core problem" aria-labelledby="problem-h">
   <p class="eyebrow">01 / Core Problem</p>
-  <h2 class="h2" id="problem-h">Reviewing sites one by one made maintenance <br class="br-lg">prioritization a time-consuming process</h2>
-  <figure style="margin:20px 0 0">
+  <div class="split">
+   <h2 class="h2" id="problem-h">300+ sites. Reviewed one by one with hundreds of reports. Difficult to spot critical issues</h2>
+   <p class="p">Each inspection generated a 100–200-page report containing landscape conditions, irrigation issues and their severity. Managers had no way to compare this information across sites.</p>
+  </div>
+  <figure style="margin:40px 0 0">
    <div class="plate"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
    <figcaption class="cap">GIF: Existing experience to access and review survey reports</figcaption>
   </figure>
@@ -500,32 +503,35 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
   </div>
  </section>
 
- <!-- 02 QUICK RESEARCH -->
- <section class="sec wrap" id="research" data-nav="Quick research" aria-labelledby="research-h">
-  <div class="rs" data-rs>
-   <div class="rs-pin">
-    <div>
-     <p class="eyebrow">02 / QUICK RESEARCH</p>
-     <h2 class="h2" id="research-h">With three weeks to design the MVP, I used existing data to define the scope</h2>
-     <ol class="rs-list">
-      <li class="rs-item on"><button type="button" data-step="0" aria-controls="rs-stage"><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg></span>Customer feedback<svg class="rs-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-       <div class="rs-body"><div><p>Reviewed customer support calls to identify recurring pain points in portfolio monitoring</p><img class="rs-inline" src="assets/img/sitemanager/sm-research-feedback.webp" alt="" loading="lazy" width="1138" height="984"></div></div></li>
-      <li class="rs-item"><button type="button" data-step="1" aria-controls="rs-stage"><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Product Manager’s initial prototype<svg class="rs-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-       <div class="rs-body"><div><p>Drawing on his domain expertise, the PM used Claude to prototype the initial direction instead of a PRD</p><img class="rs-inline" src="assets/img/sitemanager/sm-research-prototype.webp" alt="" loading="lazy" width="1138" height="984"></div></div></li>
-      <li class="rs-item"><button type="button" data-step="2" aria-controls="rs-stage"><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 9 1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15 9h1M15 15h1"/></svg></span>Survey Report Analysis<svg class="rs-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-       <div class="rs-body"><div><p>Analyzed existing reports to identify data points that could be aggregated, compared and tracked over time</p><img class="rs-inline" src="assets/img/sitemanager/sm-research-reports.webp" alt="" loading="lazy" width="1138" height="984"></div></div></li>
-     </ol>
-    </div>
-    <div class="rs-side">
-     <div class="rs-stage" id="rs-stage" aria-live="polite">
-      <img class="on" src="assets/img/sitemanager/sm-research-feedback.webp" alt="From customer support calls: a property manager says “I manage over a hundred sites, and I usually only find out one has a problem when the customer calls me.” Recurring pain points: portfolio visibility, alert overload, manual reporting" width="1138" height="984">
-      <img src="assets/img/sitemanager/sm-research-prototype.webp" alt="The PM’s Claude prototype, used in place of a PRD: KPI cards, landscape condition donuts and a site health list" width="1138" height="984" loading="lazy">
-      <img src="assets/img/sitemanager/sm-research-reports.webp" alt="An existing survey report with extracted data points: conditions, findings by type, impact severity and total findings" width="1138" height="984" loading="lazy">
-     </div>
-     <div class="rs-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-    </div>
-   </div>
+ <!-- 02 SOLUTION OVERVIEW -->
+ <section class="sec wrap" id="solution" data-nav="Solution overview" aria-labelledby="solution-h">
+  <p class="eyebrow">02 / Solution Overview</p>
+  <div class="split">
+   <h2 class="h2" id="solution-h">Seamlessly managing large worksite portfolio to blah blah blah</h2>
+   <p class="p">I designed five interconnected analytics views that help facility managers monitor portfolio performance, prioritize maintenance and track inspections without navigating sites individually.</p>
   </div>
+  <ol class="sol">
+   <li><div class="sol-img" aria-hidden="true"></div><div class="sol-txt"><h3>01. Understand how the entire portfolio is performing</h3><p>Monitor inspection coverage, landscape conditions, recurring issues and maintainer performance from a single dashboard.</p></div></li>
+   <li><div class="sol-img" aria-hidden="true"></div><div class="sol-txt"><h3>02. Quickly identify which sites need attention and why</h3><p>Compare landscape ratings across locations and investigate reported issues by type and severity.</p></div></li>
+   <li><div class="sol-img" aria-hidden="true"></div><div class="sol-txt"><h3>03. Track months of inspections and access individual reports</h3><p>Compare survey activity across sites, identify gaps in coverage and review individual inspection reports in context.</p></div></li>
+  </ol>
+ </section>
+
+ <!-- 03 DISCOVERY -->
+ <section class="sec wrap" id="discovery" data-nav="Discovery" aria-labelledby="discovery-h">
+  <p class="eyebrow">03 / Discovery</p>
+  <div class="split">
+   <h2 class="h2" id="discovery-h">With three weeks to design the MVP, I started with the existing data to define the scope</h2>
+   <p class="p">Customer conversations, the PM’s prototype and existing survey reports showed what managers needed and what data we could work with.</p>
+  </div>
+  <ul class="disc">
+   <li><img data-zoom src="assets/img/sitemanager/sm-research-feedback.webp" alt="From customer support calls: a property manager says “I manage over a hundred sites, and I usually only find out one has a problem when the customer calls me.” Recurring pain points: portfolio visibility, alert overload, manual reporting" width="1138" height="984" loading="lazy">
+    <div class="disc-txt"><h3><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg></span>Customer feedback</h3><p>Reviewed customer support calls to identify recurring pain points in portfolio monitoring</p></div></li>
+   <li><img data-zoom src="assets/img/sitemanager/sm-research-prototype.webp" alt="The PM’s Claude prototype, used in place of a PRD: KPI cards, landscape condition donuts and a site health list" width="1138" height="984" loading="lazy">
+    <div class="disc-txt"><h3><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Product Manager’s initial prototype</h3><p>Drawing on his domain expertise, the PM used Claude to prototype the initial direction instead of a PRD</p></div></li>
+   <li><img data-zoom src="assets/img/sitemanager/sm-research-reports.webp" alt="An existing survey report with extracted data points: conditions, findings by type, impact severity and total findings" width="1138" height="984" loading="lazy">
+    <div class="disc-txt"><h3><span class="rs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 9 1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15 9h1M15 15h1"/></svg></span>Survey Report Analysis</h3><p>Analyzed existing reports to identify data points that could be aggregated, compared and tracked over time</p></div></li>
+  </ul>
 
   <div class="split" style="margin-top:var(--gap-sec)" data-sub>
    <h2 class="h2">Using the discovery to define the Design Direction</h2>
@@ -538,179 +544,6 @@ body.theater .rail{opacity:0;visibility:hidden;transition:opacity .12s,visibilit
   </div>
  </section>
 
- <!-- 03 DESIGN STRATEGY -->
- <section class="sec wrap" id="strategy" data-nav="Design strategy" aria-labelledby="strategy-h">
-  <p class="eyebrow">03 / DESIGN STRATEGY</p>
-  <div class="split">
-   <h2 class="h2" id="strategy-h">To meet the goals, I organized analytics around recurring user decisions and available survey data</h2>
-   <p class="p" style="color:#000;margin-top:20px">I mapped analytics information architecture around questions facility managers needed answered and how the existing data could reliably support it</p>
-  </div>
-  <img class="arch" src="assets/img/sitemanager/architecture.webp" alt="Information architecture: inputs (facility manager decisions and survey report data) branch into five management questions — Monitor, Verify, Prioritize, Compare, Evaluate — which map to Portfolio Overview, Survey Tracker, Findings, Landscape Condition and Maintainer Insights" width="2310" height="1326" loading="lazy">
-  <div class="road">
-   <h3><svg class="ic" width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="30" height="10" rx="1.5"/><path d="M11 12l-5 10M19 12l-5 10M27 12l-5 10M35 14l-4 8"/><path d="M10 22v13M30 22v13M10 6v6M30 6v6M7 35h6M27 35h6"/></svg>Roadblock</h3>
-   <div class="road__txt">
-    <p>Some of what managers wanted to know <b>wasn’t captured in the existing survey data</b>, and the team <b>didn’t have the time or bandwidth to add new data collection.</b></p>
-    <p class="road__call">So I designed around what we had. Every view is built only from data <b>already in the survey reports.</b></p>
-   </div>
-  </div>
- </section>
-
- <!-- 04 SOLUTION 01: PORTFOLIO OVERVIEW -->
- <section class="sec wrap" id="overview" data-nav="Solution" aria-labelledby="overview-h">
-  <p class="eyebrow">04 / SOLUTION 01</p>
-  <div class="split solhead">
-   <div><h2 class="h3" id="overview-h">Portfolio Overview</h2><p class="sub">Understanding Portfolio performance at a glance</p></div>
-   <p class="p" style="color:#000">With survey data scattered across individual reports, managers <em>lacked a starting point for understanding portfolio performance, recurring issues and areas requiring attention.</em></p>
-  </div>
-  <img class="annot" data-zoom src="assets/img/sitemanager/sm-portfolio-annotated.webp" alt="Annotated Portfolio Overview: prioritized KPIs establish portfolio scale and urgency; global filters keep analysis context across views; summarized insights from each analytics view give a portfolio snapshot; total findings are paired with high-impact counts because volume alone doesn’t reflect urgency" width="2310" height="2186" loading="lazy">
-  <div class="expl">
-   <h3 class="h3">Design Explorations</h3>
-   <p class="p" style="color:#000">I used Claude to rapidly prototype different approaches, evaluating how each could help facility managers identify priorities. Key explorations:</p>
-   <ul class="ecards">
-    <li><img data-zoom src="assets/img/sitemanager/sm-explore-site-centric.webp" alt="Site-centric analytics prototype: a sortable list of sites with conditions and findings" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Site-centric analytics</h4></li>
-    <li><img data-zoom src="assets/img/sitemanager/sm-explore-exception.webp" alt="Exception-based monitoring prototype: a needs-attention list of high-impact findings and overdue SLAs" width="746" height="560" loading="lazy"><span class="tag no">Not Selected</span><h4>Exception-based monitoring</h4></li>
-    <li><img data-zoom src="assets/img/sitemanager/sm-explore-summary.webp" alt="Summary-led dashboard prototype: KPIs, landscape condition, survey tracker and most reported findings" width="746" height="560" loading="lazy"><span class="tag yes">Selected</span><h4>Summary-led dashboard</h4></li>
-   </ul>
-  </div>
-  <div class="why">
-   <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 27c0-3-4-5.5-4-11a10 10 0 0 1 20 0c0 5.5-4 8-4 11z"/><path d="M15 31h10M17 35h6"/><path d="M20 13v6M17 16h6"/></svg>Why summary-led?</h4><p>Site-centric and exception-based approaches answered narrower questions. A summary-led view helped managers assess overall portfolio performance before deciding where to investigate.</p></div>
-   <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#141312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v28M12 34h16M8 11h24"/><circle cx="20" cy="6" r="1.5"/><path d="M8 11 3 23a5 5 0 0 0 10 0zM32 11l-5 12a5 5 0 0 0 10 0z"/></svg>Accepted trade-off</h4><p>An additional navigation step for detailed analysis in exchange for a less cluttered landing page.</p></div>
-  </div>
- </section>
-
- <!-- 04 SOLUTION 02: SURVEY TRACKER -->
- <section class="sec wrap" id="tracker" aria-labelledby="tracker-h">
-  <p class="eyebrow">04 / SOLUTION 02</p>
-  <div class="split solhead">
-   <div><h2 class="h3" id="tracker-h" style="font-size:clamp(26px,1vw + 18px,32px)">Survey Tracker</h2><p class="sub">Tracking inspection coverage across hundreds of sites</p></div>
-   <p class="p" style="color:#000">Managers previously had to open individual sites to locate survey histories and reports, making inspection coverage difficult to track across the portfolio.</p>
-  </div>
-  <div class="ba" data-ba>
-   <div class="side bf" data-side="before">
-    <button type="button" class="lab" aria-expanded="false"><h3>Before</h3><span class="exp" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg></span><span class="sr"> (show larger)</span></button>
-    <div class="vw"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Before: the existing Asset Map experience for finding and opening survey reports"></video></div>
-    <p class="cap">GIF: Existing experience to access survey reports</p>
-   </div>
-   <div class="side af open" data-side="after">
-    <button type="button" class="lab" aria-expanded="true"><h3>After</h3><span class="exp" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg></span><span class="sr"> (show larger)</span></button>
-    <div class="vw"><video data-v src="assets/img/sitemanager/survey-tracker.mp4" poster="assets/img/sitemanager/survey-tracker-poster.webp" muted loop playsinline preload="metadata" aria-label="After: the Survey Tracker, a table of every site with survey totals, an 8 month history and the latest survey"></video></div>
-    <p class="cap">GIF: New experience to view surveys</p>
-   </div>
-  </div>
-  <div class="uj">
-   <div class="old"><span class="pill">Before</span><h3>Existing user journey</h3>
-    <ol class="flow"><li class="s"><span>01</span>Select site</li><li class="a" aria-hidden="true">→</li><li class="s"><span>02</span>Open surveys</li><li class="a" aria-hidden="true">→</li><li class="s"><span>03</span>Find survey list</li><li class="a" aria-hidden="true">→</li><li class="s"><span>04</span>Open report</li></ol>
-    <p>Open report in a new page causing cognitive disonnance</p></div>
-   <div class="new"><span class="pill">After</span><h3>New user journey</h3>
-    <ol class="flow"><li class="s"><span>01</span>Scan all sites</li><li class="a" aria-hidden="true">→</li><li class="s"><span>02</span>Drill into any site</li><li class="a" aria-hidden="true">→</li><li class="s"><span>03</span>Open report in sidebar</li></ol>
-    <p>Open report on the same page as surveys</p></div>
-  </div>
-
-  <div class="dec" data-sub>
-   <h3 id="dec-h">Key design decisions behind Survey Tracker</h3>
-   <div class="tabs" role="tablist" aria-labelledby="dec-h">
-    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Structuring survey data</button>
-    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Comparing survey history</button>
-   </div>
-
-   <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-    <p class="dk">Decision 01</p>
-    <h4 class="dh">Structuring survey data without losing context</h4>
-    <p class="dp">Managers need to track inspections across portfolios of up to 83 sites, each with its own survey history and detailed reports. How could I make this volume of data easy to explore?</p>
-    <div class="chips"><div><b>10- 83 sites</b><span>Physical locations per portfolio vary</span></div><div><b>Weekly–monthly</b><span>Recurring inspections = more reports</span></div><div><b>100-200 pages</b><span>Report generated per inspection</span></div></div>
-    <h5 class="dsub">How much data should managers see at once?</h5>
-    <ul class="opts">
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-expandable.webp" alt="Expandable rows: one site opened in place, its surveys listed below it, with 81 more sites pushed out of view" width="694" height="528" loading="lazy"></div><span class="ch"></span><p><b>Expandable rows.</b> Large no. of surveys push other sites out of view.</p></li>
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-drawer.webp" alt="Survey drawer: a narrow site list with a cramped survey drawer beside it" width="694" height="528" loading="lazy"></div><span class="ch"></span><p><b>Survey drawer.</b> Limited space to compare survey histories.</p></li>
-     <li><div class="vis"><img src="assets/img/sitemanager/sm-decision-layered.webp" alt="Layered drill-down: the site page stacked over the sites table" width="694" height="528" loading="lazy"></div><span class="ch">Chosen</span><p><b>Layered drill-down.</b> Dedicated space for each dataset.</p></li>
-    </ul>
-    <p class="dp" style="margin-top:40px">I chose layered drill-down because managers needed room to compare both sites and historical surveys. <b>But changing pages risked disorienting managers.</b></p>
-    <h5 class="dsub">Solution: Added dedicated pages for site and survey comparison and side drawers for details</h5>
-    <p class="dp" style="font-size:15px;margin-top:12px"><b>Trade-off:</b> an extra navigation step in exchange for comparison across sites and surveys.</p>
-    <ol class="steps">
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-sites-table.webp" alt="Sites table: every site with maintainer, survey totals, 8 month history and latest survey" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Sites table</b><em>Full page</em></div><span>Compare locations</span></div></li>
-     <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12.5h10M7 16h10"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-site-page.webp" alt="Site page for AustinLab: the pinned site row, status tabs and the list of surveys" width="1600" height="689" data-zoom loading="lazy"><div><div class="ttl"><b>Site page</b><em>Full page</em></div><span>Compare inspections</span></div></li>
-     <li class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-     <li class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M15.5 9h3M15.5 12.5h3"/></svg><img data-zoom src="assets/img/sitemanager/sm-step-report-drawer.webp" alt="Report drawer open over the site page, showing the survey details and area conditions" width="1560" height="671" data-zoom loading="lazy"><div><div class="ttl"><b>Report drawer</b><em class="g">No page change</em></div><span>Review one report</span></div></li>
-    </ol>
-    <p class="dp" style="margin-top:40px">Layered drill-down gave survey histories room to scale, <b>but changing pages risked disorienting managers.</b> To solve that, here’s what I did:</p>
-    <img class="annotated" data-zoom src="assets/img/sitemanager/sm-decision-annotated.webp" alt="Annotated site page: 1 Clear hierarchy, breadcrumbs establish the current scope. 2 Visual continuity, the selected site row becomes the page header with the same table details. 3 Less backtracking, Previous and Next enable direct site switching. 4 Scalable browsing, status tabs with counts help narrow large survey histories. 5 Open side drawer for details, review individual survey reports without leaving the survey history" width="2046" height="1012" loading="lazy">
-    <div class="dnav"><span></span><button type="button" class="next" data-goto="1"><span><small>Next decision</small>Comparing survey history</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-   </div>
-
-   <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-    <p class="dk">Decision 02</p>
-    <h4 class="dh">Making months of survey history scannable</h4>
-    <p class="dp" style="color:#6E6E73">Bringing hundreds of survey histories into one table solved data access. It also raised a harder question: <span style="color:#1D1D1F">how could managers compare months of inspection activity without an overwhelmingly dense table?</span></p>
-    <h5 class="dsub" style="font-size:32px;margin-top:48px">What I explored</h5>
-    <ul class="ctiles">
-     <li><div class="t"><div class="six"><b>6</b><span>surveys · latest Aug 15</span></div></div><span class="ch"></span><p><b>Counts and dates.</b> Shows recency, but hides the gaps between inspections.</p></li>
-     <li><div class="t"><div><div class="tline" aria-hidden="true"><i style="left:0"></i><i style="left:22px"></i><i style="left:42px"></i><i style="left:114px"></i><i style="left:170px"></i><i style="left:196px"></i></div><div class="mlab"><span>Jan</span><span>Aug</span></div></div></div><span class="ch"></span><p><b>A detailed timeline.</b> Precise to the day, but far too wide for a table.</p></li>
-     <li><div class="t on"><span class="chs">Chosen</span><div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i></i><i></i><i class="t"></i></div><div class="mlab"><span>Jan</span><span>Aug</span></div></div></div><span class="ch"></span><p><b>Monthly indicators.</b> Turns every site into a pattern you can compare in a single glance.</p></li>
-    </ul>
-    <div class="bigdots">
-     <ol aria-label="Example: surveys completed Jan, Feb, Mar, Jun and Jul; none in Apr and May; August is the current month">
-      <li><i></i>Jan</li><li><i></i>Feb</li><li><i></i>Mar</li><li><i class="n"></i>Apr</li><li><i class="n"></i>May</li><li><i></i>Jun</li><li><i></i>Jul</li><li><i class="t"></i><b>Aug</b></li>
-     </ol>
-     <p>One site. Eight months. One table cell.</p>
-    </div>
-    <div class="rat">
-     <p><b>Familiar symbols.</b> The circle and triangle already appear in the survey reports customers use every week, so the table speaks a language they know.</p>
-     <p><b>Built for comparison.</b> Exact dates gave way to an at-a-glance pattern across sites. Every individual record is still one click away on drill-down.</p>
-    </div>
-    <h5 class="dsub" style="font-size:32px;margin-top:64px">The final table</h5>
-    <p class="dp" style="color:#6E6E73;font-size:17px;margin-top:4px">Patterns across sites become visible without opening a single record.</p>
-    <div class="ftable" tabindex="0" role="region" aria-label="Final Survey Tracker table">
-     <table>
-      <thead><tr><th scope="col">Site</th><th scope="col">Maintainer</th><th scope="col" class="c">Surveys</th><th scope="col" class="c">Completed</th><th scope="col" class="hist">Last 8 months</th><th scope="col">Latest survey</th></tr></thead>
-      <tbody>
-       <tr><td><b>AustinLab</b><small>Austin, TX</small></td><td>HPDS Product Specialist</td><td class="c">25</td><td class="c">24</td><td class="hist"><div class="dots" role="img" aria-label="Surveyed Jan, Feb, Mar, Jun, Jul; none in Apr, May"><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i></i><i></i><i class="t"></i></div></td><td>Nov 18, 2026</td></tr>
-       <tr><td><b>Meadowbrook Square</b><small>Austin, TX</small></td><td>Del Rio Landscape Maintenance</td><td class="c">20</td><td class="c">20</td><td class="hist"><div class="dots" role="img" aria-label="Surveyed every month"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i></div></td><td>Oct 21, 2026</td></tr>
-       <tr><td><b>Harbor View Offices</b><small>Portland, OR</small></td><td>Alta Mesa Landscape Group</td><td class="c">17</td><td class="c">16</td><td class="hist"><div class="dots" role="img" aria-label="Surveyed Jan, Feb, Mar, May; none in Apr, Jun, Jul"><i></i><i></i><i></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="t"></i></div></td><td>Sep 28, 2026</td></tr>
-      </tbody>
-     </table>
-    </div>
-    <ul class="legend"><li><span class="dots"><i></i></span>Survey completed</li><li><span class="dots"><i class="n"></i></span>No survey</li><li><span class="dots"><i class="t"></i></span>Current month</li></ul>
-    <div class="dnav"><button type="button" class="prev" data-goto="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous decision</small>Structuring survey data</span></button></div>
-   </div>
-  </div>
- </section>
-
- <!-- 05 NEXT STEPS -->
- <section class="sec wrap ns" id="next" data-nav="Next steps" aria-labelledby="next-h">
-  <p class="eyebrow">05 / NEXT STEPS</p>
-  <div class="split">
-   <h2 class="h2" id="next-h">From identifying issues to tracking their resolution</h2>
-   <p class="p" style="color:#000">My next focus would be turning survey findings into <b>trackable maintenance actions</b> with assigned owners, due dates and resolution tracking.</p>
-  </div>
-  <div class="ns-grid">
-   <figure class="ns-fig">
-    <span class="tag ns-tag">Proposed concept · Not shipped</span>
-    <img class="ns-img" data-zoom src="assets/img/sitemanager/sm-next-actions.webp" alt="Proposed Action Tracker in SiteManager: open, overdue and resolved action counts; a high-impact findings table where each finding shows its action status (in progress, overdue, verified, assigned) or a Create action button; and an open action WO-1042, Repair broken station pipe, assigned to GreenScape Services, due Sep 2, 2026, with progress from finding identified to verify on next survey" width="2320" height="1280" loading="lazy">
-    <figcaption>Action Tracker, V2.0 exploration</figcaption>
-   </figure>
-   <div class="ns-side">
-    <h3>Proposed workflow</h3>
-    <ol class="ns-flow"><li>Identify finding</li><li>Assign action</li><li>Track progress</li><li>Verify resolution</li></ol>
-    <h3 class="ns-why">Why this didn’t make the cut?</h3>
-    <p><b>Action tracking required new backend infrastructure</b>, assignment workflows and resolution tracking beyond the existing survey data. Given <b>limited engineering bandwidth and the three-week MVP timeline</b>, we prioritized portfolio visibility over action management.</p>
-   </div>
-  </div>
- </section>
-
- <!-- 07 KEY LEARNINGS -->
- <section class="sec wrap" id="learnings" data-nav="Key learnings" aria-labelledby="learn-h">
-  <div class="learn">
-   <p class="eyebrow">07 / KEY LEARNINGS</p>
-   <h2 class="h2" id="learn-h">Results &amp; reflection</h2>
-   <div class="lcards">
-    <div><h3>How this platform helped</h3><p>Managers can now compare landscape conditions, track survey coverage and prioritize sites without navigating individual reports.</p></div>
-    <div><h3>Early product validation</h3><p>The initial pilot provided a foundation for prioritizing fixes and improvements before a wider rollout.</p></div>
-    <div><h3>My biggest learning</h3><p>Working with hundreds of data points taught me that the challenge wasn't visualizing more data, but deciding what managers needed to see to make their next decision, in a scannable way while preserving depth</p></div>
-   </div>
-  </div>
- </section>
 </main>
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 
@@ -769,19 +602,7 @@ const spy=()=>{const y=innerHeight*.35;let cur=null;for(const s of secs){const r
  document.querySelectorAll('[data-secnav] a').forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  const ta=cur&&document.querySelector(`.tbar [data-secnav] a[href="#${cur.id}"]`);if(ta){const ol=ta.closest('ol');if(ol.scrollWidth>ol.clientWidth){const l=ta.offsetLeft-ol.offsetLeft-8;if(Math.abs(ol.scrollLeft-l)>40)ol.scrollTo({left:l,behavior:RM?'auto':'smooth'})}}};
 
-// ── quick research: pinned three-state scroll
-const rs=document.querySelector('[data-rs]');
-const items=[...rs.querySelectorAll('.rs-item')],imgs=[...rs.querySelectorAll('.rs-stage img')],dots=[...rs.querySelectorAll('.rs-dots span')];
-let cur=0;
-const setStep=i=>{if(i===cur)return;cur=i;items.forEach((x,j)=>x.classList.toggle('on',j===i));imgs.forEach((x,j)=>x.classList.toggle('on',j===i));dots.forEach((x,j)=>x.classList.toggle('on',j===i))};
-const pinned=()=>getComputedStyle(rs.querySelector('.rs-pin')).position==='sticky';
-const rsUpdate=()=>{if(!pinned())return;const r=rs.getBoundingClientRect(),travel=rs.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(1,travel)));setStep(Math.min(2,Math.floor(p*3)))};
-items.forEach((x,i)=>x.querySelector('button').addEventListener('click',()=>{
- if(!pinned()){return}
- const travel=rs.offsetHeight-innerHeight,top=rs.getBoundingClientRect().top+scrollY;
- scrollTo({top:top+travel*(i+.5)/3,behavior:RM?'auto':'smooth'});setStep(i)}));
-
-let raf=0;const tick=()=>{raf=0;spy();rsUpdate()};
+let raf=0;const tick=()=>{raf=0;spy()};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
 
 // ── videos: play when visible, pausable
