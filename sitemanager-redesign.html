@@ -1064,6 +1064,12 @@ html,body{background:#FFFFFF}
 @keyframes numpop{40%{transform:scale(1.2)}}
 @keyframes numring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
 @media (max-width:960px){.dmap-right{grid-column:1;grid-row:auto}.dmap-right .dmap-k{margin-left:0}#dmap .dmap-lines{display:none}}
+/* data map: flowing dotted lines, numbers gently expand */
+.dmap-lines .dl-base{stroke:#2E7D45;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;animation:dmapflow 1.1s linear infinite}
+.dmap-hl b::after,.dmap-qs li i::after{display:none}
+.dmap-hl b,.dmap-qs li i{animation:numbreathe 2.4s ease-in-out infinite alternate}
+@keyframes numbreathe{from{transform:scale(1)}to{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.dmap-lines .dl-base,.dmap-hl b,.dmap-qs li i{animation:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1476,20 +1482,10 @@ nums.forEach(n=>cio.observe(n));
   ORDER.forEach(key=>{const h=rr(m.querySelector('.dmap-hl[data-k="'+key+'"]')),q=rr(m.querySelector('.dmap-qs li[data-k="'+key+'"] i'));
    const x1=img.r+8,y1=h.cy,x2=q.l-10,y2=q.cy,mx=(x1+x2)/2,d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
    const base=document.createElementNS(NS,'path');base.setAttribute('d',d);base.setAttribute('class','dl-base');svg.appendChild(base);
-   const run=document.createElementNS(NS,'path');run.setAttribute('d',d);run.setAttribute('class','dl-run');svg.appendChild(run);
-   const L=run.getTotalLength();run.style.strokeDasharray=`26 ${L+40}`;run.style.strokeDashoffset=26;
    [[x1,y1],[x2,y2]].forEach(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);svg.appendChild(c)});
-   paths[key]={run,L}})};
+   })};
  new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();m.addEventListener('transitionend',draw);
- // sequence: extract number pulses -> pulse travels the line -> question number pulses
- if(RM)return;let i=0,vis=false,tm=0;const wait=t=>new Promise(r=>tm=setTimeout(r,t));
- const pulse=el=>{el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
- const step=async()=>{if(!vis)return;const key=ORDER[i%ORDER.length];i++;
-  const hb=m.querySelector('.dmap-hl[data-k="'+key+'"] b'),qb=m.querySelector('.dmap-qs li[data-k="'+key+'"] i'),p=paths[key];
-  if(hb)pulse(hb);await wait(380);
-  if(p){p.run.animate([{strokeDashoffset:26},{strokeDashoffset:-p.L}],{duration:900,easing:'cubic-bezier(.45,.05,.55,.95)'})}
-  await wait(820);if(qb)pulse(qb);await wait(900);step()};
- new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)step();if(!vis)clearTimeout(tm)},{threshold:.35}).observe(m);})();
+})();
 </script>
 <script>
 (()=>{const tl=document.querySelector('.tabs2');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
