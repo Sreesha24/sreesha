@@ -823,6 +823,20 @@ body{background:var(--bg);color:var(--ink)}
 .cp2-journey{margin-top:clamp(28px,3vw,40px);padding-top:clamp(24px,2.6vw,36px);border-top:1px solid #ECECE8}
 .cp2-journey .journey{margin:0}
 @media (max-width:860px){.cp2-grid{grid-template-columns:1fr}.cp2-media--stack{aspect-ratio:4/3}}
+/* TL;DR panel */
+.tldr{padding:clamp(20px,2.4vw,32px);border:1px solid #E4E4E0;border-radius:16px;background:#fff}
+.tldr-k{margin:0 0 4px}
+.tldr .v-rows{border-top:1px solid #E3E3E3}
+.tldr .v-rows>div{grid-template-columns:minmax(180px,1fr) 2.2fr}
+.tldr .v-rows dd strong{font-weight:600;color:var(--ink)}
+.tldr-ul{margin:8px 0 0;padding-left:20px}
+.tldr-ul li+li{margin-top:4px}
+.tldr-imp{padding-top:24px}
+.tldr-ik{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--mute)}
+.tldr-imp ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0}
+.tldr-imp b{display:block;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.tldr-imp span{display:block;margin-top:8px;font-size:16px;color:var(--body)}
+@media (max-width:760px){.tldr-imp ul{grid-template-columns:1fr}.tldr .v-rows>div{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -851,16 +865,26 @@ body{background:var(--bg);color:var(--ink)}
   <div class="v-plate v-plate--hero vt-hero"><img src="assets/img/sitemanager/hero.webp" alt="SiteManager Analytics, Portfolio Overview: KPI cards for sites, stations, active findings and high-risk sites, a monthly survey tracker chart, most reported findings, landscape health and maintainer performance" width="2310" height="1480" fetchpriority="high"></div>
  </header>
 
- <!-- INTRODUCTION -->
- <section class="v-sec wrap" id="intro" data-nav="Introduction" aria-labelledby="intro-h">
-  <p class="v-mono v-eyebrow" id="intro-h">Introduction</p>
-  <dl class="v-rows">
-   <div><dt>What is SiteManager?</dt><dd>HydroPoint's enterprise platform that helps facility managers monitor irrigation assets, landscape health and maintenance across commercial properties.</dd></div>
-   <div><dt>My role</dt><dd><b>Solo Lead Product Designer (0→1)</b>In my second week at HydroPoint, I owned the end-to-end design of the SiteManager analytics experience. I had 3 weeks to learn the domain, make sense of complex survey data and design it from 0→1 with the Product Manager, 2 engineers and VP of Product.</dd></div>
-   <div><dt>Team</dt><dd>1 Product Manager, 2 Engineers, 1 Product Designer</dd></div>
-   <div><dt>Timeline</dt><dd>3 weeks (MVP), Aug – Sept 2026</dd></div>
-   <div><dt>Deliverables</dt><dd>Analytics platform Figma design, interactive Claude prototype</dd></div>
-  </dl>
+ <!-- INTRODUCTION / TL;DR -->
+ <section class="v-sec wrap" id="intro" data-nav="TL;DR" aria-labelledby="intro-h">
+  <div class="tldr">
+   <p class="v-eyebrow tldr-k" id="intro-h">TL;DR</p>
+   <dl class="v-rows">
+    <div><dt>What is SiteManager?</dt><dd>HydroPoint's enterprise platform that helps facility managers monitor irrigation assets, landscape health and maintenance across commercial properties.</dd></div>
+    <div><dt>My role</dt><dd><b>Solo Lead Product Designer (0→1)</b><ul class="tldr-ul"><li>Took ownership of Analytics in my second week at HydroPoint.</li><li>Defined the product architecture, data visualizations and end-to-end experience.</li><li>Designed the MVP in three weeks.</li></ul></dd></div>
+    <div><dt>Team</dt><dd>1 Product Manager, 2 Engineers, 1 Product Designer</dd></div>
+    <div><dt>Timeline</dt><dd>3 weeks (MVP), Aug – Sept 2026</dd></div>
+    <div><dt>Solution</dt><dd>Designed a <strong>portfolio-wide analytics experience that brings data scattered across hundreds of survey reports into five interconnected views</strong>, helping facility managers monitor site conditions, prioritize maintenance and track inspections.</dd></div>
+   </dl>
+   <div class="tldr-imp">
+    <p class="tldr-ik">Impact · 30-day pilot</p>
+    <ul>
+     <li><b>9/10</b><span>Accounts adopted Analytics</span></li>
+     <li><b>79%</b><span>Less time identifying at-risk sites</span></li>
+     <li><b>3</b><span>Weekly visits per active account</span></li>
+    </ul>
+   </div>
+  </div>
  </section>
 
  <!-- IMPACT -->
