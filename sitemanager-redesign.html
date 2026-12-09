@@ -683,6 +683,9 @@ body{background:var(--bg);color:var(--ink)}
 @keyframes bkwrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes bkline{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.back:hover .bk::after,.back:focus-visible .bk::after{animation:none;-webkit-mask-image:none;mask-image:none}.back:hover .bk::before,.back:focus-visible .bk::before{animation:none;transform:scaleX(1)}}
+/* heading and its side text share a top line */
+.v-head{align-items:start}
+@media (min-width:861px){.v-head>.v-body{padding-top:32px}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
