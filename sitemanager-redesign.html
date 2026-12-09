@@ -803,21 +803,26 @@ body{background:var(--bg);color:var(--ink)}
 /* back icon: line thickens to 2px on hover (4.8 units = 2px at 20px in a 48-unit box) */
 .back--ic svg{transition:transform .35s var(--ease),color .25s,stroke-width .25s var(--ease)}
 .back--ic:hover svg,.back--ic:focus-visible svg{stroke-width:4.8}
-/* core problem: the two pains side by side */
-.cp2{padding:clamp(16px,2vw,28px);border:1px solid #E4E4E0;border-radius:20px;background:#fff}
-.cp2-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,3vw,48px);align-items:end}
-.cp2-media{position:relative}
-.cp2-media--gif video{display:block;width:100%;border-radius:10px}
+/* core problem: one "existing experience" module */
+.cp2{padding:clamp(20px,2.4vw,36px);border:1px solid #E4E4E0;border-radius:20px;background:#fff}
+.cp2-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,3vw,48px);align-items:stretch}
+.cp2-item{display:flex;flex-direction:column}
+.cp2-media{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;border-radius:12px;background:#F3F3F1;overflow:hidden}
+.cp2-media--gif{background:none}
+.cp2-media--gif video{display:block;width:100%;border-radius:12px}
 .cp2-media--gif .vbtn{right:12px;bottom:12px}
-.cp2-media--stack{padding:28px 28px 0 0}
-.cp2-media--stack img{position:relative;z-index:3;display:block;width:100%;border-radius:10px;border:1px solid #DADAD5;cursor:zoom-in}
-.cp2-sheet{position:absolute;left:0;bottom:0;width:calc(100% - 28px);aspect-ratio:1025/602;border:1px solid #DADAD5;border-radius:10px;background:#fff}
-.cp2-sheet:nth-child(1){transform:translate(28px,-28px);z-index:0;background:#F4F4F2}
-.cp2-sheet:nth-child(2){transform:translate(19px,-19px);z-index:1;background:#F8F8F6}
-.cp2-sheet:nth-child(3){transform:translate(10px,-10px);z-index:2}
+.cp2-pile{position:relative;height:88%;aspect-ratio:1000/1294;margin:5% 0}
+.cp2-pile img,.cp2-sheet{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;border:1px solid #D9D9D4;background:#fff}
+.cp2-pile img{z-index:4;cursor:zoom-in}
+.cp2-sheet{transform-origin:50% 100%}
+.cp2-sheet:nth-child(1){transform:rotate(-7deg) translate(-6px,2px)}
+.cp2-sheet:nth-child(2){transform:rotate(4deg) translate(8px,0)}
+.cp2-sheet:nth-child(3){transform:rotate(-2.5deg)}
 .cp2-t{margin:20px 0 0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
-.cp2-d{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--body)}
-@media (max-width:860px){.cp2-grid{grid-template-columns:1fr}}
+.cp2-d{margin:6px 0 0;min-height:3em;font-size:16px;line-height:1.5;color:var(--body)}
+.cp2-journey{margin-top:clamp(28px,3vw,40px);padding-top:clamp(24px,2.6vw,36px);border-top:1px solid #ECECE8}
+.cp2-journey .journey{margin:0}
+@media (max-width:860px){.cp2-grid{grid-template-columns:1fr}.cp2-media--stack{aspect-ratio:4/3}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -889,14 +894,16 @@ body{background:var(--bg);color:var(--ink)}
     </div>
     <div class="cp2-item">
      <div class="cp2-media cp2-media--stack">
-      <span class="cp2-sheet" aria-hidden="true"></span><span class="cp2-sheet" aria-hidden="true"></span><span class="cp2-sheet" aria-hidden="true"></span>
-      <img src="assets/img/sitemanager/survey-report-page.webp" alt="First page of an existing survey report: survey type, work order and date, landscape ratings, findings by type and counts of high, elevated and moderate impact findings" width="1025" height="602" loading="lazy" data-zoom>
+      <div class="cp2-pile">
+       <span class="cp2-sheet" aria-hidden="true"></span><span class="cp2-sheet" aria-hidden="true"></span><span class="cp2-sheet" aria-hidden="true"></span>
+       <img src="assets/img/sitemanager/survey-report-page.webp" alt="Page one of an existing survey report: survey details, landscape ratings, findings by type and impact counts, with many more lines of findings below" width="1000" height="1294" loading="lazy" data-zoom>
+      </div>
      </div>
      <h3 class="cp2-t">100–200 pages per inspection</h3>
      <p class="cp2-d">Manually extract and compare conditions and findings across reports.</p>
     </div>
    </div>
-  </figure>
+   <div class="cp2-journey">
   <div class="journey">
    <h3>Existing user journey</h3>
    <ol class="jsteps">
@@ -908,7 +915,9 @@ body{background:var(--bg);color:var(--ink)}
    </ol>
    <div class="loop" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none"><path d="M3 15 13 4l10 11" stroke="#141312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div class="again"><strong>Now imagine repeating this across 300+ sites every month</strong><p>Some sites were surveyed weekly, increasing the volume of reports managers had to review</p></div>
-  </div>
+     </div>
+  </figure>
+</div>
  </section>
 
  <!-- 02 SOLUTION OVERVIEW -->
