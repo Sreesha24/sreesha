@@ -568,6 +568,72 @@ body{background:var(--bg);color:var(--ink)}
 .back:hover svg{transform:translateX(-4px)}
 .back:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tbar .back{flex:none;margin-right:8px}
+
+/* ═════════ impact options ═════════ */
+.v-stats{display:none}
+/* 1 original cards */
+.io1{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.io1-c{display:flex;flex-direction:column;gap:28px;min-height:200px;padding:28px;border-radius:12px}
+.io1-c small{font-size:15px}
+.io1-c b{display:flex;align-items:baseline;gap:12px;font:500 48px/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.io1-c b span{font-size:15px;font-weight:500;letter-spacing:0}
+.io1-c p{margin:8px 0 0;font-size:16px;line-height:1.5}
+.io1-c.k{background:#141312;color:#fff}.io1-c.k small{color:#D8D6D1}
+.io1-c.g{background:#1B6A2C;color:#fff}.io1-c.g small{color:#E5EFE6}
+.io1-c.l{background:#F0F0EF;border:1px solid #E4E4E0;color:var(--ink)}.io1-c.l small,.io1-c.l p{color:var(--muted)}
+/* 2 bento */
+.io2{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
+.io2-big{grid-row:span 2;display:flex;flex-direction:column;padding:36px;border-radius:16px;background:#1B6A2C;color:#fff}
+.io2-big small,.io2-sm small{font-size:15px}
+.io2-big small{color:#E5EFE6}
+.io2-big b{margin-top:auto;padding-top:48px;font:600 clamp(80px,7vw,128px)/1 Inter,sans-serif;letter-spacing:-.06em}
+.io2-big p{margin:12px 0 0;font-size:18px;color:#F0F7F1}
+.io2-chip{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:24px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:15px}
+.io2-chip s{opacity:.85}
+.io2-sm{display:flex;flex-direction:column;padding:28px;border-radius:16px;background:#fff;border:1px solid #E4E4E0}
+.io2-sm small{color:var(--muted)}
+.io2-sm b{margin-top:28px;font:600 52px/1 Inter,sans-serif;letter-spacing:-.045em}
+.io2-sm p{margin:10px 0 0;font-size:16px;color:var(--body)}
+/* 3 attached to hero */
+.io3{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:end;gap:0;margin:-56px 32px 0;padding:24px 28px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px -16px rgba(0,0,0,.2)}
+.io3-t{margin:0 32px 0 0;align-self:center;max-width:9em;font-size:14px;font-weight:500;color:var(--mute)}
+.io3>div{padding:0 24px;border-left:1px solid #E3E3E3}
+.io3 b{display:block;font:600 40px/1 Inter,sans-serif;letter-spacing:-.04em}
+.io3 p{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--body)}
+.io3 .g b{color:var(--accent)}
+.io3 p span{display:block;color:var(--accent);font-weight:500}
+.imp--moved{display:none}
+/* 4 before/after */
+.io4{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.io4-main{padding:32px;border-radius:16px;background:#fff;border:1px solid #E4E4E0}
+.io4-main small{display:block;margin-bottom:28px;font-size:15px;color:var(--muted)}
+.io4-row{display:grid;grid-template-columns:64px 1fr 80px;align-items:center;gap:16px;margin-top:14px}
+.io4-lab{font-size:15px;color:var(--muted)}
+.io4-bar{height:28px;border-radius:6px;background:#F0F0EF;overflow:hidden}
+.io4-bar i{display:block;height:100%;background:#BDBDB8;border-radius:6px}
+.io4-row.on .io4-bar i{background:var(--accent)}
+.io4-row b{font:600 22px/1 Inter,sans-serif;letter-spacing:-.02em;text-align:right}
+.io4-row.on b{color:var(--accent)}
+.io4-main>p{margin:28px 0 0;font-size:18px;color:var(--body)}
+.io4-main>p strong{color:var(--accent);font-weight:600}
+.io4-side{display:grid;gap:16px}
+.io4-side>div{padding:24px 28px;border-radius:16px;background:#F0F0EF}
+.io4-side b{font:600 44px/1 Inter,sans-serif;letter-spacing:-.04em}
+.io4-side p{margin:8px 0 0;font-size:15px;color:var(--body)}
+/* 5 sentence */
+.io5{padding:clamp(32px,5vw,64px);border-radius:16px;background:#fff;border:1px solid #E4E4E0}
+.io5-s{margin:0;max-width:30ch;font:500 clamp(28px,2vw + 14px,44px)/1.25 Inter,sans-serif;letter-spacing:-.03em;color:#8A8A85}
+.io5-s .n{color:var(--ink);font-weight:600}
+.io5-s .n.g{color:var(--accent)}
+@media (max-width:860px){.io1,.io2,.io4{grid-template-columns:1fr}.io2-big{grid-row:auto}.io3{grid-template-columns:1fr;gap:16px;margin:16px 0 0}.io3>div{padding:16px 0 0;border-left:0;border-top:1px solid #E3E3E3}}
+/* draft-only switcher */
+.iosw{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#151515;color:#fff;font:500 14px/1 Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.iosw span{margin-right:6px;color:#CFCFCF}
+.iosw button{appearance:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.iosw button:hover{background:#2E2E2E}
+.iosw button[aria-pressed="true"]{background:#fff;color:#151515}
+.iosw button:focus-visible{outline:3px solid #8FD49C;outline-offset:2px}
+[data-io][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -592,6 +658,12 @@ body{background:var(--bg);color:var(--ink)}
   <h1 class="v-display">Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h1>
   <div class="v-tags"><span>Product design, Data visualization, Interaction design, Prototyping</span><span>2026</span></div>
   <div class="v-plate v-plate--hero"><img src="assets/img/sitemanager/hero.webp" alt="SiteManager Analytics, Portfolio Overview: KPI cards for sites, stations, active findings and high-risk sites, a monthly survey tracker chart, most reported findings, landscape health and maintainer performance" width="2310" height="1480" fetchpriority="high"></div>
+  <div class="io io3" data-io="3" aria-label="Impact: results from the 30-day pilot across 10 accounts">
+   <p class="io3-t">30-day pilot · 10 accounts</p>
+   <div><b>9/10</b><p>Accounts adopted Analytics</p></div>
+   <div class="g"><b>79%</b><p>Less time to identify at-risk sites <span>28 min → 6 min</span></p></div>
+   <div><b>3x</b><p>Weekly Analytics visits per active account</p></div>
+  </div>
  </header>
 
  <!-- INTRODUCTION -->
@@ -606,17 +678,45 @@ body{background:var(--bg);color:var(--ink)}
   </dl>
  </section>
 
- <!-- IMPACT -->
- <section class="v-sec wrap" id="impact" data-nav="Impact" aria-labelledby="impact-h">
+ <!-- IMPACT (5 options, switch with ?impact=1..5) -->
+ <section class="v-sec wrap imp" id="impact" data-nav="Impact" aria-labelledby="impact-h">
   <div class="v-head">
    <div><p class="v-mono v-eyebrow">Impact</p><h2 class="v-h2" id="impact-h">Results from the 30-day pilot across 10 accounts</h2></div>
    <p class="v-body">This helped evaluate early adoption, workflow efficiency and bug fixes before wider roll-out.</p>
   </div>
-  <ul class="v-stats">
-   <li><span class="v-mono">Adoption</span><b>9/10</b><p>Accounts adopted Analytics</p></li>
-   <li class="hi"><span class="v-mono">Efficiency</span><b>79%</b><p>Less time to identify at-risk sites <span class="v-acc">28 min → 6 min</span></p></li>
-   <li><span class="v-mono">Weekly engagement</span><b>3x</b><p>Average weekly Analytics visits per active account</p></li>
-  </ul>
+
+  <!-- 1: original cards -->
+  <div class="io io1" data-io="1">
+   <div class="io1-c k"><small>Adoption</small><div><b>9/10</b><p>Accounts adopted Analytics</p></div></div>
+   <div class="io1-c g"><small>Efficiency</small><div><b>79%<span>28 min → 6 min</span></b><p>Less time to identify at-risk sites</p></div></div>
+   <div class="io1-c l"><small>Weekly engagement</small><div><b>3x</b><p>Average weekly Analytics visits per active account</p></div></div>
+  </div>
+
+  <!-- 2: bento, efficiency as the hero card -->
+  <div class="io io2" data-io="2">
+   <div class="io2-big"><small>Efficiency</small><b>79%</b><p>Less time to identify at-risk sites</p><div class="io2-chip"><s>28 min</s><span aria-hidden="true">→</span><strong>6 min</strong></div></div>
+   <div class="io2-sm"><small>Adoption</small><b>9/10</b><p>Accounts adopted Analytics</p></div>
+   <div class="io2-sm"><small>Weekly engagement</small><b>3x</b><p>Average weekly Analytics visits per active account</p></div>
+  </div>
+
+  <!-- 4: before / after -->
+  <div class="io io4" data-io="4">
+   <div class="io4-main">
+    <small>Time to identify at-risk sites</small>
+    <div class="io4-row"><span class="io4-lab">Before</span><div class="io4-bar"><i style="width:100%"></i></div><b>28 min</b></div>
+    <div class="io4-row on"><span class="io4-lab">After</span><div class="io4-bar"><i style="width:21.4%"></i></div><b>6 min</b></div>
+    <p><strong>79% faster</strong> to find the sites that need attention</p>
+   </div>
+   <div class="io4-side">
+    <div><b>9/10</b><p>Accounts adopted Analytics</p></div>
+    <div><b>3x</b><p>Average weekly Analytics visits per active account</p></div>
+   </div>
+  </div>
+
+  <!-- 5: one sentence -->
+  <div class="io io5" data-io="5">
+   <p class="io5-s"><span class="n">9 out of 10</span> pilot accounts adopted Analytics. Managers found at‑risk sites <span class="n g">79% faster</span>, from 28 minutes to 6, and came back <span class="n">3x</span> a week.</p>
+  </div>
  </section>
 
  <!-- 01 CORE PROBLEM -->
@@ -667,6 +767,16 @@ body{background:var(--bg);color:var(--ink)}
   <ul class="v-cards v-cards--dark"><li><div class="v-card-hd"><h3>Customer goal</h3></div><ul><li>Identify risks before they escalate</li><li>Greater operational control</li><li>Make confident, data-backed resource decisions</li></ul></li><li><div class="v-card-hd"><h3>Business goal</h3></div><ul><li>Drive recurring usage between inspections</li><li>Protect existing user habits</li><li>Strengthen enterprise value proposition</li></ul></li><li><div class="v-card-hd"><h3>Constraints</h3></div><ul><li>Existing platform dependencies</li><li>Limited to existing survey data</li><li>3 week MVP developer handoff timeline</li></ul></li></ul>
  </section>
 </main>
+<div class="iosw" role="group" aria-label="Impact layout options (draft only)"><span>Impact</span><button type="button" data-o="1">1</button><button type="button" data-o="2">2</button><button type="button" data-o="3">3</button><button type="button" data-o="4">4</button><button type="button" data-o="5">5</button></div>
+<script>
+(()=>{const set=o=>{document.querySelectorAll('[data-io]').forEach(e=>e.hidden=e.dataset.io!==o);
+ const sec=document.getElementById('impact');sec.classList.toggle('imp--moved',o==='3');
+ document.querySelectorAll('.iosw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));
+ const u=new URL(location);u.searchParams.set('impact',o);history.replaceState(null,'',u)};
+ let o=new URLSearchParams(location.search).get('impact');if(!/^[1-5]$/.test(o))o='1';
+ document.querySelectorAll('.iosw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.o)));set(o)})();
+</script>
+
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 
 <div class="site-end">
