@@ -1049,6 +1049,21 @@ html,body{background:#FFFFFF}
 .dmap-qs li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;cursor:default}
 .dmap-qs li i{grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-size:13px;font-weight:600;letter-spacing:0}
 .dmap-qs li span{margin-bottom:2px}
+/* data map: simple lines + pulse sequence */
+#dmap .dmap-lines{display:block}
+.dmap-right{grid-column:2;grid-row:2;align-self:center}
+.dmap-right .dmap-k{margin:0 0 18px 40px}
+.dmap-right .dmap-qs{grid-column:auto;grid-row:auto}
+.dmap-lines .dl-base{fill:none;stroke:#93B89E;stroke-width:1.5;stroke-dasharray:none;animation:none}
+.dmap-lines .dl-run{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;animation:none}
+.dmap-lines circle{fill:var(--accent)}
+.dmap-qs li i{position:relative}
+.dmap-hl b::after,.dmap-qs li i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.dmap-hl b.pulse,.dmap-qs li i.pulse{animation:numpop .8s var(--ease)}
+.dmap-hl b.pulse::after,.dmap-qs li i.pulse::after{animation:numring .9s var(--ease)}
+@keyframes numpop{40%{transform:scale(1.2)}}
+@keyframes numring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+@media (max-width:960px){.dmap-right{grid-column:1;grid-row:auto}.dmap-right .dmap-k{margin-left:0}#dmap .dmap-lines{display:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1194,7 +1209,6 @@ html,body{background:#FFFFFF}
   <p class="dd1-body kd-intro">I spoke with our sales team to understand recurring customer requests, then mapped them against the data already captured in survey reports to define what Analytics could answer.</p>
    <div class="dmap" id="dmap">
     <p class="dmap-k dmap-k--l">Available survey data</p>
-    <p class="dmap-k dmap-k--r">Management decisions</p>
     <figure class="dmap-rep">
      <img src="assets/img/sitemanager/dd1/rep-page-top.webp" alt="An existing survey report with four highlighted areas: survey date and time, landscape ratings, impact severity counts and reported findings by type" width="1450" height="972" loading="lazy">
      <span class="dmap-hl" data-k="1" style="left:2.2%;top:14.8%;width:27.6%;height:10.6%"><b aria-hidden="true">1</b></span>
@@ -1203,12 +1217,15 @@ html,body{background:#FFFFFF}
      <span class="dmap-hl dmap-hl--b" data-k="4" style="left:2.2%;top:51.8%;width:57.6%;height:38.6%"><b aria-hidden="true">4</b></span>
          <svg class="dmap-dim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h100v100H0zM2.2 14.8h27.6v10.6h-27.6zM66.2 51.6h31.4v31h-31.4zM66.2 14.6h31.4v33.4h-31.4zM2.2 51.8h57.6v38.6h-57.6z"/></svg>
     </figure>
+    <div class="dmap-right">
+     <p class="dmap-k">Management decisions</p>
     <ol class="dmap-qs">
      <li data-k="1"><i aria-hidden="true">1</i><span>Survey dates</span>Which sites haven't been inspected?</li>
      <li data-k="3"><i aria-hidden="true">2</i><span>Landscape ratings</span>Which sites are in poor condition?</li>
      <li data-k="2"><i aria-hidden="true">3</i><span>Finding severity</span>Which issues need immediate attention?</li>
      <li data-k="4"><i aria-hidden="true">4</i><span>Maintainer data</span>Which maintainers require investigation?</li>
     </ol>
+    </div>
     <svg class="dmap-lines" aria-hidden="true"></svg>
    </div>
 
@@ -1451,28 +1468,28 @@ nums.forEach(n=>cio.observe(n));
 })();
 </script>
 <script>
-(()=>{const m=document.getElementById('dmap');if(!m)return;const svg=m.querySelector('.dmap-lines');const NS='http://www.w3.org/2000/svg';
- // rounded polyline through points, then an S-curve into the question
- const poly=(pts,r=10)=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const[p0,p1,p2]=[pts[i-1],pts[i],pts[i+1]];
-   const v1=[p1[0]-p0[0],p1[1]-p0[1]],v2=[p2[0]-p1[0],p2[1]-p1[1]],l1=Math.hypot(...v1)||1,l2=Math.hypot(...v2)||1,rr=Math.min(r,l1/2,l2/2);
-   d+=` L${p1[0]-v1[0]/l1*rr} ${p1[1]-v1[1]/l1*rr} Q${p1[0]} ${p1[1]} ${p1[0]+v2[0]/l2*rr} ${p1[1]+v2[1]/l2*rr}`}
-   const L=pts[pts.length-1];return d+` L${L[0]} ${L[1]}`};
- const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const B0=m.getBoundingClientRect(),k=(B0.width/m.offsetWidth)||1;const rr=el=>{const r=el.getBoundingClientRect();const left=(r.left-B0.left)/k,top=(r.top-B0.top)/k,w=r.width/k,h=r.height/k;return{left,top,right:left+w,bottom:top+h,width:w,height:h}};const B={left:0,top:0};
-  const img=rr(m.querySelector('.dmap-rep img'));const X=f=>img.left+img.width*f,Y=f=>img.top+img.height*f;
-  const R=el=>{const r=rr(el);return{l:r.left,r:r.right,t:r.top,b:r.bottom,cy:r.top+r.height/2}};
-  const hl=k=>R(m.querySelector('.dmap-hl[data-k="'+k+'"]')),q=k=>R(m.querySelector('.dmap-qs li[data-k="'+k+'"]'));
-  const edge=img.right,xc=edge+16,gx1=X(.615),gx2=X(.632),gap=Y(.498),bot=img.bottom+14;
-  const toQ=(pts,k)=>{const Q=q(k),x2=Q.l-14,y2=Q.cy,last=pts[pts.length-1],mx=(last[0]+x2)/2;return poly(pts)+` C${mx} ${last[1]} ${mx} ${y2} ${x2} ${y2}`};
-  const lines=[];
-  {const h=hl(1),top=img.top-16;lines.push([toQ([[h.r,h.cy],[gx1,h.cy],[gx1,top],[xc,top]],1),[h.r,h.cy]])}
-  {const h=hl(3);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],3),[h.r,h.cy]])}
-  {const h=hl(2);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],2),[h.r,h.cy]])}
-  {const h=hl(4);lines.push([toQ([[h.r,h.cy],[gx2,h.cy],[gx2,bot],[xc,bot]],4),[h.r,h.cy]])}
-  {const el=m.querySelector('.dmap-src2');if(el){const h=R(el);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],4),[h.r,h.cy]])}}
-  lines.forEach(([d,[sx,sy]])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.appendChild(p);
-   const c=document.createElementNS(NS,'circle');c.setAttribute('cx',sx);c.setAttribute('cy',sy);c.setAttribute('r',4.5);svg.appendChild(c)});
-  m.querySelectorAll('.dmap-qs li').forEach(li=>{const Q=R(li);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',Q.l-14);c.setAttribute('cy',Q.cy);c.setAttribute('r',4.5);svg.appendChild(c)})};
- new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();m.addEventListener('transitionend',draw);})();
+(()=>{const m=document.getElementById('dmap');if(!m)return;const svg=m.querySelector('.dmap-lines'),NS='http://www.w3.org/2000/svg';
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const ORDER=['1','3','2','4'];let paths={};
+ const draw=()=>{svg.innerHTML='';paths={};if(getComputedStyle(svg).display==='none')return;const B0=m.getBoundingClientRect(),k=(B0.width/m.offsetWidth)||1;
+  const rr=el=>{const r=el.getBoundingClientRect();return{l:(r.left-B0.left)/k,r:(r.right-B0.left)/k,cy:(r.top-B0.top+r.height/2)/k}};
+  const img=rr(m.querySelector('.dmap-rep img'));
+  ORDER.forEach(key=>{const h=rr(m.querySelector('.dmap-hl[data-k="'+key+'"]')),q=rr(m.querySelector('.dmap-qs li[data-k="'+key+'"] i'));
+   const x1=img.r+8,y1=h.cy,x2=q.l-10,y2=q.cy,mx=(x1+x2)/2,d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+   const base=document.createElementNS(NS,'path');base.setAttribute('d',d);base.setAttribute('class','dl-base');svg.appendChild(base);
+   const run=document.createElementNS(NS,'path');run.setAttribute('d',d);run.setAttribute('class','dl-run');svg.appendChild(run);
+   const L=run.getTotalLength();run.style.strokeDasharray=`26 ${L+40}`;run.style.strokeDashoffset=26;
+   [[x1,y1],[x2,y2]].forEach(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);svg.appendChild(c)});
+   paths[key]={run,L}})};
+ new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();m.addEventListener('transitionend',draw);
+ // sequence: extract number pulses -> pulse travels the line -> question number pulses
+ if(RM)return;let i=0,vis=false,tm=0;const wait=t=>new Promise(r=>tm=setTimeout(r,t));
+ const pulse=el=>{el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
+ const step=async()=>{if(!vis)return;const key=ORDER[i%ORDER.length];i++;
+  const hb=m.querySelector('.dmap-hl[data-k="'+key+'"] b'),qb=m.querySelector('.dmap-qs li[data-k="'+key+'"] i'),p=paths[key];
+  if(hb)pulse(hb);await wait(380);
+  if(p){p.run.animate([{strokeDashoffset:26},{strokeDashoffset:-p.L}],{duration:900,easing:'cubic-bezier(.45,.05,.55,.95)'})}
+  await wait(820);if(qb)pulse(qb);await wait(900);step()};
+ new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)step();if(!vis)clearTimeout(tm)},{threshold:.35}).observe(m);})();
 </script>
 <script>
 (()=>{const tl=document.querySelector('.tabs2');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
