@@ -669,13 +669,20 @@ body{background:var(--bg);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.dd:hover{transform:none}}
 /* no drop shadows anywhere on this page */
 *,*::before,*::after{box-shadow:none!important}
-/* back: green ink writes itself over the word on hover */
+/* back: on hover the word is re-written in green, left to right, then underlined */
 .back svg{transition:transform .25s cubic-bezier(.2,.8,.2,1),color .3s}
 .back:hover svg,.back:focus-visible svg{color:var(--accent)}
-.bk{position:relative;display:inline-block;padding-right:3px}
-.bk::after{content:attr(data-t);position:absolute;left:0;top:0;padding-right:3px;color:var(--accent);clip-path:inset(-20% 100% -20% 0);transition:clip-path .7s cubic-bezier(.65,0,.35,1)}
-.back:hover .bk::after,.back:focus-visible .bk::after{clip-path:inset(-20% 0 -20% 0)}
-@media (prefers-reduced-motion:reduce){.bk::after{transition:none}}
+.bk{position:relative;display:inline-block;padding:0 4px 4px 0;transition:color .15s}
+.bk::after{content:attr(data-t);position:absolute;left:0;top:0;padding:0 4px 4px 0;color:var(--accent);
+ -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 45%,transparent 55%);
+ -webkit-mask-size:220% 100%;mask-size:220% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.bk::before{content:"";position:absolute;left:0;right:4px;bottom:-1px;height:1.5px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.back:hover .bk,.back:focus-visible .bk{color:transparent}
+.back:hover .bk::after,.back:focus-visible .bk::after{animation:bkwrite .9s cubic-bezier(.45,.05,.35,1) forwards}
+.back:hover .bk::before,.back:focus-visible .bk::before{animation:bkline .45s cubic-bezier(.3,.7,.3,1) .75s forwards}
+@keyframes bkwrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes bkline{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.back:hover .bk::after,.back:focus-visible .bk::after{animation:none;-webkit-mask-image:none;mask-image:none}.back:hover .bk::before,.back:focus-visible .bk::before{animation:none;transform:scaleX(1)}}
 </style>
 </head>
 <body>
