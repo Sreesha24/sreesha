@@ -9,10 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/apple-garamond-light-italic.woff" as="font" type="font/woff" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/cta.css">
 <style>
-@font-face{font-family:"AGL";src:url(assets/fonts/apple-garamond-light.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"AG";src:url(assets/fonts/apple-garamond-light-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
 :root{color-scheme:light;--ink:#141312;--ink2:#373737;--muted:#55534F;--soft:#6E6E73;--line:#CFCFC8;--hair:#E4E4E0;--plate:#F7F7F7;--plate2:#F0F0EF;--green:#1B6A2C;--green2:#1B6B30;--green-tint:#ECF4ED;--focus:#1B6A2C;
  --col:1155px;--navx:59px;--gap-sec:clamp(80px,9vw,150px)}
@@ -537,7 +535,6 @@ body{background:var(--bg);color:var(--ink)}
 .v-cards--dark li li{font-size:16px;line-height:1.5;color:#D6D6D6}
 .v-cards--dark li li+li{margin-top:8px}
 @media (max-width:960px){.v-cards{grid-template-columns:1fr}}
-.secnav a{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;letter-spacing:-.02em}
 
 /* impact: open layout, no dark panel */
 .v-stats{margin-top:0;border-top:1px solid #E3E3E3;border-bottom:1px solid #E3E3E3}
@@ -550,6 +547,21 @@ body{background:var(--bg);color:var(--ink)}
 .v-acc{color:var(--accent);font-weight:500}
 @media (max-width:860px){.v-stats li+li{padding-left:0;border-left:0;border-top:1px solid #E3E3E3;margin-top:0}}
 #intro.v-sec{margin-top:56px}
+
+/* ═════════ v4: Inter only, no template tells ═════════ */
+.v-mono{font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.v-eyebrow{font-size:14px;font-weight:500;color:var(--mute)}
+.v-display,.v-h2{font-family:Inter,system-ui,sans-serif;font-weight:600;color:var(--ink)}
+.v-display{font-size:clamp(30px,1.8vw + 14px,44px);line-height:1.15;letter-spacing:-.035em;max-width:900px}
+.v-h2{font-size:clamp(24px,1vw + 14px,32px);line-height:1.2;letter-spacing:-.03em}
+.v-stats b{font:600 clamp(44px,2.4vw + 16px,60px)/1 Inter,system-ui,sans-serif;letter-spacing:-.045em}
+.v-stats .v-mono{font-size:14px;font-weight:500}
+.v-cap{font-size:14px}
+.v-plate{border-radius:16px}
+.v-plate--hero img,.v-plate--bare video{border-radius:16px}
+.v-cards>li{border-radius:16px}
+.v-shot img,.v-shot--empty::after{border-radius:10px 10px 0 0}
+.v-cards--dark ul{margin-top:32px}
 </style>
 </head>
 <body>
@@ -581,7 +593,7 @@ body{background:var(--bg);color:var(--ink)}
  <!-- HERO -->
  <header class="v-hero wrap">
   <p class="v-mono v-eyebrow">SiteManager · HydroPoint</p>
-  <h1 class="v-display">Designing a <em>0→1 analytics platform</em> to monitor and compare performance across 300+ enterprise sites</h1>
+  <h1 class="v-display">Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h1>
   <div class="v-tags"><span>Product design, Data visualization, Interaction design, Prototyping</span><span>2026</span></div>
   <div class="v-plate v-plate--hero"><img src="assets/img/sitemanager/hero.webp" alt="SiteManager Analytics, Portfolio Overview: KPI cards for sites, stations, active findings and high-risk sites, a monthly survey tracker chart, most reported findings, landscape health and maintainer performance" width="2310" height="1480" fetchpriority="high"></div>
  </header>
@@ -601,7 +613,7 @@ body{background:var(--bg);color:var(--ink)}
  <!-- IMPACT -->
  <section class="v-sec wrap" id="impact" data-nav="Impact" aria-labelledby="impact-h">
   <div class="v-head">
-   <div><p class="v-mono v-eyebrow">Impact</p><h2 class="v-h2" id="impact-h">Results from the <em>30-day pilot</em> across 10 accounts</h2></div>
+   <div><p class="v-mono v-eyebrow">Impact</p><h2 class="v-h2" id="impact-h">Results from the 30-day pilot across 10 accounts</h2></div>
    <p class="v-body">This helped evaluate early adoption, workflow efficiency and bug fixes before wider roll-out.</p>
   </div>
   <ul class="v-stats">
@@ -614,7 +626,7 @@ body{background:var(--bg);color:var(--ink)}
  <!-- 01 CORE PROBLEM -->
  <section class="v-sec wrap" id="problem" data-nav="Core problem" aria-labelledby="problem-h">
   <div class="v-head">
-   <div><p class="v-mono v-eyebrow">01 / Core problem</p><h2 class="v-h2" id="problem-h">300+ sites, <em>reviewed one by one</em> across hundreds of reports</h2></div>
+   <div><p class="v-mono v-eyebrow">Core problem</p><h2 class="v-h2" id="problem-h">300+ sites, reviewed one by one across hundreds of reports</h2></div>
    <p class="v-body">Each inspection generated a 100–200-page report containing landscape conditions, irrigation issues and their severity. Managers had no way to compare this information across sites.</p>
   </div>
   <figure class="v-fig">
@@ -638,25 +650,25 @@ body{background:var(--bg);color:var(--ink)}
  <!-- 02 SOLUTION OVERVIEW -->
  <section class="v-sec wrap" id="solution" data-nav="Solution overview" aria-labelledby="solution-h">
   <div class="v-head">
-   <div><p class="v-mono v-eyebrow">02 / Solution overview</p><h2 class="v-h2" id="solution-h">Seamlessly managing large worksite portfolio <em>to blah blah blah</em></h2></div>
+   <div><p class="v-mono v-eyebrow">Solution overview</p><h2 class="v-h2" id="solution-h">Seamlessly managing large worksite portfolio to blah blah blah</h2></div>
    <p class="v-body">I designed five interconnected analytics views that help facility managers monitor portfolio performance, prioritize maintenance and track inspections without navigating sites individually.</p>
   </div>
-  <ol class="v-cards"><li><div class="v-card-hd"><h3>Understand how the entire portfolio is performing</h3><span class="v-num" aria-hidden="true">01</span></div><p>Monitor inspection coverage, landscape conditions, recurring issues and maintainer performance from a single dashboard.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li><li><div class="v-card-hd"><h3>Quickly identify which sites need attention and why</h3><span class="v-num" aria-hidden="true">02</span></div><p>Compare landscape ratings across locations and investigate reported issues by type and severity.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li><li><div class="v-card-hd"><h3>Track months of inspections and access individual reports</h3><span class="v-num" aria-hidden="true">03</span></div><p>Compare survey activity across sites, identify gaps in coverage and review individual inspection reports in context.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li></ol>
+  <ol class="v-cards"><li><div class="v-card-hd"><h3>Understand how the entire portfolio is performing</h3></div><p>Monitor inspection coverage, landscape conditions, recurring issues and maintainer performance from a single dashboard.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li><li><div class="v-card-hd"><h3>Quickly identify which sites need attention and why</h3></div><p>Compare landscape ratings across locations and investigate reported issues by type and severity.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li><li><div class="v-card-hd"><h3>Track months of inspections and access individual reports</h3></div><p>Compare survey activity across sites, identify gaps in coverage and review individual inspection reports in context.</p><div class="v-shot v-shot--empty" aria-hidden="true"></div></li></ol>
  </section>
 
  <!-- 03 DISCOVERY -->
  <section class="v-sec wrap" id="discovery" data-nav="Discovery" aria-labelledby="discovery-h">
   <div class="v-head">
-   <div><p class="v-mono v-eyebrow">03 / Discovery</p><h2 class="v-h2" id="discovery-h">With three weeks for the MVP, I started with <em>the existing data</em></h2></div>
+   <div><p class="v-mono v-eyebrow">Discovery</p><h2 class="v-h2" id="discovery-h">With three weeks for the MVP, I started with the existing data</h2></div>
    <p class="v-body">Customer conversations, the PM’s prototype and existing survey reports showed what managers needed and what data we could work with.</p>
   </div>
-  <ul class="v-cards"><li><div class="v-card-hd"><h3>Customer feedback</h3><span class="v-num" aria-hidden="true">01</span></div><p>Reviewed customer support calls to identify recurring pain points in portfolio monitoring.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-feedback.webp" alt="From customer support calls: a property manager says “I manage over a hundred sites, and I usually only find out one has a problem when the customer calls me.” Recurring pain points: portfolio visibility, alert overload, manual reporting" width="1138" height="984" loading="lazy"></div></li><li><div class="v-card-hd"><h3>Product Manager’s initial prototype</h3><span class="v-num" aria-hidden="true">02</span></div><p>Drawing on his domain expertise, the PM used Claude to prototype the initial direction instead of a PRD.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-prototype.webp" alt="The PM’s Claude prototype, used in place of a PRD: KPI cards, landscape condition donuts and a site health list" width="1138" height="984" loading="lazy"></div></li><li><div class="v-card-hd"><h3>Survey report analysis</h3><span class="v-num" aria-hidden="true">03</span></div><p>Analyzed existing reports to identify data points that could be aggregated, compared and tracked over time.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-reports.webp" alt="An existing survey report with extracted data points: conditions, findings by type, impact severity and total findings" width="1138" height="984" loading="lazy"></div></li></ul>
+  <ul class="v-cards"><li><div class="v-card-hd"><h3>Customer feedback</h3></div><p>Reviewed customer support calls to identify recurring pain points in portfolio monitoring.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-feedback.webp" alt="From customer support calls: a property manager says “I manage over a hundred sites, and I usually only find out one has a problem when the customer calls me.” Recurring pain points: portfolio visibility, alert overload, manual reporting" width="1138" height="984" loading="lazy"></div></li><li><div class="v-card-hd"><h3>Product Manager’s initial prototype</h3></div><p>Drawing on his domain expertise, the PM used Claude to prototype the initial direction instead of a PRD.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-prototype.webp" alt="The PM’s Claude prototype, used in place of a PRD: KPI cards, landscape condition donuts and a site health list" width="1138" height="984" loading="lazy"></div></li><li><div class="v-card-hd"><h3>Survey report analysis</h3></div><p>Analyzed existing reports to identify data points that could be aggregated, compared and tracked over time.</p><div class="v-shot"><img data-zoom src="assets/img/sitemanager/sm-research-reports.webp" alt="An existing survey report with extracted data points: conditions, findings by type, impact severity and total findings" width="1138" height="984" loading="lazy"></div></li></ul>
 
   <div class="v-head v-head--gap">
-   <div><p class="v-mono v-eyebrow">Design direction</p><h2 class="v-h2">Using the discovery to define <em>the design direction</em></h2></div>
+   <div><p class="v-mono v-eyebrow">Design direction</p><h2 class="v-h2">Using the discovery to define the design direction</h2></div>
    <p class="v-body">I balanced customer needs, business goals, and the realities of building on an existing platform and a tight timeline.</p>
   </div>
-  <ul class="v-cards v-cards--dark"><li><div class="v-card-hd"><h3>Customer goal</h3><span class="v-num" aria-hidden="true">01</span></div><ul><li>Identify risks before they escalate</li><li>Greater operational control</li><li>Make confident, data-backed resource decisions</li></ul></li><li><div class="v-card-hd"><h3>Business goal</h3><span class="v-num" aria-hidden="true">02</span></div><ul><li>Drive recurring usage between inspections</li><li>Protect existing user habits</li><li>Strengthen enterprise value proposition</li></ul></li><li><div class="v-card-hd"><h3>Constraints</h3><span class="v-num" aria-hidden="true">03</span></div><ul><li>Existing platform dependencies</li><li>Limited to existing survey data</li><li>3 week MVP developer handoff timeline</li></ul></li></ul>
+  <ul class="v-cards v-cards--dark"><li><div class="v-card-hd"><h3>Customer goal</h3></div><ul><li>Identify risks before they escalate</li><li>Greater operational control</li><li>Make confident, data-backed resource decisions</li></ul></li><li><div class="v-card-hd"><h3>Business goal</h3></div><ul><li>Drive recurring usage between inspections</li><li>Protect existing user habits</li><li>Strengthen enterprise value proposition</li></ul></li><li><div class="v-card-hd"><h3>Constraints</h3></div><ul><li>Existing platform dependencies</li><li>Limited to existing survey data</li><li>3 week MVP developer handoff timeline</li></ul></li></ul>
  </section>
 </main>
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
