@@ -661,12 +661,6 @@ body{background:var(--bg);color:var(--ink)}
   <h1 class="v-display">Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h1>
   <div class="v-tags"><span>Product design, Data visualization, Interaction design, Prototyping</span><span>2026</span></div>
   <div class="v-plate v-plate--hero"><img src="assets/img/sitemanager/hero.webp" alt="SiteManager Analytics, Portfolio Overview: KPI cards for sites, stations, active findings and high-risk sites, a monthly survey tracker chart, most reported findings, landscape health and maintainer performance" width="2310" height="1480" fetchpriority="high"></div>
-  <div class="io io3" data-io="3" aria-label="Impact: results from the 30-day pilot across 10 accounts">
-   <p class="io3-t">30-day pilot · 10 accounts</p>
-   <div><b>9/10</b><p>Accounts adopted Analytics</p></div>
-   <div class="g"><b>79%</b><p>Less time to identify at-risk sites <span>28 min → 6 min</span></p></div>
-   <div><b>3x</b><p>Weekly Analytics visits per active account</p></div>
-  </div>
  </header>
 
  <!-- INTRODUCTION -->
@@ -681,7 +675,7 @@ body{background:var(--bg);color:var(--ink)}
   </dl>
  </section>
 
- <!-- IMPACT (5 options, switch with ?impact=1..5) -->
+ <!-- IMPACT -->
  <section class="v-sec wrap imp" id="impact" data-nav="Impact" aria-labelledby="impact-h">
   <div class="v-head">
    <div><p class="v-mono v-eyebrow">Impact</p><h2 class="v-h2" id="impact-h">Results from the 30-day pilot across 10 accounts</h2></div>
@@ -689,37 +683,12 @@ body{background:var(--bg);color:var(--ink)}
   </div>
 
   <!-- 1: original cards -->
-  <div class="io io1" data-io="1">
+  <div class="io io1">
    <div class="io1-c k"><small>Adoption</small><div><b>9/10</b><p>Accounts adopted Analytics</p></div></div>
    <div class="io1-c g"><small>Efficiency</small><div><b>79%<span>28 min → 6 min</span></b><p>Less time to identify at-risk sites</p></div></div>
    <div class="io1-c l"><small>Weekly engagement</small><div><b>3x</b><p>Average weekly Analytics visits per active account</p></div></div>
   </div>
 
-  <!-- 2: bento, efficiency as the hero card -->
-  <div class="io io2" data-io="2">
-   <div class="io2-big"><small>Efficiency</small><b>79%</b><p>Less time to identify at-risk sites</p><div class="io2-chip"><s>28 min</s><span aria-hidden="true">→</span><strong>6 min</strong></div></div>
-   <div class="io2-sm"><small>Adoption</small><b>9/10</b><p>Accounts adopted Analytics</p></div>
-   <div class="io2-sm"><small>Weekly engagement</small><b>3x</b><p>Average weekly Analytics visits per active account</p></div>
-  </div>
-
-  <!-- 4: before / after -->
-  <div class="io io4" data-io="4">
-   <div class="io4-main">
-    <small>Time to identify at-risk sites</small>
-    <div class="io4-row"><span class="io4-lab">Before</span><div class="io4-bar"><i style="width:100%"></i></div><b>28 min</b></div>
-    <div class="io4-row on"><span class="io4-lab">After</span><div class="io4-bar"><i style="width:21.4%"></i></div><b>6 min</b></div>
-    <p><strong>79% faster</strong> to find the sites that need attention</p>
-   </div>
-   <div class="io4-side">
-    <div><b>9/10</b><p>Accounts adopted Analytics</p></div>
-    <div><b>3x</b><p>Average weekly Analytics visits per active account</p></div>
-   </div>
-  </div>
-
-  <!-- 5: one sentence -->
-  <div class="io io5" data-io="5">
-   <p class="io5-s"><span class="n">9 out of 10</span> pilot accounts adopted Analytics. Managers found at‑risk sites <span class="n g">79% faster</span>, from 28 minutes to 6, and came back <span class="n">3x</span> a week.</p>
-  </div>
  </section>
 
  <!-- 01 CORE PROBLEM -->
@@ -770,15 +739,6 @@ body{background:var(--bg);color:var(--ink)}
   <ul class="v-cards v-cards--dark"><li><div class="v-card-hd"><h3>Customer goal</h3></div><ul><li>Identify risks before they escalate</li><li>Greater operational control</li><li>Make confident, data-backed resource decisions</li></ul></li><li><div class="v-card-hd"><h3>Business goal</h3></div><ul><li>Drive recurring usage between inspections</li><li>Protect existing user habits</li><li>Strengthen enterprise value proposition</li></ul></li><li><div class="v-card-hd"><h3>Constraints</h3></div><ul><li>Existing platform dependencies</li><li>Limited to existing survey data</li><li>3 week MVP developer handoff timeline</li></ul></li></ul>
  </section>
 </main>
-<div class="iosw" role="group" aria-label="Impact layout options (draft only)"><span>Impact</span><button type="button" data-o="1">1</button><button type="button" data-o="2">2</button><button type="button" data-o="3">3</button><button type="button" data-o="4">4</button><button type="button" data-o="5">5</button></div>
-<script>
-(()=>{const set=o=>{document.querySelectorAll('[data-io]').forEach(e=>e.hidden=e.dataset.io!==o);
- const sec=document.getElementById('impact');sec.classList.toggle('imp--moved',o==='3');
- document.querySelectorAll('.iosw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));
- const u=new URL(location);u.searchParams.set('impact',o);history.replaceState(null,'',u)};
- let o=new URLSearchParams(location.search).get('impact');if(!/^[1-5]$/.test(o))o='1';
- document.querySelectorAll('.iosw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.o)));set(o)})();
-</script>
 
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 
