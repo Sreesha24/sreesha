@@ -977,6 +977,14 @@ html,body{background:#FFFFFF}
 .scope2 b{color:var(--ink);font-weight:600}
 @media (max-width:1100px){.ann4,.arch-views--4{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.ann4,.arch-views--4,.dd1-lead{grid-template-columns:1fr}.scope2{flex-direction:column;align-items:flex-start}.scope2 img{width:100%}}
+/* data map: dashed lines flowing from each extract into its question */
+.dmap-src2{grid-column:1;grid-row:3;max-width:340px;min-height:64px;margin-top:22px}
+.dmap-qs{grid-row:2 / span 2}
+.dmap-lines path{fill:none;stroke:#2E7D45;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;animation:dmapflow 1.1s linear infinite}
+.dmap-lines circle{fill:var(--accent)}
+@keyframes dmapflow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.dmap-lines path{animation:none}}
+@media (max-width:960px){.dmap-src2{grid-row:auto;max-width:none}.dmap-qs{grid-row:auto}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1137,6 +1145,7 @@ html,body{background:#FFFFFF}
      <span class="dmap-hl" data-k="3" style="left:66.2%;top:14.6%;width:31.4%;height:33.4%"><b>Landscape ratings</b></span>
      <span class="dmap-hl dmap-hl--b" data-k="4" style="left:2.2%;top:51.8%;width:57.6%;height:38.6%"><b>Reported findings</b></span>
     </figure>
+    <div class="dmap-src2 ph" data-k="4b" role="img" aria-label="Asset placeholder: where a maintainer is assigned to a site"><span>Asset needed</span>Maintainer assignment (not in the survey report)</div>
     <ol class="dmap-qs">
      <li data-k="1"><span>Survey dates</span>Which sites haven't been inspected?</li>
      <li data-k="3"><span>Landscape ratings</span>Which sites are in poor condition?</li>
@@ -1421,12 +1430,26 @@ nums.forEach(n=>cio.observe(n));
 </script>
 <script>
 (()=>{const m=document.getElementById('dmap');if(!m)return;const svg=m.querySelector('.dmap-lines');const NS='http://www.w3.org/2000/svg';
- const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const b=m.getBoundingClientRect();
-  m.querySelectorAll('.dmap-qs li').forEach(li=>{const k=li.dataset.k,h=m.querySelector('.dmap-hl[data-k="'+k+'"]');if(!h)return;
-   const r=h.getBoundingClientRect(),q=li.getBoundingClientRect(),ir=m.querySelector('.dmap-rep').getBoundingClientRect();
-   const x1=ir.right-b.left+6,y1=r.top+r.height/2-b.top,x2=q.left-b.left-14,y2=q.top+q.height/2-b.top,mx=(x1+x2)/2;
-   const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`);svg.appendChild(p);
-   [[x1,y1],[x2,y2]].forEach(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);svg.appendChild(c)})})};
+ // rounded polyline through points, then an S-curve into the question
+ const poly=(pts,r=10)=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const[p0,p1,p2]=[pts[i-1],pts[i],pts[i+1]];
+   const v1=[p1[0]-p0[0],p1[1]-p0[1]],v2=[p2[0]-p1[0],p2[1]-p1[1]],l1=Math.hypot(...v1)||1,l2=Math.hypot(...v2)||1,rr=Math.min(r,l1/2,l2/2);
+   d+=` L${p1[0]-v1[0]/l1*rr} ${p1[1]-v1[1]/l1*rr} Q${p1[0]} ${p1[1]} ${p1[0]+v2[0]/l2*rr} ${p1[1]+v2[1]/l2*rr}`}
+   const L=pts[pts.length-1];return d+` L${L[0]} ${L[1]}`};
+ const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const B=m.getBoundingClientRect();
+  const img=m.querySelector('.dmap-rep img').getBoundingClientRect();const X=f=>img.left-B.left+img.width*f,Y=f=>img.top-B.top+img.height*f;
+  const R=el=>{const r=el.getBoundingClientRect();return{l:r.left-B.left,r:r.right-B.left,t:r.top-B.top,b:r.bottom-B.top,cy:r.top-B.top+r.height/2}};
+  const hl=k=>R(m.querySelector('.dmap-hl[data-k="'+k+'"]')),q=k=>R(m.querySelector('.dmap-qs li[data-k="'+k+'"]'));
+  const edge=img.right-B.left,xc=edge+28,gx1=X(.615),gx2=X(.632),gap=Y(.498),bot=img.bottom-B.top+14;
+  const toQ=(pts,k)=>{const Q=q(k),x2=Q.l-14,y2=Q.cy,last=pts[pts.length-1],mx=(last[0]+x2)/2;return poly(pts)+` C${mx} ${last[1]} ${mx} ${y2} ${x2} ${y2}`};
+  const lines=[];
+  {const h=hl(1),top=img.top-B.top-16;lines.push([toQ([[h.r,h.cy],[gx1,h.cy],[gx1,top],[xc,top]],1),[h.r,h.cy]])}
+  {const h=hl(3);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],3),[h.r,h.cy]])}
+  {const h=hl(2);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],2),[h.r,h.cy]])}
+  {const h=hl(4);lines.push([toQ([[h.r,h.cy],[gx2,h.cy],[gx2,bot],[xc,bot]],4),[h.r,h.cy]])}
+  {const el=m.querySelector('.dmap-src2');if(el){const h=R(el);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],4),[h.r,h.cy]])}}
+  lines.forEach(([d,[sx,sy]])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.appendChild(p);
+   const c=document.createElementNS(NS,'circle');c.setAttribute('cx',sx);c.setAttribute('cy',sy);c.setAttribute('r',4.5);svg.appendChild(c)});
+  m.querySelectorAll('.dmap-qs li').forEach(li=>{const Q=R(li);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',Q.l-14);c.setAttribute('cy',Q.cy);c.setAttribute('r',4.5);svg.appendChild(c)})};
  new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();})();
 </script>
 <script>
