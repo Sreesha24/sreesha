@@ -1,0 +1,30 @@
+/* Page transitions (cross-document View Transitions).
+   Clicking a project card: the card's image grows into the case study hero while the new page pulls up from below.
+   Browsers without support simply navigate as normal. */
+@view-transition { navigation: auto; }
+
+/* the shared element: homepage SiteManager card media <-> case study hero */
+.card[href="sitemanager"] .card__media,
+.vt-hero { view-transition-name: sm-hero; }
+
+::view-transition-group(sm-hero) {
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  border-radius: 16px; overflow: hidden;
+}
+::view-transition-old(sm-hero),
+::view-transition-new(sm-hero) {
+  width: 100%; height: 100%; object-fit: cover;
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* everything else: old page settles back, new page pulls up */
+::view-transition-old(root) { animation: vt-recede .45s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { animation: vt-pullup .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes vt-recede { to { opacity: 0; transform: scale(.97); } }
+@keyframes vt-pullup { from { opacity: 0; transform: translateY(72px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
