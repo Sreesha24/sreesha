@@ -985,6 +985,11 @@ html,body{background:#FFFFFF}
 @keyframes dmapflow{to{stroke-dashoffset:-18}}
 @media (prefers-reduced-motion:reduce){.dmap-lines path{animation:none}}
 @media (max-width:960px){.dmap-src2{grid-row:auto;max-width:none}.dmap-qs{grid-row:auto}}
+/* data map: tighter so report and questions read as one piece */
+.dmap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(48px,5vw,72px)}
+.dmap-qs{justify-content:center;gap:26px}
+.dmap-qs li{font-size:clamp(19px,.6vw + 12px,23px)}
+.dmap-qs li span{margin-bottom:3px}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1434,14 +1439,14 @@ nums.forEach(n=>cio.observe(n));
    const v1=[p1[0]-p0[0],p1[1]-p0[1]],v2=[p2[0]-p1[0],p2[1]-p1[1]],l1=Math.hypot(...v1)||1,l2=Math.hypot(...v2)||1,rr=Math.min(r,l1/2,l2/2);
    d+=` L${p1[0]-v1[0]/l1*rr} ${p1[1]-v1[1]/l1*rr} Q${p1[0]} ${p1[1]} ${p1[0]+v2[0]/l2*rr} ${p1[1]+v2[1]/l2*rr}`}
    const L=pts[pts.length-1];return d+` L${L[0]} ${L[1]}`};
- const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const B=m.getBoundingClientRect();
-  const img=m.querySelector('.dmap-rep img').getBoundingClientRect();const X=f=>img.left-B.left+img.width*f,Y=f=>img.top-B.top+img.height*f;
-  const R=el=>{const r=el.getBoundingClientRect();return{l:r.left-B.left,r:r.right-B.left,t:r.top-B.top,b:r.bottom-B.top,cy:r.top-B.top+r.height/2}};
+ const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const B0=m.getBoundingClientRect(),k=(B0.width/m.offsetWidth)||1;const rr=el=>{const r=el.getBoundingClientRect();const left=(r.left-B0.left)/k,top=(r.top-B0.top)/k,w=r.width/k,h=r.height/k;return{left,top,right:left+w,bottom:top+h,width:w,height:h}};const B={left:0,top:0};
+  const img=rr(m.querySelector('.dmap-rep img'));const X=f=>img.left+img.width*f,Y=f=>img.top+img.height*f;
+  const R=el=>{const r=rr(el);return{l:r.left,r:r.right,t:r.top,b:r.bottom,cy:r.top+r.height/2}};
   const hl=k=>R(m.querySelector('.dmap-hl[data-k="'+k+'"]')),q=k=>R(m.querySelector('.dmap-qs li[data-k="'+k+'"]'));
-  const edge=img.right-B.left,xc=edge+28,gx1=X(.615),gx2=X(.632),gap=Y(.498),bot=img.bottom-B.top+14;
+  const edge=img.right,xc=edge+16,gx1=X(.615),gx2=X(.632),gap=Y(.498),bot=img.bottom+14;
   const toQ=(pts,k)=>{const Q=q(k),x2=Q.l-14,y2=Q.cy,last=pts[pts.length-1],mx=(last[0]+x2)/2;return poly(pts)+` C${mx} ${last[1]} ${mx} ${y2} ${x2} ${y2}`};
   const lines=[];
-  {const h=hl(1),top=img.top-B.top-16;lines.push([toQ([[h.r,h.cy],[gx1,h.cy],[gx1,top],[xc,top]],1),[h.r,h.cy]])}
+  {const h=hl(1),top=img.top-16;lines.push([toQ([[h.r,h.cy],[gx1,h.cy],[gx1,top],[xc,top]],1),[h.r,h.cy]])}
   {const h=hl(3);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],3),[h.r,h.cy]])}
   {const h=hl(2);lines.push([toQ([[h.r,h.cy],[xc,h.cy]],2),[h.r,h.cy]])}
   {const h=hl(4);lines.push([toQ([[h.r,h.cy],[gx2,h.cy],[gx2,bot],[xc,bot]],4),[h.r,h.cy]])}
@@ -1449,7 +1454,7 @@ nums.forEach(n=>cio.observe(n));
   lines.forEach(([d,[sx,sy]])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.appendChild(p);
    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',sx);c.setAttribute('cy',sy);c.setAttribute('r',4.5);svg.appendChild(c)});
   m.querySelectorAll('.dmap-qs li').forEach(li=>{const Q=R(li);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',Q.l-14);c.setAttribute('cy',Q.cy);c.setAttribute('r',4.5);svg.appendChild(c)})};
- new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();})();
+ new ResizeObserver(draw).observe(m);m.querySelector('img').addEventListener('load',draw);addEventListener('load',draw);draw();m.addEventListener('transitionend',draw);})();
 </script>
 <script>
 (()=>{const tl=document.querySelector('.tabs2');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
