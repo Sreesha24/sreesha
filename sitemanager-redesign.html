@@ -824,7 +824,7 @@ body{background:var(--bg);color:var(--ink)}
 .cp2-journey .journey{margin:0}
 @media (max-width:860px){.cp2-grid{grid-template-columns:1fr}.cp2-media--stack{aspect-ratio:4/3}}
 /* TL;DR panel */
-.tldr{padding:clamp(20px,2.4vw,32px);border:1px solid #E4E4E0;border-radius:16px;background:#fff}
+.tldr{padding:0;border:0;border-radius:0;background:none}
 .tldr-k{margin:0 0 4px}
 .tldr .v-rows{border-top:1px solid #E3E3E3}
 .tldr .v-rows>div{grid-template-columns:minmax(180px,1fr) 2.2fr}
@@ -837,6 +837,9 @@ body{background:var(--bg);color:var(--ink)}
 .tldr-imp b{display:block;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
 .tldr-imp span{display:block;margin-top:8px;font-size:16px;color:var(--body)}
 @media (max-width:760px){.tldr-imp ul{grid-template-columns:1fr}.tldr .v-rows>div{grid-template-columns:1fr}}
+/* page background: white */
+:root{--bg:#FFFFFF}
+html,body{background:#FFFFFF}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
