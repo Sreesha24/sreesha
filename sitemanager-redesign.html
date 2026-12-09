@@ -634,6 +634,9 @@ body{background:var(--bg);color:var(--ink)}
 .iosw button[aria-pressed="true"]{background:#fff;color:#151515}
 .iosw button:focus-visible{outline:3px solid #8FD49C;outline-offset:2px}
 [data-io][hidden]{display:none!important}
+.v-plate--line{padding:clamp(12px,1.6vw,20px);background:#fff;border:1px solid #E4E4E0;border-radius:20px}
+.v-plate--line video{border-radius:10px;box-shadow:none}
+.v-plate--line .vbtn{right:calc(clamp(12px,1.6vw,20px) + 12px);bottom:calc(clamp(12px,1.6vw,20px) + 12px)}
 </style>
 </head>
 <body>
@@ -726,7 +729,7 @@ body{background:var(--bg);color:var(--ink)}
    <p class="v-body">Each inspection generated a 100–200-page report containing landscape conditions, irrigation issues and their severity. Managers had no way to compare this information across sites.</p>
   </div>
   <figure class="v-fig">
-   <div class="v-plate v-plate--bare"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
+   <div class="v-plate v-plate--line"><video data-v src="assets/img/sitemanager/core-problem.mp4" poster="assets/img/sitemanager/core-problem-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording of the existing experience: choosing a site on the Asset Map, opening its surveys and scrolling through a long survey report"></video></div>
    <figcaption class="v-mono v-cap">Existing experience to access and review survey reports</figcaption>
   </figure>
   <div class="journey">
