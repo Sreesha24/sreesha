@@ -538,6 +538,17 @@ body{background:var(--bg);color:var(--ink)}
 .v-cards--dark li li+li{margin-top:8px}
 @media (max-width:960px){.v-cards{grid-template-columns:1fr}}
 .secnav a{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;letter-spacing:-.02em}
+
+/* impact: open layout, no dark panel */
+.v-stats{margin-top:0;border-top:1px solid #E3E3E3;border-bottom:1px solid #E3E3E3}
+.v-stats li{padding:28px 32px 32px 0}
+.v-stats li+li{padding-left:32px;border-left:1px solid #E3E3E3}
+.v-stats .v-mono{color:var(--mute)}
+.v-stats b{color:var(--ink)}
+.v-stats p{color:var(--body)}
+.v-stats li.hi b{color:var(--accent)}
+.v-acc{color:var(--accent);font-weight:500}
+@media (max-width:860px){.v-stats li+li{padding-left:0;border-left:0;border-top:1px solid #E3E3E3;margin-top:0}}
 </style>
 </head>
 <body>
@@ -588,16 +599,15 @@ body{background:var(--bg);color:var(--ink)}
 
  <!-- IMPACT -->
  <section class="v-sec wrap" id="impact" data-nav="Impact" aria-labelledby="impact-h">
-  <div class="v-dark">
-   <p class="v-mono v-eyebrow">Impact</p>
-   <h2 class="v-h2" id="impact-h">Results from the <em>30-day pilot</em> across 10 accounts</h2>
-   <p class="v-lede">This helped evaluate early adoption, workflow efficiency and bug fixes before wider roll-out.</p>
-   <ul class="v-stats">
-    <li><span class="v-mono">Adoption</span><b>9/10</b><p>Accounts adopted Analytics</p></li>
-    <li><span class="v-mono">Efficiency</span><b>79%</b><p>Less time to identify at-risk sites <span class="v-acc">28 min → 6 min</span></p></li>
-    <li><span class="v-mono">Weekly engagement</span><b>3x</b><p>Average weekly Analytics visits per active account</p></li>
-   </ul>
+  <div class="v-head">
+   <div><p class="v-mono v-eyebrow">Impact</p><h2 class="v-h2" id="impact-h">Results from the <em>30-day pilot</em> across 10 accounts</h2></div>
+   <p class="v-body">This helped evaluate early adoption, workflow efficiency and bug fixes before wider roll-out.</p>
   </div>
+  <ul class="v-stats">
+   <li><span class="v-mono">Adoption</span><b>9/10</b><p>Accounts adopted Analytics</p></li>
+   <li class="hi"><span class="v-mono">Efficiency</span><b>79%</b><p>Less time to identify at-risk sites <span class="v-acc">28 min → 6 min</span></p></li>
+   <li><span class="v-mono">Weekly engagement</span><b>3x</b><p>Average weekly Analytics visits per active account</p></li>
+  </ul>
  </section>
 
  <!-- 01 CORE PROBLEM -->
