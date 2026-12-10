@@ -1206,6 +1206,34 @@ html,body{background:#FFFFFF}
 .uc-flow li:not(.uc-arr){padding:16px 22px;border-radius:14px;background:#F5F5F4}
 .uc-arr{font-size:20px;color:var(--accent)}
 @media (max-width:760px){.uc-notes,.uc-cmp{grid-template-columns:1fr}.uc .tabs2{flex-wrap:wrap;justify-content:center}.uc-flow{flex-wrap:wrap}}
+/* Decision 03 */
+.d3-types{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;padding:0 0 40px;border-bottom:1px solid #E3E3E3}
+.d3-types svg{color:var(--accent)}
+.d3-types h3{margin:10px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
+.d3-types p{margin:2px 0 0;font-size:15px;color:#55534F}
+.d3.kd-sol{margin-top:48px}
+.d3-sk{display:grid;place-items:center;aspect-ratio:4/3;padding:20px;box-sizing:border-box;border:1px solid #E4E4E0;border-radius:12px;background:#FAFAF9}
+.d3-sk svg{width:100%;height:100%}
+.xp--on .d3-sk{border:2px solid var(--accent)}
+.d3-num{display:grid;justify-items:center;gap:4px}.d3-num b{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--ink)}.d3-num span{font-size:15px;color:#55534F}
+.d3-xps4{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+.d3-xps4 .d3-sk{aspect-ratio:16/9}
+.d3-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;font-size:14px;color:#55534F}
+.d3-leg span{display:inline-flex;align-items:center;gap:8px}.d3-leg span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.d3-raw{margin-top:28px;padding:28px;border-radius:16px;background:#F5F5F4}
+.d3-raw-g{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.d3-raw h5{margin:0;font-size:15px;font-weight:600;color:#55534F}
+.d3-raw b{display:block;margin:4px 0 12px;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.d3-raw i{display:block;width:var(--w);height:12px;border-radius:6px;background:var(--c)}
+.d3-raw-g p{margin:10px 0 0;font-size:15px;color:#55534F}
+.d3-raw .uc-ov{margin-top:28px;text-align:center}
+.d3-states{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 0;padding:0}
+.d3-states li{padding:22px;border-radius:16px;background:#F5F5F4}
+.d3-st{display:flex;align-items:center;gap:8px;margin:0 0 16px!important;font-size:15px!important;font-weight:600;color:var(--ink)!important}
+.d3-states b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.d3-states span{display:block;margin-top:2px;font-size:15px;color:#55534F}
+.d3-states li>p:last-child{margin:16px 0 0;padding-top:14px;border-top:1px solid #DEDED9;font-size:15px;line-height:1.5;color:#55534F}
+@media (max-width:760px){.d3-types{grid-template-columns:1fr 1fr}.d3-xps4,.d3-raw-g,.d3-states{grid-template-columns:1fr}}
 @media (max-width:760px){.dpth-body{grid-template-columns:1fr}.dpth-axis{display:none}.dpth-lv>li{width:calc(100% - var(--i)*16px);margin-left:calc(var(--i)*16px);padding:14px 16px;gap:14px}.dpth-lv>li+li::before{display:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
@@ -1495,6 +1523,93 @@ html,body{background:#FFFFFF}
    </div>
   </div>
  </section>
+ <!-- ═════════ DESIGN DECISION 03 ═════════ -->
+ <section class="v-sec wrap dd1" id="discussion-03" data-nav="Decision 03" aria-labelledby="dd3-h">
+  <p class="v-eyebrow">Key design decision 03</p>
+  <h2 class="dd1-q kd-q" id="dd3-h">How can I make hundreds of data points easy to scan, compare and interpret?</h2>
+  <p class="dd1-body kd-intro">Survey reports contained different types of information, from inspection dates to landscape ratings and finding severity. Each required a different approach to visualization.</p>
+  <ul class="d3-types">
+   <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16"/><rect x="4" y="5" width="16" height="15" rx="2"/></svg><h3>Temporal</h3><p>Inspection dates</p></li>
+   <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><h3>Categorical</h3><p>Landscape ratings</p></li>
+   <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-3M12 16V9M16 16v-6"/></svg><h3>Ordinal</h3><p>Finding severity</p></li>
+   <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Data states</h3><p>Missing or stale</p></li>
+  </ul>
+
+  <div class="kd-sol uc d3">
+   <div class="kd-tabs"><div class="tabs2 tabs2--g" role="tablist" aria-label="Data types">
+    <button type="button" role="tab" id="t-d31" aria-controls="p-d31" aria-selected="true">Inspection history</button>
+    <button type="button" role="tab" id="t-d32" aria-controls="p-d32" aria-selected="false" tabindex="-1">Landscape conditions</button>
+    <button type="button" role="tab" id="t-d33" aria-controls="p-d33" aria-selected="false" tabindex="-1">Issue severity</button>
+    <button type="button" role="tab" id="t-d34" aria-controls="p-d34" aria-selected="false" tabindex="-1">Data reliability</button>
+   </div></div>
+
+   <div class="tp" id="p-d31" role="tabpanel" aria-labelledby="t-d31">
+    <p class="uc-k">Survey Tracker</p>
+    <h4 class="uc-h">Survey counts showed how many inspections occurred, but not when they were missed.</h4>
+    <p class="uc-p">Managers needed to identify gaps in inspection history across dozens of sites without opening each site's historical records.</p>
+    <ol class="xps uc-xps">
+     <li class="xp"><div class="d3-sk" role="img" aria-label="Sketch: 6 of 8 months surveyed"><div class="d3-num"><b>6/8</b><span>Months surveyed</span></div></div><h5>Numeric summary</h5><p>Compact, but hides when inspections occurred.</p></li>
+     <li class="xp"><div class="d3-sk" role="img" aria-label="Sketch: monthly bars, with no bar in March and June"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="28" y="52" width="13" height="44" rx="2" fill="#2E7D32"/><text x="34.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">J</text><rect x="47" y="40" width="13" height="56" rx="2" fill="#2E7D32"/><text x="53.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">F</text><rect x="66" y="95" width="13" height="1.5" fill="#8C8C86"/><text x="72.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">M</text><rect x="85" y="22" width="13" height="74" rx="2" fill="#2E7D32"/><text x="91.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">A</text><rect x="104" y="34" width="13" height="62" rx="2" fill="#2E7D32"/><text x="110.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">M</text><rect x="123" y="95" width="13" height="1.5" fill="#8C8C86"/><text x="129.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">J</text><rect x="142" y="56" width="13" height="40" rx="2" fill="#2E7D32"/><text x="148.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">J</text><rect x="161" y="16" width="13" height="80" rx="2" fill="#2E7D32"/><text x="167.5" y="112" text-anchor="middle" font-size="10" fill="#55534F">A</text></svg></div><h5>Monthly bar chart</h5><p>Shows frequency but consumes more vertical space.</p></li>
+     <li class="xp xp--on"><div class="d3-sk" role="img" aria-label="Sketch: eight month dots, filled with a check when surveyed and empty in March and June"><svg viewBox="0 0 200 120" aria-hidden="true"><text x="30" y="48" text-anchor="middle" font-size="10" fill="#55534F">J</text><circle cx="30" cy="66" r="7.5" fill="#2E7D32"/><path d="M26.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="48" text-anchor="middle" font-size="10" fill="#55534F">F</text><circle cx="50" cy="66" r="7.5" fill="#2E7D32"/><path d="M46.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="48" text-anchor="middle" font-size="10" fill="#55534F">M</text><circle cx="70" cy="66" r="6.75" fill="#fff" stroke="#8C8C86" stroke-width="1.5"/><text x="90" y="48" text-anchor="middle" font-size="10" fill="#55534F">A</text><circle cx="90" cy="66" r="7.5" fill="#2E7D32"/><path d="M86.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="48" text-anchor="middle" font-size="10" fill="#55534F">M</text><circle cx="110" cy="66" r="7.5" fill="#2E7D32"/><path d="M106.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="130" y="48" text-anchor="middle" font-size="10" fill="#55534F">J</text><circle cx="130" cy="66" r="6.75" fill="#fff" stroke="#8C8C86" stroke-width="1.5"/><text x="150" y="48" text-anchor="middle" font-size="10" fill="#55534F">J</text><circle cx="150" cy="66" r="7.5" fill="#2E7D32"/><path d="M146.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="48" text-anchor="middle" font-size="10" fill="#55534F">A</text><circle cx="170" cy="66" r="7.5" fill="#2E7D32"/><path d="M166.6 66l2.3 2.4 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h5>Compact timeline</h5><p>Reveals inspection gaps within a single table row.</p><p class="xp-sel">Selected direction</p></li>
+    </ol>
+    <div class="uc-step">
+     <h4 class="uc-h">Condensed eight months of survey history into a single row to make inspection gaps comparable across sites.</h4>
+     <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/d3-history.webp" alt="Final Survey Tracker table: total and completed surveys, an 8-month history of dots per site, and latest survey date" width="1600" height="660" loading="lazy" data-zoom></figure>
+    </div>
+   </div>
+
+   <div class="tp" id="p-d32" role="tabpanel" aria-labelledby="t-d32" hidden>
+    <p class="uc-k">Landscape Health</p>
+    <h4 class="uc-h">Each site had four landscape ratings. Comparing hundreds of ratings across separate donut charts was difficult.</h4>
+    <p class="uc-p">Managers needed to compare overall, shrub, tree and turf conditions, while understanding both the proportion and number of sites in poor condition.</p>
+    <ol class="xps uc-xps d3-xps4">
+     <li class="xp"><div class="d3-sk" role="img" aria-label="Sketch: four donut charts"><svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="60" cy="32" r="21" fill="none" stroke="#2E7D32" stroke-width="9" pathLength="100" stroke-dasharray="43 57" stroke-dashoffset="0" transform="rotate(-90 60 32)"/><circle cx="60" cy="32" r="21" fill="none" stroke="#B26B1F" stroke-width="9" pathLength="100" stroke-dasharray="25 75" stroke-dashoffset="-44" transform="rotate(-90 60 32)"/><circle cx="60" cy="32" r="21" fill="none" stroke="#D14438" stroke-width="9" pathLength="100" stroke-dasharray="17 83" stroke-dashoffset="-70" transform="rotate(-90 60 32)"/><circle cx="60" cy="32" r="21" fill="none" stroke="#6A3D9A" stroke-width="9" pathLength="100" stroke-dasharray="11 89" stroke-dashoffset="-88" transform="rotate(-90 60 32)"/><circle cx="140" cy="32" r="21" fill="none" stroke="#2E7D32" stroke-width="9" pathLength="100" stroke-dasharray="31 69" stroke-dashoffset="0" transform="rotate(-90 140 32)"/><circle cx="140" cy="32" r="21" fill="none" stroke="#B26B1F" stroke-width="9" pathLength="100" stroke-dasharray="35 65" stroke-dashoffset="-32" transform="rotate(-90 140 32)"/><circle cx="140" cy="32" r="21" fill="none" stroke="#D14438" stroke-width="9" pathLength="100" stroke-dasharray="21 79" stroke-dashoffset="-68" transform="rotate(-90 140 32)"/><circle cx="140" cy="32" r="21" fill="none" stroke="#6A3D9A" stroke-width="9" pathLength="100" stroke-dasharray="9 91" stroke-dashoffset="-90" transform="rotate(-90 140 32)"/><circle cx="60" cy="90" r="21" fill="none" stroke="#2E7D32" stroke-width="9" pathLength="100" stroke-dasharray="59 41" stroke-dashoffset="0" transform="rotate(-90 60 90)"/><circle cx="60" cy="90" r="21" fill="none" stroke="#B26B1F" stroke-width="9" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="-60" transform="rotate(-90 60 90)"/><circle cx="60" cy="90" r="21" fill="none" stroke="#D14438" stroke-width="9" pathLength="100" stroke-dasharray="11 89" stroke-dashoffset="-80" transform="rotate(-90 60 90)"/><circle cx="60" cy="90" r="21" fill="none" stroke="#6A3D9A" stroke-width="9" pathLength="100" stroke-dasharray="7 93" stroke-dashoffset="-92" transform="rotate(-90 60 90)"/><circle cx="140" cy="90" r="21" fill="none" stroke="#2E7D32" stroke-width="9" pathLength="100" stroke-dasharray="21 79" stroke-dashoffset="0" transform="rotate(-90 140 90)"/><circle cx="140" cy="90" r="21" fill="none" stroke="#B26B1F" stroke-width="9" pathLength="100" stroke-dasharray="29 71" stroke-dashoffset="-22" transform="rotate(-90 140 90)"/><circle cx="140" cy="90" r="21" fill="none" stroke="#D14438" stroke-width="9" pathLength="100" stroke-dasharray="27 73" stroke-dashoffset="-52" transform="rotate(-90 140 90)"/><circle cx="140" cy="90" r="21" fill="none" stroke="#6A3D9A" stroke-width="9" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="-80" transform="rotate(-90 140 90)"/></svg></div><h5>Donut charts</h5><p>Requires comparing angles across separate charts.</p></li>
+     <li class="xp"><div class="d3-sk" role="img" aria-label="Sketch: four by four heatmap"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="44" y="8" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.56"/><text x="57.5" y="24.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">44</text><rect x="73" y="8" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.38"/><text x="86.5" y="24.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">26</text><rect x="102" y="8" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.30"/><text x="115.5" y="24.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">18</text><rect x="131" y="8" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.24"/><text x="144.5" y="24.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">12</text><rect x="44" y="35" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.44"/><text x="57.5" y="51.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">32</text><rect x="73" y="35" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.48"/><text x="86.5" y="51.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">36</text><rect x="102" y="35" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.34"/><text x="115.5" y="51.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">22</text><rect x="131" y="35" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.22"/><text x="144.5" y="51.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">10</text><rect x="44" y="62" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.72"/><text x="57.5" y="78.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">60</text><rect x="73" y="62" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.32"/><text x="86.5" y="78.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">20</text><rect x="102" y="62" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.24"/><text x="115.5" y="78.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">12</text><rect x="131" y="62" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.20"/><text x="144.5" y="78.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">8</text><rect x="44" y="89" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.34"/><text x="57.5" y="105.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">22</text><rect x="73" y="89" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.42"/><text x="86.5" y="105.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">30</text><rect x="102" y="89" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.40"/><text x="115.5" y="105.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">28</text><rect x="131" y="89" width="27" height="25" rx="3" fill="#2E7D32" fill-opacity="0.32"/><text x="144.5" y="105.5" text-anchor="middle" font-size="10" font-weight="600" fill="#141312">20</text></svg></div><h5>Heatmap</h5><p>Compact, but requires interpreting a color-intensity matrix.</p></li>
+     <li class="xp"><div class="d3-sk" role="img" aria-label="Sketch: four small bar charts"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="36" y="20.32" width="10" height="31.7" rx="1.5" fill="#2E7D32"/><rect x="50" y="33.28" width="10" height="18.7" rx="1.5" fill="#B26B1F"/><rect x="64" y="39.04" width="10" height="13.0" rx="1.5" fill="#D14438"/><rect x="78" y="43.36" width="10" height="8.6" rx="1.5" fill="#6A3D9A"/><rect x="108" y="28.96" width="10" height="23.0" rx="1.5" fill="#2E7D32"/><rect x="122" y="26.080000000000002" width="10" height="25.9" rx="1.5" fill="#B26B1F"/><rect x="136" y="36.16" width="10" height="15.8" rx="1.5" fill="#D14438"/><rect x="150" y="44.8" width="10" height="7.2" rx="1.5" fill="#6A3D9A"/><rect x="36" y="66.80000000000001" width="10" height="43.2" rx="1.5" fill="#2E7D32"/><rect x="50" y="95.6" width="10" height="14.4" rx="1.5" fill="#B26B1F"/><rect x="64" y="101.36" width="10" height="8.6" rx="1.5" fill="#D14438"/><rect x="78" y="104.24" width="10" height="5.8" rx="1.5" fill="#6A3D9A"/><rect x="108" y="94.16" width="10" height="15.8" rx="1.5" fill="#2E7D32"/><rect x="122" y="88.4" width="10" height="21.6" rx="1.5" fill="#B26B1F"/><rect x="136" y="89.84" width="10" height="20.2" rx="1.5" fill="#D14438"/><rect x="150" y="95.6" width="10" height="14.4" rx="1.5" fill="#6A3D9A"/></svg></div><h5>Small multiples</h5><p>Exact values are easier to read, but the charts occupy more space.</p></li>
+     <li class="xp xp--on"><div class="d3-sk" role="img" aria-label="Sketch: four stacked horizontal bars"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="20.0" y="12" width="68.9" height="18" rx="2" fill="#2E7D32"/><rect x="90.4" y="12" width="40.1" height="18" rx="2" fill="#B26B1F"/><rect x="132.0" y="12" width="27.3" height="18" rx="2" fill="#D14438"/><rect x="160.8" y="12" width="17.7" height="18" rx="2" fill="#6A3D9A"/><rect x="20.0" y="38" width="49.7" height="18" rx="2" fill="#2E7D32"/><rect x="71.2" y="38" width="56.1" height="18" rx="2" fill="#B26B1F"/><rect x="128.8" y="38" width="33.7" height="18" rx="2" fill="#D14438"/><rect x="164.0" y="38" width="14.5" height="18" rx="2" fill="#6A3D9A"/><rect x="20.0" y="64" width="94.5" height="18" rx="2" fill="#2E7D32"/><rect x="116.0" y="64" width="30.5" height="18" rx="2" fill="#B26B1F"/><rect x="148.0" y="64" width="17.7" height="18" rx="2" fill="#D14438"/><rect x="167.2" y="64" width="11.3" height="18" rx="2" fill="#6A3D9A"/><rect x="20.0" y="90" width="33.7" height="18" rx="2" fill="#2E7D32"/><rect x="55.2" y="90" width="46.5" height="18" rx="2" fill="#B26B1F"/><rect x="103.2" y="90" width="43.3" height="18" rx="2" fill="#D14438"/><rect x="148.0" y="90" width="30.5" height="18" rx="2" fill="#6A3D9A"/></svg></div><h5>Stacked horizontal bars</h5><p>Shared baseline supports compact side-by-side comparison.</p><p class="xp-sel">Selected direction</p></li>
+    </ol>
+    <p class="d3-leg" aria-hidden="true"><span style="--c:#2E7D32">Good</span><span style="--c:#B26B1F">Fair</span><span style="--c:#D14438">Poor</span><span style="--c:#6A3D9A">Critical</span></p>
+    <div class="uc-step">
+     <h4 class="uc-h">Stacked bars made proportions comparable, but percentages alone hid the actual number of affected sites.</h4>
+     <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/f-landscape.webp" alt="Final Landscape Health chart: stacked bars for overall, shrub, tree and turf with site counts in each segment and a total, count and percentage line under each bar" width="1600" height="459" loading="lazy" data-zoom></figure>
+     <p class="uc-out">Each bar shows the number of sites alongside its percentage.</p>
+    </div>
+   </div>
+
+   <div class="tp" id="p-d33" role="tabpanel" aria-labelledby="t-d33" hidden>
+    <p class="uc-k">Findings</p>
+    <h4 class="uc-h">More reported issues didn't necessarily mean a site was at greater risk.</h4>
+    <p class="uc-p">Inspection reports categorized findings into five severity levels. Using total counts alone could make a site with numerous routine issues appear more urgent than one with a few high-impact issues.</p>
+    <div class="d3-raw">
+     <p class="uc-ol">The problem with raw counts</p>
+     <div class="d3-raw-g">
+      <div><h5>Site A</h5><b>12 findings</b><i style="--w:100%;--c:#B26B1F"></i><p>12 moderate-impact findings</p></div>
+      <div><h5>Site B</h5><b>2 findings</b><i style="--w:17%;--c:#6A3D9A"></i><p>2 high-impact findings</p></div>
+     </div>
+     <p class="uc-ov">Which site should a manager investigate first?</p>
+    </div>
+    <div class="uc-step">
+     <h4 class="uc-h">Kept issue severity visible alongside finding counts to support prioritization.</h4>
+     <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/d3-severity.webp" alt="Final site table: each site's findings column shows a bar split by severity, from high impact to informational, next to the total count" width="2000" height="674" loading="lazy" data-zoom></figure>
+    </div>
+   </div>
+
+   <div class="tp" id="p-d34" role="tabpanel" aria-labelledby="t-d34" hidden>
+    <p class="uc-k">Survey Tracker &amp; Landscape Health</p>
+    <h4 class="uc-h">A site with no recent inspection could appear just as healthy as a recently surveyed site.</h4>
+    <p class="uc-p">Since Analytics relied on inspection data, managers also needed to understand how recent and complete that information was.</p>
+    <ul class="d3-states">
+     <li><p class="d3-st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Recently surveyed</p><b>Good</b><span>Last survey: Aug 20</span><p>Condition recorded in a recent inspection.</p></li>
+     <li><p class="d3-st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Outdated survey</p><b>Good</b><span>Last survey: Jan 15</span><p>Last recorded condition may no longer be accurate.</p></li>
+     <li><p class="d3-st"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Never surveyed</p><b>No rating</b><span>Last survey: none</span><p>No condition data available.</p></li>
+    </ul>
+    <div class="uc-step">
+     <h4 class="uc-h">Made missing and outdated survey data explicit rather than silently excluding those sites.</h4>
+     <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/d3-reliability.webp" alt="Final screens: Sites in portfolio 86 with 13 not yet surveyed, and site table filters for All 155, Surveyed 142, Not surveyed 10 and Stale 5" width="2320" height="473" loading="lazy" data-zoom></figure>
+    </div>
+   </div>
+  </div>
+ </section>
  </div>
 </main>
 <div class="fzsw" role="group" aria-label="Technical Feasibility layout options (draft only)"><span>Feasibility</span><button type="button" data-o="1">1</button><button type="button" data-o="2">2</button><button type="button" data-o="3">3</button><button type="button" data-o="4">4</button><button type="button" data-o="5">5</button></div>
@@ -1640,7 +1755,7 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 // reveal on enter, staggered within a group
-const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08],['.dpth-lv>li',.12]];
+const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08],['.dpth-lv>li',.12],['.d3-types>li',.06]];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 groups.forEach(([sel,st])=>{const by=new Map();document.querySelectorAll('main '+sel).forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.classList.add('rv');el.style.setProperty('--d',(i*st)+'s');io.observe(el)})});
 // focus: the section in view sits at full size, neighbours ease back slightly
