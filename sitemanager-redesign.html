@@ -1070,6 +1070,23 @@ html,body{background:#FFFFFF}
 .dmap-hl b,.dmap-qs li i{animation:numbreathe 3.6s ease-in-out infinite alternate}
 @keyframes numbreathe{from{transform:scale(1)}to{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.dmap-lines .dl-base,.dmap-hl b,.dmap-qs li i{animation:none}}
+/* data map: static version with name tags */
+.dmap-hl b,.dmap-hl--b b{position:absolute;left:-2px;top:-26px;bottom:auto;width:auto;height:auto;display:block;padding:3px 8px;border-radius:6px 6px 0 0;background:var(--accent);color:#fff;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;animation:none!important;transform:none!important}
+.dmap-hl--b b{top:auto;bottom:-26px;border-radius:0 0 6px 6px}
+.dmap-right .dmap-k{margin-left:0}
+.dmap-qs li{display:block}
+.dmap-lines .dl-base{stroke:#7FA889;stroke-width:1.5;stroke-dasharray:none;animation:none}
+/* feasibility lists */
+.mx3{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;width:min(760px,100%);margin:48px auto 0}
+.mx3-h{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #E3E3E3;font-size:16px;font-weight:600;color:var(--ink)}
+.mx3-h--on{color:var(--accent);border-color:#CFE3D3}
+.mx3-off{margin:0;display:grid;gap:16px}
+.mx3-off dt{font-size:18px;font-weight:600;color:#55534F;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8A8A85}
+.mx3-off dd{margin:2px 0 0;font-size:16px;color:var(--body)}
+.mx3-on{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.mx3-on li{position:relative;padding-left:28px;font-size:18px;font-weight:600;line-height:1.35}
+.mx3-on li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+@media (max-width:700px){.mx3{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1217,27 +1234,44 @@ html,body{background:#FFFFFF}
     <p class="dmap-k dmap-k--l">Available survey data</p>
     <figure class="dmap-rep">
      <img src="assets/img/sitemanager/dd1/rep-page-top.webp" alt="An existing survey report with four highlighted areas: survey date and time, landscape ratings, impact severity counts and reported findings by type" width="1450" height="972" loading="lazy">
-     <span class="dmap-hl" data-k="1" style="left:2.2%;top:14.8%;width:27.6%;height:10.6%"><b aria-hidden="true">1</b></span>
-     <span class="dmap-hl dmap-hl--b" data-k="2" style="left:66.2%;top:51.6%;width:31.4%;height:31%"><b aria-hidden="true">3</b></span>
-     <span class="dmap-hl" data-k="3" style="left:66.2%;top:14.6%;width:31.4%;height:33.4%"><b aria-hidden="true">2</b></span>
-     <span class="dmap-hl dmap-hl--b" data-k="4" style="left:2.2%;top:51.8%;width:57.6%;height:38.6%"><b aria-hidden="true">4</b></span>
-         <svg class="dmap-dim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h100v100H0zM2.2 14.8h27.6v10.6h-27.6zM66.2 51.6h31.4v31h-31.4zM66.2 14.6h31.4v33.4h-31.4zM2.2 51.8h57.6v38.6h-57.6z"/></svg>
+     <span class="dmap-hl" data-k="1" style="left:2.2%;top:14.8%;width:27.6%;height:10.6%"><b>Survey dates</b></span>
+     <span class="dmap-hl dmap-hl--b" data-k="2" style="left:66.2%;top:51.6%;width:31.4%;height:31%"><b>Finding severity</b></span>
+     <span class="dmap-hl" data-k="3" style="left:66.2%;top:14.6%;width:31.4%;height:33.4%"><b>Landscape ratings</b></span>
+     <span class="dmap-hl dmap-hl--b" data-k="4" style="left:2.2%;top:51.8%;width:57.6%;height:38.6%"><b>Reported findings</b></span>
     </figure>
     <div class="dmap-right">
      <p class="dmap-k">Management decisions</p>
     <ol class="dmap-qs">
-     <li data-k="1"><i aria-hidden="true">1</i><span>Survey dates</span>Which sites haven't been inspected?</li>
-     <li data-k="3"><i aria-hidden="true">2</i><span>Landscape ratings</span>Which sites are in poor condition?</li>
-     <li data-k="2"><i aria-hidden="true">3</i><span>Finding severity</span>Which issues need immediate attention?</li>
-     <li data-k="4"><i aria-hidden="true">4</i><span>Maintainer data</span>Which maintainers require investigation?</li>
+     <li data-k="1"><span>Survey dates</span>Which sites haven't been inspected?</li>
+     <li data-k="3"><span>Landscape ratings</span>Which sites are in poor condition?</li>
+     <li data-k="2"><span>Finding severity</span>Which issues need immediate attention?</li>
+     <li data-k="4"><span>Maintainer data</span>Which maintainers require investigation?</li>
     </ol>
     </div>
     <svg class="dmap-lines" aria-hidden="true"></svg>
    </div>
 
   <div class="feas" role="note">
-   <p class="feas-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical feasibility</p>
-   <p class="feas-t">Some of the most useful metrics required data we didn't have. I narrowed the MVP to what we could reliably calculate from existing survey data.</p>
+   <p class="feas-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p>
+   <p class="feas-t">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but the existing survey data didn't support them. So, I had to scope the MVP around metrics we could calculate from the available data.</p>
+  </div>
+  <div class="mx3">
+   <div>
+    <h4 class="mx3-h">Metrics considered but deferred</h4>
+    <dl class="mx3-off">
+     <div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div>
+     <div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div>
+     <div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div>
+    </dl>
+   </div>
+   <div>
+    <h4 class="mx3-h mx3-h--on">Supported by existing data</h4>
+    <ul class="mx3-on">
+     <li>Sites in portfolio</li>
+     <li>Active findings</li>
+     <li>Sites surveyed</li>
+    </ul>
+   </div>
   </div>
 
   <p class="kd-bridge">The next challenge was organizing these insights so managers could identify where attention was needed before diving into individual sites.</p>
@@ -1479,7 +1513,7 @@ nums.forEach(n=>cio.observe(n));
  const draw=()=>{svg.innerHTML='';paths={};if(getComputedStyle(svg).display==='none')return;const B0=m.getBoundingClientRect(),k=(B0.width/m.offsetWidth)||1;
   const rr=el=>{const r=el.getBoundingClientRect();return{l:(r.left-B0.left)/k,r:(r.right-B0.left)/k,cy:(r.top-B0.top+r.height/2)/k}};
   const img=rr(m.querySelector('.dmap-rep img'));
-  ORDER.forEach(key=>{const h=rr(m.querySelector('.dmap-hl[data-k="'+key+'"]')),q=rr(m.querySelector('.dmap-qs li[data-k="'+key+'"] i'));
+  ORDER.forEach(key=>{const h=rr(m.querySelector('.dmap-hl[data-k="'+key+'"]')),q=rr(m.querySelector('.dmap-qs li[data-k="'+key+'"]'));
    const x1=img.r+8,y1=h.cy,x2=q.l-10,y2=q.cy,mx=(x1+x2)/2,d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
    const base=document.createElementNS(NS,'path');base.setAttribute('d',d);base.setAttribute('class','dl-base');svg.appendChild(base);
    [[x1,y1],[x2,y2]].forEach(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);svg.appendChild(c)});
