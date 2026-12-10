@@ -1088,6 +1088,59 @@ html,body{background:#FFFFFF}
 .mx3-on li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
 @media (max-width:700px){.mx3{grid-template-columns:1fr}}
 .kd-solh{max-width:none;text-wrap:balance}
+/* ═════════ Technical Feasibility: 5 options (draft) ═════════ */
+[data-fv][hidden]{display:none!important}
+.fzwrap{margin-top:clamp(80px,8vw,120px)}
+.fz-k{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:16px;font-weight:600;color:#B42318}
+.fz-st{margin:12px 0 0;font-size:clamp(18px,.5vw + 13px,21px);line-height:1.45;font-weight:500;color:var(--ink)}
+.fz-st em{font-style:normal}
+.fz-h{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #E3E3E3;font-size:15px;font-weight:600;color:#55534F}
+.fz-h--on{color:var(--accent);border-color:#CFE3D3}
+.fz-off{margin:0;display:grid;gap:14px}
+.fz-off dt{font-size:17px;font-weight:600;color:#6B6B6B;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#9A9A95}
+.fz-off dd{margin:2px 0 0;font-size:15px;color:#6B6B6B}
+.fz-on{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fz-on li{position:relative;padding-left:28px;font-size:18px;font-weight:600;line-height:1.35;color:var(--ink)}
+.fz-on li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.fz-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+/* 1: framed row, statement left, lists right, key phrase emphasised */
+.fz1{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 64px;padding:40px 0;border-top:2px solid var(--ink);border-bottom:1px solid #E3E3E3}
+.fz1 .fz-st em{color:#B42318;font-weight:600}
+/* 2: dark band */
+.fz2-in{padding:clamp(32px,4vw,56px);border-radius:20px;background:#151515;color:#F5F5F5}
+.fz2 .fz-k{color:#FF8A7A}
+.fz2 .fz-st{max-width:46ch;color:#F5F5F5;font-size:clamp(20px,.8vw + 13px,26px)}
+.fz2 .fz-st em{color:#FF8A7A;font-weight:600}
+.fz2 .fz-cols{margin-top:40px}
+.fz2 .fz-h{color:#C9C9C9;border-color:#333}.fz2 .fz-h--on{color:#8FD49C;border-color:#2F5A3A}
+.fz2 .fz-off dt,.fz2 .fz-off dd{color:#A8A8A8;text-decoration-color:#777}
+.fz2 .fz-on li{color:#fff}.fz2 .fz-on li::before{border-color:#8FD49C}
+/* 3: big statement */
+.fz3 .fz-st{max-width:28ch;margin-top:16px;font-size:clamp(30px,2vw + 14px,44px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#767672}
+.fz3 .fz-st em{color:var(--ink)}
+.fz3 .fz-cols{margin-top:40px;max-width:760px}
+/* 4: red side rule */
+.fz4{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:start}
+.fz4-l{padding:4px 0 4px 24px;border-left:4px solid #B42318}
+.fz4 .fz-st em{font-weight:700}
+.fz-cols--stack{grid-template-columns:1fr;gap:28px}
+/* 5: trade-off, deferred vs shipped */
+.fz5-top{max-width:640px;margin:0 auto;text-align:center}
+.fz5 .fz-st em{font-weight:700}
+.fz5-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch;max-width:860px;margin:40px auto 0}
+.fz5-a,.fz5-b{padding:24px;border-radius:16px}
+.fz5-a{border:1.5px dashed #BDBDB7;background:#FAFAF9}
+.fz5-b{border:1.5px solid var(--accent);background:#F2F8F3}
+.fz5-a .fz-h,.fz5-b .fz-h{border:0;padding:0}
+.fz5-arrow{align-self:center;font-size:28px;color:var(--accent)}
+@media (max-width:860px){.fz1,.fz4,.fz-cols,.fz5-pair{grid-template-columns:1fr}.fz5-arrow{transform:rotate(90deg);justify-self:center}}
+/* draft-only switcher */
+.fzsw{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#151515;color:#fff;font:500 14px/1 Inter,sans-serif}
+.fzsw span{margin-right:6px;color:#CFCFCF}
+.fzsw button{appearance:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.fzsw button:hover{background:#2E2E2E}
+.fzsw button[aria-pressed="true"]{background:#fff;color:#151515}
+.fzsw button:focus-visible{outline:3px solid #8FD49C;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1252,27 +1305,12 @@ html,body{background:#FFFFFF}
     <svg class="dmap-lines" aria-hidden="true"></svg>
    </div>
 
-  <div class="feas" role="note">
-   <p class="feas-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p>
-   <p class="feas-t">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but the existing survey data didn't support them. So, I had to scope the MVP around metrics we could calculate from the available data.</p>
-  </div>
-  <div class="mx3">
-   <div>
-    <h4 class="mx3-h">Metrics considered but deferred</h4>
-    <dl class="mx3-off">
-     <div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div>
-     <div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div>
-     <div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div>
-    </dl>
-   </div>
-   <div>
-    <h4 class="mx3-h mx3-h--on">Supported by existing data</h4>
-    <ul class="mx3-on">
-     <li>Sites in portfolio</li>
-     <li>Active findings</li>
-     <li>Sites surveyed</li>
-    </ul>
-   </div>
+  <div class="fzwrap">
+   <div class="fz fz1" data-fv="1"><div><p class="fz-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p><p class="fz-st">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but <em>the existing survey data didn't support them</em>. So, I had to scope the MVP around metrics we could calculate from the available data.</p></div><div class="fz-cols"><div><h4 class="fz-h">Metrics considered but deferred</h4><dl class="fz-off"><div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div><div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div><div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div></dl></div><div><h4 class="fz-h fz-h--on">Supported by existing data</h4><ul class="fz-on"><li>Sites in portfolio</li><li>Active findings</li><li>Sites surveyed</li></ul></div></div></div>
+   <div class="fz fz2" data-fv="2"><div class="fz2-in"><p class="fz-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p><p class="fz-st">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but <em>the existing survey data didn't support them</em>. So, I had to scope the MVP around metrics we could calculate from the available data.</p><div class="fz-cols"><div><h4 class="fz-h">Metrics considered but deferred</h4><dl class="fz-off"><div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div><div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div><div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div></dl></div><div><h4 class="fz-h fz-h--on">Supported by existing data</h4><ul class="fz-on"><li>Sites in portfolio</li><li>Active findings</li><li>Sites surveyed</li></ul></div></div></div></div>
+   <div class="fz fz3" data-fv="3"><p class="fz-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p><p class="fz-st">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but <em>the existing survey data didn't support them</em>. So, I had to scope the MVP around metrics we could calculate from the available data.</p><div class="fz-cols"><div><h4 class="fz-h">Metrics considered but deferred</h4><dl class="fz-off"><div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div><div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div><div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div></dl></div><div><h4 class="fz-h fz-h--on">Supported by existing data</h4><ul class="fz-on"><li>Sites in portfolio</li><li>Active findings</li><li>Sites surveyed</li></ul></div></div></div>
+   <div class="fz fz4" data-fv="4"><div class="fz4-l"><p class="fz-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p><p class="fz-st">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but <em>the existing survey data didn't support them</em>. So, I had to scope the MVP around metrics we could calculate from the available data.</p></div><div class="fz-cols fz-cols--stack"><div><h4 class="fz-h">Metrics considered but deferred</h4><dl class="fz-off"><div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div><div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div><div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div></dl></div><div><h4 class="fz-h fz-h--on">Supported by existing data</h4><ul class="fz-on"><li>Sites in portfolio</li><li>Active findings</li><li>Sites surveyed</li></ul></div></div></div>
+   <div class="fz fz5" data-fv="5"><div class="fz5-top"><p class="fz-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Technical Feasibility</p><p class="fz-st">Metrics like issue resolution time and portfolio risk could help managers make better decisions, but <em>the existing survey data didn't support them</em>. So, I had to scope the MVP around metrics we could calculate from the available data.</p></div><div class="fz5-pair"><div class="fz5-a"><h4 class="fz-h">Metrics considered but deferred</h4><dl class="fz-off"><div><dt>Portfolio Risk</dt><dd>No defined risk calculation</dd></div><div><dt>Backlog Trend</dt><dd>No defined calculation</dd></div><div><dt>Median time to close</dt><dd>Closure dates weren't captured</dd></div></dl></div><div class="fz5-arrow" aria-hidden="true">→</div><div class="fz5-b"><h4 class="fz-h fz-h--on">Supported by existing data</h4><ul class="fz-on"><li>Sites in portfolio</li><li>Active findings</li><li>Sites surveyed</li></ul></div></div></div>
   </div>
 
 
@@ -1322,6 +1360,16 @@ html,body{background:#FFFFFF}
  </section>
  </div>
 </main>
+<div class="fzsw" role="group" aria-label="Technical Feasibility layout options (draft only)"><span>Feasibility</span><button type="button" data-o="1">1</button><button type="button" data-o="2">2</button><button type="button" data-o="3">3</button><button type="button" data-o="4">4</button><button type="button" data-o="5">5</button></div>
+<script>
+(()=>{const set=(o,jump)=>{document.querySelectorAll('[data-fv]').forEach(e=>e.hidden=e.dataset.fv!==o);
+ document.querySelectorAll('.fzsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));
+ const u=new URL(location);u.searchParams.set('feas',o);history.replaceState(null,'',u);
+ if(jump){const w=document.querySelector('.fzwrap');w&&w.scrollIntoView({block:'center',behavior:'smooth'})}};
+ let o=new URLSearchParams(location.search).get('feas');if(!/^[1-5]$/.test(o))o='1';
+ document.querySelectorAll('.fzsw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.o,true)));set(o,false)})();
+</script>
+
 
 <dialog class="zoom" id="zoom" aria-label="Enlarged image"><button type="button" class="zx" aria-label="Close">✕</button><img alt=""></dialog>
 <dialog class="zoom zoom--v" id="vzoom" aria-label="Enlarged recording"><button type="button" class="zx" aria-label="Close">✕</button><video muted loop playsinline></video></dialog>
