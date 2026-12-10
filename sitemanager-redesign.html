@@ -1147,6 +1147,17 @@ html,body{background:#FFFFFF}
 .ann-n{max-width:380px;font-size:16px}
 .ann-n--4{max-width:380px}
 .kd-solh{max-width:46ch}
+/* solution panel: notes flow above/below the screen, equal spacing */
+.ann{display:grid;row-gap:28px;padding:44px clamp(56px,6vw,96px)}
+.ann-row{display:flex;justify-content:space-between;gap:48px}
+.ann-row--top{align-items:flex-end}
+.ann-row--bot{align-items:flex-start}
+.ann .ann-n{position:static;margin:0;max-width:400px}
+.ann .ann-n--2,.ann .ann-n--4{text-align:right}
+.ann .ann-n--1,.ann .ann-n--3{padding-left:24px}
+.ann .ann-n--2,.ann .ann-n--4{padding-right:24px}
+.tabs2,.tabs2 button{border-radius:24px}
+@media (max-width:900px){.ann-row{flex-direction:column;gap:12px}.ann .ann-n{padding:0;text-align:left!important}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1331,11 +1342,15 @@ html,body{background:#FFFFFF}
 
    <div class="tp" id="p-final" role="tabpanel" aria-labelledby="t-final">
     <figure class="ann" id="annOv">
-     <p class="ann-n ann-n--1" data-t="1"><b>Centralized filters</b> to maintain the same scope across views without repetitive filtering</p>
-     <p class="ann-n ann-n--2" data-t="2"><b>Prioritized portfolio scale and issue urgency</b> above detailed breakdowns to help managers establish context</p>
+     <div class="ann-row ann-row--top">
+      <p class="ann-n ann-n--1" data-t="1"><b>Centralized filters</b> to maintain the same scope across views without repetitive filtering</p>
+      <p class="ann-n ann-n--2" data-t="2"><b>Prioritized portfolio scale and issue urgency</b> above detailed breakdowns to help managers establish context</p>
+     </div>
      <img class="ann-img" src="assets/img/sitemanager/dd1/fin-overview.webp" alt="Final Portfolio Overview: global filters, KPI cards for sites, stations, active findings and high-risk sites, and Survey Tracker, Most reported findings, Landscape Health and Maintainer Performance widgets" width="2400" height="2133" loading="lazy" data-zoom>
-     <p class="ann-n ann-n--3" data-t="3">Used <b>progressive disclosure</b> to separate portfolio monitoring from detailed investigation, <b>reducing information overload at the entry point</b></p>
-     <p class="ann-n ann-n--4" data-t="4"><b>Paired total findings with high-impact</b> counts because volume alone doesn't reflect urgency and impact</p>
+     <div class="ann-row ann-row--bot">
+      <p class="ann-n ann-n--3" data-t="3">Used <b>progressive disclosure</b> to separate portfolio monitoring from detailed investigation, <b>reducing information overload at the entry point</b></p>
+      <p class="ann-n ann-n--4" data-t="4"><b>Paired total findings with high-impact</b> counts because volume alone doesn't reflect urgency and impact</p>
+     </div>
      <svg class="ann-lines" aria-hidden="true"></svg>
     </figure>
    </div>
