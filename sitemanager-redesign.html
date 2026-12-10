@@ -1179,6 +1179,33 @@ html,body{background:#FFFFFF}
 .dpth-axis b{position:relative;flex:1;width:1.5px;min-height:80px;background:linear-gradient(#C9C9C3,var(--ink))}
 .dpth-axis b::after{content:"";position:absolute;left:50%;bottom:-1px;width:9px;height:9px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .dpth figcaption{margin:28px 0 0;font-size:14px;color:#55534F}
+/* Decision 02: use-case tabs */
+.uc .tp{max-width:1000px;margin-left:auto;margin-right:auto}
+.uc-k{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--accent)}
+.uc-h{margin:0;max-width:44ch;font-size:clamp(20px,.6vw + 14px,24px);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.uc-p{margin:10px 0 0;max-width:64ch;font-size:16px;line-height:1.6;color:#55534F}
+.uc-xps{margin-top:32px}
+.uc-step{margin-top:64px;padding-top:40px;border-top:1px solid #E3E3E3}
+.uc-img{margin-top:28px}
+.uc-img img{max-width:none}
+.uc-notes{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.uc-notes h5,.uc-flow h5{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+.uc-notes p,.uc-flow p{margin:2px 0 0;font-size:15px;color:#55534F}
+.uc-out{margin:28px 0 0;font-size:18px;line-height:1.45;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.uc-ph{display:grid;place-items:center;min-height:120px;margin-top:28px;padding:16px;border:1.5px dashed #9A9A94;border-radius:16px;font-size:14px;color:#55534F;text-align:center}
+.uc-cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.uc-opt{padding:24px;border-radius:16px;background:#F5F5F4}
+.uc-opt--on{background:#ECF4ED}
+.uc-ol{margin:0 0 14px;font-size:14px;font-weight:500;color:#55534F}
+.uc-opt--on .uc-ol{color:var(--accent)}
+.uc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.uc-chips span{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid #D6D6D0;font-size:14px;color:var(--ink)}
+.uc-chips i{font-style:normal;color:var(--accent)}
+.uc-ov{margin:16px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
+.uc-flow{list-style:none;display:flex;align-items:center;gap:24px;margin:28px 0 0;padding:0}
+.uc-flow li:not(.uc-arr){padding:16px 22px;border-radius:14px;background:#F5F5F4}
+.uc-arr{font-size:20px;color:var(--accent)}
+@media (max-width:760px){.uc-notes,.uc-cmp{grid-template-columns:1fr}.uc .tabs2{flex-wrap:wrap;justify-content:center}.uc-flow{flex-wrap:wrap}}
 @media (max-width:760px){.dpth-body{grid-template-columns:1fr}.dpth-axis{display:none}.dpth-lv>li{width:calc(100% - var(--i)*16px);margin-left:calc(var(--i)*16px);padding:14px 16px;gap:14px}.dpth-lv>li+li::before{display:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
@@ -1409,6 +1436,64 @@ html,body{background:#FFFFFF}
    </div>
    <figcaption>Information depth increases at every level of navigation</figcaption>
   </figure>
+
+  <div class="kd-sol uc">
+   <p class="v-eyebrow kd-c">Solution</p>
+   <h3 class="kd-solh">Keeping managers in context across three use cases</h3>
+   <div class="kd-tabs"><div class="tabs2 tabs2--g" role="tablist" aria-label="Use cases">
+    <button type="button" role="tab" id="t-uc1" aria-controls="p-uc1" aria-selected="true">Exploring survey history</button>
+    <button type="button" role="tab" id="t-uc2" aria-controls="p-uc2" aria-selected="false" tabindex="-1">Comparing site conditions</button>
+    <button type="button" role="tab" id="t-uc3" aria-controls="p-uc3" aria-selected="false" tabindex="-1">Investigating issues</button>
+   </div></div>
+
+   <div class="tp" id="p-uc1" role="tabpanel" aria-labelledby="t-uc1">
+    <p class="uc-k">Survey Tracker</p>
+    <h4 class="uc-h">Each site had months of inspection history. Expanding everything within one table would make it difficult to navigate.</h4>
+    <p class="uc-p">I explored three ways of accessing individual site histories.</p>
+    <ol class="xps uc-xps">
+     <li class="xp"><img src="assets/img/sitemanager/sm-decision-expandable.webp" alt="Expandable rows: one site's history opens inside the table and pushes 81 more sites below" width="694" height="528" loading="lazy" data-zoom><h5>Expandable rows</h5><p>Pushes surrounding sites out of view.</p></li>
+     <li class="xp"><img src="assets/img/sitemanager/sm-decision-drawer.webp" alt="Side drawer: a narrow panel beside the site list shows one site's surveys" width="694" height="528" loading="lazy" data-zoom><h5>Side drawer</h5><p>Restricts space for historical comparisons.</p></li>
+     <li class="xp xp--on"><img src="assets/img/sitemanager/sm-decision-layered.webp" alt="Dedicated page: the site opens on its own page with a full survey and status table" width="694" height="528" loading="lazy" data-zoom><h5>Dedicated page</h5><p>Provides sufficient space for analysis.</p><p class="xp-sel">Selected direction</p></li>
+    </ol>
+    <div class="uc-step">
+     <h4 class="uc-h">A dedicated page solved the space problem but introduced backtracking.</h4>
+     <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/rec-site-page.webp" alt="Final site page for AustinLab: breadcrumb back to All sites, a site summary row, previous and next site buttons, and the site's survey history table" width="1600" height="470" loading="lazy" data-zoom></figure>
+     <ul class="uc-notes">
+      <li><h5>Breadcrumb</h5><p>Maintain orientation.</p></li>
+      <li><h5>Site summary</h5><p>Retain site context.</p></li>
+      <li><h5>Site switching</h5><p>Avoid returning to the site list.</p></li>
+     </ul>
+     <div class="uc-ph" role="note">Asset needed: crop of the expanded report with its survey dropdown and previous/next controls</div>
+     <p class="uc-out">Switch between inspections without reopening reports.</p>
+    </div>
+   </div>
+
+   <div class="tp" id="p-uc2" role="tabpanel" aria-labelledby="t-uc2" hidden>
+    <p class="uc-k">Landscape Health</p>
+    <h4 class="uc-h">Each site had four landscape ratings, making a single condition filter ambiguous.</h4>
+    <p class="uc-p">Managers needed to compare overall, shrub, tree and turf conditions across their sites.</p>
+    <div class="uc-cmp">
+     <div class="uc-opt"><p class="uc-ol">Considered</p><div class="uc-chips"><span>Critical</span><span>Poor</span><span>Fair</span><span>Good</span></div><p class="uc-ov">Critical in which category?</p></div>
+     <div class="uc-opt uc-opt--on"><p class="uc-ol">Selected</p><div class="uc-chips uc-chips--cols"><span>Overall <i aria-hidden="true">↕</i></span><span>Shrub <i aria-hidden="true">↕</i></span><span>Tree <i aria-hidden="true">↕</i></span><span>Turf <i aria-hidden="true">↕</i></span></div><p class="uc-ov">Independent column sorting</p></div>
+    </div>
+    <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/v-landscape.webp" alt="Final Landscape Health view: condition bars for overall, shrub, tree and turf, above a site table with a sortable column for each rating" width="2000" height="1234" loading="lazy" data-zoom></figure>
+    <p class="uc-out">Managers could prioritize poor conditions in a specific category without hiding the remaining sites.</p>
+   </div>
+
+   <div class="tp" id="p-uc3" role="tabpanel" aria-labelledby="t-uc3" hidden>
+    <p class="uc-k">Findings</p>
+    <h4 class="uc-h">Identifying an issue across the portfolio shouldn't require searching for it again within an individual site.</h4>
+    <p class="uc-p">Findings brought irrigation issues into one portfolio-wide table, while Asset Map already contained the detailed maintenance records.</p>
+    <ol class="uc-flow" aria-label="From Findings to Asset Map">
+     <li><h5>Findings</h5><p>Identify the issue</p></li>
+     <li aria-hidden="true" class="uc-arr">→</li>
+     <li><h5>Asset Map</h5><p>Investigate the record</p></li>
+    </ol>
+    <figure class="annimg uc-img"><img src="assets/img/sitemanager/dd1/v-findings.webp" alt="Final Findings view: findings by type and a portfolio-wide table of findings with site, maintainer, station, severity and status" width="2000" height="1350" loading="lazy" data-zoom></figure>
+    <div class="uc-ph" role="note">Asset needed: Asset Map record opened from a finding</div>
+    <p class="uc-out">Findings link directly to their existing records, avoiding duplicate workflows and repeated searches.</p>
+   </div>
+  </div>
  </section>
  </div>
 </main>
@@ -1616,9 +1701,9 @@ nums.forEach(n=>cio.observe(n));
 })();
 </script>
 <script>
-(()=>{const tl=document.querySelector('.tabs2');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
+document.querySelectorAll('.tabs2').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role=tab]')];
  const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(on){p.classList.remove('in-anim');void p.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)p.classList.add('in-anim')}})};
- tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();sel(n)}})});})();
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();sel(n)}})});});
 </script>
 <script>
 (()=>{const f=document.getElementById('annOv');if(!f)return;const svg=f.querySelector('.ann-lines'),NS='http://www.w3.org/2000/svg';
