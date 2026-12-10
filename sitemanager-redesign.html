@@ -1141,6 +1141,12 @@ html,body{background:#FFFFFF}
 .fzsw button:hover{background:#2E2E2E}
 .fzsw button[aria-pressed="true"]{background:#fff;color:#151515}
 .fzsw button:focus-visible{outline:3px solid #8FD49C;outline-offset:2px}
+/* solution annotations: green dashed leaders */
+.ann-lines path{stroke:#2E7D45;stroke-width:1.6;stroke-dasharray:5 5}
+.ann-lines circle{fill:var(--accent);r:5}
+.ann-n{max-width:380px;font-size:16px}
+.ann-n--4{max-width:380px}
+.kd-solh{max-width:30ch}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1317,7 +1323,7 @@ html,body{background:#FFFFFF}
 
   <div class="kd-sol">
    <p class="v-eyebrow kd-c">Solution</p>
-   <h3 class="kd-solh">A portfolio overview to identify priorities, with four dedicated views to investigate them.</h3>
+   <h3 class="kd-solh">One portfolio overview to identify priorities, four dedicated views to investigate them</h3>
    <div class="kd-tabs"><div class="tabs2 tabs2--g" role="tablist" aria-label="Final design or iterations">
     <button type="button" role="tab" id="t-final" aria-controls="p-final" aria-selected="true">Final</button>
     <button type="button" role="tab" id="t-iter" aria-controls="p-iter" aria-selected="false" tabindex="-1">Iterations</button>
@@ -1325,11 +1331,11 @@ html,body{background:#FFFFFF}
 
    <div class="tp" id="p-final" role="tabpanel" aria-labelledby="t-final">
     <figure class="ann" id="annOv">
-     <p class="ann-n ann-n--1" data-t="1"><b>Prioritized KPIs</b> to establish portfolio scale and urgency, and highlight emerging risks</p>
-     <p class="ann-n ann-n--2" data-t="2">Used <b>global filters</b> to retain analysis context across views without repetitive filtering</p>
+     <p class="ann-n ann-n--1" data-t="1"><b>Centralized filters</b> to maintain the same scope across views without repetitive filtering</p>
+     <p class="ann-n ann-n--2" data-t="2"><b>Prioritized portfolio scale and issue urgency</b> above detailed breakdowns to help managers establish context</p>
      <img class="ann-img" src="assets/img/sitemanager/dd1/fin-overview.webp" alt="Final Portfolio Overview: global filters, KPI cards for sites, stations, active findings and high-risk sites, and Survey Tracker, Most reported findings, Landscape Health and Maintainer Performance widgets" width="2400" height="2133" loading="lazy" data-zoom>
-     <p class="ann-n ann-n--3" data-t="3"><b>Summarized key insights</b> from each analytics view to provide a portfolio snapshot without duplicating data</p>
-     <p class="ann-n ann-n--4" data-t="4"><b>Paired total findings with high-impact counts</b> because volume alone doesn't reflect urgency and impact</p>
+     <p class="ann-n ann-n--3" data-t="3">Used <b>progressive disclosure</b> to separate portfolio monitoring from detailed investigation, <b>reducing information overload at the entry point</b></p>
+     <p class="ann-n ann-n--4" data-t="4"><b>Paired total findings with high-impact</b> counts because volume alone doesn't reflect urgency and impact</p>
      <svg class="ann-lines" aria-hidden="true"></svg>
     </figure>
    </div>
@@ -1571,12 +1577,12 @@ nums.forEach(n=>cio.observe(n));
 <script>
 (()=>{const f=document.getElementById('annOv');if(!f)return;const svg=f.querySelector('.ann-lines'),NS='http://www.w3.org/2000/svg';
  // targets on the screenshot, as fractions of its width/height
- const T={1:[.022,.25],2:[.985,.113],3:[.022,.74],4:[.778,.79]};
+ const T={1:[.028,.114],2:[.979,.25],3:[.022,.648],4:[.778,.852]};
  const draw=()=>{svg.innerHTML='';if(getComputedStyle(svg).display==='none')return;const F0=f.getBoundingClientRect(),k=(F0.width/f.offsetWidth)||1;
   const rr=el=>{const r=el.getBoundingClientRect();return{l:(r.left-F0.left)/k,t:(r.top-F0.top)/k,w:r.width/k,h:r.height/k}};
   const im=rr(f.querySelector('.ann-img')),W=f.offsetWidth;const pt=n=>[im.l+im.w*T[n][0],im.t+im.h*T[n][1]];
   const add=(pts,end)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+pts.map(q=>q.join(' ')).join(' L'));svg.appendChild(p);
-   const c=document.createElementNS(NS,'circle');c.setAttribute('cx',end[0]);c.setAttribute('cy',end[1]);c.setAttribute('r',3.5);svg.appendChild(c)};
+   const c=document.createElementNS(NS,'circle');c.setAttribute('cx',end[0]);c.setAttribute('cy',end[1]);c.setAttribute('r',5);svg.appendChild(c)};
   const n=i=>rr(f.querySelector('.ann-n--'+i));
   {const a=n(1),[tx,ty]=pt(1),x=Math.max(14,im.l-28),y=a.t+a.h/2;add([[a.l-10,y],[x,y],[x,ty],[tx,ty]],[tx,ty])}
   {const a=n(2),[tx,ty]=pt(2),x=Math.min(W-14,im.l+im.w+28),y=a.t+a.h/2;add([[a.l+a.w+10,y],[x,y],[x,ty],[tx,ty]],[tx,ty])}
