@@ -1159,6 +1159,9 @@ html,body{background:#FFFFFF}
 .tabs2{border-radius:12px}
 .tabs2 button{border-radius:9px}
 @media (max-width:900px){.ann-row{flex-direction:column;gap:12px}.ann .ann-n{padding:0;text-align:left!important}}
+/* solution: Sreesha's annotated export */
+.annimg{margin:0;padding:clamp(28px,4vw,56px);border-radius:20px;background:#F5F5F4}
+.annimg img{display:block;width:100%;max-width:1000px;margin:0 auto;cursor:zoom-in}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1342,17 +1345,8 @@ html,body{background:#FFFFFF}
    </div></div>
 
    <div class="tp" id="p-final" role="tabpanel" aria-labelledby="t-final">
-    <figure class="ann" id="annOv">
-     <div class="ann-row ann-row--top">
-      <p class="ann-n ann-n--1" data-t="1"><b>Centralized filters</b> to maintain the same scope across views without repetitive filtering</p>
-      <p class="ann-n ann-n--2" data-t="2"><b>Prioritized portfolio scale and issue urgency</b> above detailed breakdowns to help managers establish context</p>
-     </div>
-     <img class="ann-img" src="assets/img/sitemanager/dd1/fin-overview.webp" alt="Final Portfolio Overview: global filters, KPI cards for sites, stations, active findings and high-risk sites, and Survey Tracker, Most reported findings, Landscape Health and Maintainer Performance widgets" width="2400" height="2133" loading="lazy" data-zoom>
-     <div class="ann-row ann-row--bot">
-      <p class="ann-n ann-n--3" data-t="3">Used <b>progressive disclosure</b> to separate portfolio monitoring from detailed investigation, <b>reducing information overload at the entry point</b></p>
-      <p class="ann-n ann-n--4" data-t="4"><b>Paired total findings with high-impact</b> counts because volume alone doesn't reflect urgency and impact</p>
-     </div>
-     <svg class="ann-lines" aria-hidden="true"></svg>
+    <figure class="annimg">
+     <img src="assets/img/sitemanager/dd1/solution-annotated.webp" alt="Final Portfolio Overview with four annotations. Centralized filters to maintain the same scope across views without repetitive filtering. Prioritized portfolio scale and issue urgency above detailed breakdowns to help managers establish context. Used progressive disclosure to separate portfolio monitoring from detailed investigation, reducing information overload at the entry point. Paired total findings with high-impact counts because volume alone doesn't reflect urgency and impact." width="2176" height="2120" loading="lazy" data-zoom>
     </figure>
    </div>
 
