@@ -1162,6 +1162,24 @@ html,body{background:#FFFFFF}
 /* solution: Sreesha's annotated export */
 .annimg{margin:0;padding:clamp(28px,4vw,56px);border-radius:20px;background:#F5F5F4}
 .annimg img{display:block;width:100%;max-width:1000px;margin:0 auto;cursor:zoom-in}
+/* Decision 02: depth of information */
+#discussion-02 .dpth{margin:48px 0 0;padding:clamp(28px,4vw,56px);border-radius:20px;background:#F5F5F4}
+.dpth-body{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:stretch}
+.dpth-lv{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.dpth-lv>li{position:relative;display:flex;align-items:center;gap:18px;box-sizing:border-box;width:min(calc(320px + var(--i)*56px),calc(100% - var(--i)*64px));margin-left:calc(var(--i)*64px);padding:18px 22px;border-radius:14px;background:#fff}
+.dpth-lv>li+li::before{content:"";position:absolute;left:-40px;top:-20px;width:40px;height:calc(50% + 20px);border-left:1.5px dashed #8C8C86;border-bottom:1.5px dashed #8C8C86;border-bottom-left-radius:10px}
+.dpth-lv h3{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.dpth-lv p{margin:2px 0 0;font-size:15px;line-height:1.45;color:#55534F}
+.dpth-ic{position:relative;flex:none;width:44px;height:44px}
+.dpth-ic i{position:absolute;left:0;bottom:0;width:30px;height:36px;border-radius:5px;border:1.5px solid var(--accent);background:#fff;box-sizing:border-box}
+.dpth-ic i:nth-child(1){background:var(--green-tint,#ECF4ED)}
+.dpth-ic i:nth-child(2){transform:translate(4px,-3px)}.dpth-ic i:nth-child(3){transform:translate(8px,-6px)}.dpth-ic i:nth-child(4){transform:translate(12px,-9px)}
+.dpth-ic i:last-child{background:#fff}.dpth-ic i:only-child{background:#fff}
+.dpth-axis{display:flex;flex-direction:column;align-items:center;gap:10px;width:150px;font-size:14px;line-height:1.3;color:#55534F;text-align:center}
+.dpth-axis b{position:relative;flex:1;width:1.5px;min-height:80px;background:linear-gradient(#C9C9C3,var(--ink))}
+.dpth-axis b::after{content:"";position:absolute;left:50%;bottom:-1px;width:9px;height:9px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.dpth figcaption{margin:28px 0 0;font-size:14px;color:#55534F}
+@media (max-width:760px){.dpth-body{grid-template-columns:1fr}.dpth-axis{display:none}.dpth-lv>li{width:calc(100% - var(--i)*16px);margin-left:calc(var(--i)*16px);padding:14px 16px;gap:14px}.dpth-lv>li+li::before{display:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -1374,6 +1392,24 @@ html,body{background:#FFFFFF}
    </div>
   </div>
  </section>
+ <!-- ═════════ DESIGN DECISION 02 ═════════ -->
+ <section class="v-sec wrap dd1" id="discussion-02" data-nav="Decision 02" aria-labelledby="dd2-h">
+  <p class="v-eyebrow">Key design decision 02</p>
+  <h2 class="dd1-q kd-q" id="dd2-h">How can managers navigate hundreds of inspections without losing context?</h2>
+  <p class="dd1-body kd-intro">Managers needed to move between portfolio-wide data, individual sites and historical inspection records, each with a different level of information depth.</p>
+  <figure class="dpth">
+   <div class="dpth-body">
+    <ol class="dpth-lv" aria-label="Navigation levels, from broad overview to detailed investigation">
+     <li style="--i:0"><span class="dpth-ic" aria-hidden="true"><i></i></span><div><h3>Portfolio</h3><p>Dozens of commercial sites</p></div></li>
+     <li style="--i:1"><span class="dpth-ic" aria-hidden="true"><i></i><i></i></span><div><h3>Individual site</h3><p>Months of survey history</p></div></li>
+     <li style="--i:2"><span class="dpth-ic" aria-hidden="true"><i></i><i></i><i></i></span><div><h3>Individual inspection</h3><p>Survey details and site conditions</p></div></li>
+     <li style="--i:3"><span class="dpth-ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3>Survey report</h3><p>100–200 pages of findings and photos</p></div></li>
+    </ol>
+    <div class="dpth-axis" aria-hidden="true"><span>Broad overview</span><b></b><span>Detailed investigation</span></div>
+   </div>
+   <figcaption>Information depth increases at every level of navigation</figcaption>
+  </figure>
+ </section>
  </div>
 </main>
 <div class="fzsw" role="group" aria-label="Technical Feasibility layout options (draft only)"><span>Feasibility</span><button type="button" data-o="1">1</button><button type="button" data-o="2">2</button><button type="button" data-o="3">3</button><button type="button" data-o="4">4</button><button type="button" data-o="5">5</button></div>
@@ -1519,7 +1555,7 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 // reveal on enter, staggered within a group
-const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08]];
+const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08],['.dpth-lv>li',.12]];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 groups.forEach(([sel,st])=>{const by=new Map();document.querySelectorAll('main '+sel).forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.classList.add('rv');el.style.setProperty('--d',(i*st)+'s');io.observe(el)})});
 // focus: the section in view sits at full size, neighbours ease back slightly
