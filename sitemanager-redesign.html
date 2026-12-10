@@ -1234,23 +1234,37 @@ html,body{background:#FFFFFF}
 .d3-states span{display:block;margin-top:2px;font-size:15px;color:#55534F}
 .d3-states li>p:last-child{margin:16px 0 0;padding-top:14px;border-top:1px solid #DEDED9;font-size:15px;line-height:1.5;color:#55534F}
 @media (max-width:760px){.d3-types{grid-template-columns:1fr 1fr}.d3-xps4,.d3-raw-g,.d3-states{grid-template-columns:1fr}}
-/* Next steps + learnings */
-.ns2{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(32px,4vw,64px);align-items:start;margin-top:48px}
-.ns2-fig{margin:0}
-.ns2-fig figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:20px;font-size:14px;color:#55534F}
-.ns2-tag{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid #D6D6D0;font-size:14px;font-weight:500;color:var(--ink)}
-.ns2-side h3{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-.ns2-flow{list-style:none;counter-reset:n;margin:16px 0 0;padding:0}
-.ns2-flow li{counter-increment:n;display:flex;gap:16px;padding:12px 0;border-top:1px solid #E3E3E3;font-size:17px;color:var(--ink)}
-.ns2-flow li::before{content:counter(n);min-width:12px;font-weight:600;color:var(--accent)}
-.ns2-why{margin-top:40px!important}
-.ns2-side p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#4F4F4F}
-.ns2-side b{color:var(--ink)}
-.lr2{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin:48px 0 0;padding:0}
-.lr2 li{padding-top:20px;border-top:1.5px solid var(--ink)}
-.lr2 h3{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-.lr2 p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#4F4F4F}
-@media (max-width:860px){.ns2,.lr2{grid-template-columns:1fr}}
+/* Next steps + learnings: same as live case study */
+#next .eyebrow,#learnings .eyebrow{margin:0 0 12px;font-size:14px;line-height:1.5;color:#55534F}
+#next .h2,#learnings .h2{margin:0;font-size:clamp(23px,.9vw + 14px,28px);line-height:1.4;font-weight:600;letter-spacing:-.02em}
+#next .p{margin:0;font-size:18px;line-height:1.5}
+#next .split{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:start}
+#next .tag{display:inline-block;margin-top:12px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600;line-height:18px}
+.ns .h2{font-size:clamp(22px,.8vw + 14px,26px)!important}
+.ns .p{font-size:17px!important;line-height:1.55!important}
+.ns .p b{font-weight:600}
+.ns-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:32px}
+.ns-fig{margin:0}
+#next .ns-tag{display:table;margin:0 0 10px;background:#EEEDE8;color:#3A3935}
+.ns-img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+.ns-fig figcaption{margin-top:12px;text-align:center;font-size:14px;color:#6B6A66}
+.ns-side{padding-top:40px}
+.ns-side h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.ns-flow{margin:16px 0 0;padding:0;list-style:none;counter-reset:nf}
+.ns-flow li{counter-increment:nf;display:flex;align-items:baseline;gap:16px;padding:8px 0;font-size:18px;color:#141312}
+.ns-flow li::before{content:counter(nf);min-width:14px;font-size:16px;font-weight:600;color:#6B6A66}
+.ns-side .ns-why{margin-top:24px;padding-top:24px;border-top:1px solid #CFCFC8}
+.ns-side p{margin:12px 0 0;font-size:17px;line-height:1.55;color:#000}
+.ns-side b{font-weight:600}
+.learn{border-radius:12px;background:#151515;color:#fff;padding:48px 40px}
+#learnings .learn .eyebrow{color:#D8D6D1}
+.learn .h2{margin-top:8px!important;color:#fff}
+.lcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.lcards div{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:262px;padding:28px;border-radius:8px;background:#262626}
+.lcards h3{margin:0;font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.02em;color:#fff}
+.lcards p{margin:0;font-size:15px;line-height:1.5;letter-spacing:-.02em;color:#fff}
+@media (max-width:900px){.ns-grid{grid-template-columns:1fr;gap:32px}.ns-side{padding-top:0}}
+@media (max-width:860px){#next .split{grid-template-columns:1fr}.lcards{grid-template-columns:1fr}.lcards div{min-height:0}.learn{padding:32px 20px}}
 @media (max-width:760px){.dpth-body{grid-template-columns:1fr}.dpth-axis{display:none}.dpth-lv>li{width:calc(100% - var(--i)*16px);margin-left:calc(var(--i)*16px);padding:14px 16px;gap:14px}.dpth-lv>li+li::before{display:none}}
 </style>
 <link rel="stylesheet" href="css/transitions.css">
@@ -1627,34 +1641,39 @@ html,body{background:#FFFFFF}
    </div>
   </div>
  </section>
- <!-- ═════════ NEXT STEPS ═════════ -->
- <section class="v-sec wrap dd1" id="next" data-nav="Next steps" aria-labelledby="next-h">
-  <p class="v-eyebrow">Next steps</p>
-  <h2 class="dd1-q kd-q" id="next-h">From identifying issues to tracking their resolution</h2>
-  <p class="dd1-body kd-intro">My next focus would be turning survey findings into <b>trackable maintenance actions</b> with assigned owners, due dates and resolution tracking.</p>
-  <div class="ns2">
-   <figure class="annimg ns2-fig">
-    <img src="assets/img/sitemanager/sm-next-actions.webp" alt="Proposed Action Tracker in SiteManager: open, overdue and resolved action counts; a high-impact findings table where each finding shows its action status (in progress, overdue, verified, assigned) or a Create action button; and an open action WO-1042, Repair broken station pipe, assigned to GreenScape Services, due Sep 2, 2026, with progress from finding identified to verify on next survey" width="2320" height="1280" loading="lazy" data-zoom>
-    <figcaption><span class="ns2-tag">Proposed concept · Not shipped</span>Action Tracker, V2.0 exploration</figcaption>
+ <!-- 05 NEXT STEPS -->
+ <section class="v-sec wrap ns" id="next" data-nav="Next steps" aria-labelledby="next-h">
+  <p class="eyebrow">05 / NEXT STEPS</p>
+  <div class="split">
+   <h2 class="h2" id="next-h">From identifying issues to tracking their resolution</h2>
+   <p class="p" style="color:#000">My next focus would be turning survey findings into <b>trackable maintenance actions</b> with assigned owners, due dates and resolution tracking.</p>
+  </div>
+  <div class="ns-grid">
+   <figure class="ns-fig">
+    <span class="tag ns-tag">Proposed concept · Not shipped</span>
+    <img class="ns-img" src="assets/img/sitemanager/sm-next-actions.webp" alt="Proposed Action Tracker in SiteManager: open, overdue and resolved action counts; a high-impact findings table where each finding shows its action status (in progress, overdue, verified, assigned) or a Create action button; and an open action WO-1042, Repair broken station pipe, assigned to GreenScape Services, due Sep 2, 2026, with progress from finding identified to verify on next survey" width="2320" height="1280" loading="lazy" data-zoom>
+    <figcaption>Action Tracker, V2.0 exploration</figcaption>
    </figure>
-   <div class="ns2-side">
+   <div class="ns-side">
     <h3>Proposed workflow</h3>
-    <ol class="ns2-flow"><li>Identify finding</li><li>Assign action</li><li>Track progress</li><li>Verify resolution</li></ol>
-    <h3 class="ns2-why">Why this didn’t make the cut</h3>
+    <ol class="ns-flow"><li>Identify finding</li><li>Assign action</li><li>Track progress</li><li>Verify resolution</li></ol>
+    <h3 class="ns-why">Why this didn’t make the cut?</h3>
     <p><b>Action tracking required new backend infrastructure</b>, assignment workflows and resolution tracking beyond the existing survey data. Given <b>limited engineering bandwidth and the three-week MVP timeline</b>, we prioritized portfolio visibility over action management.</p>
    </div>
   </div>
  </section>
 
- <!-- ═════════ KEY LEARNINGS ═════════ -->
- <section class="v-sec wrap dd1" id="learnings" data-nav="Key learnings" aria-labelledby="learn-h">
-  <p class="v-eyebrow">Key learnings</p>
-  <h2 class="dd1-q kd-q" id="learn-h">Results &amp; reflection</h2>
-  <ul class="lr2">
-   <li><h3>How this platform helped</h3><p>Managers can now compare landscape conditions, track survey coverage and prioritize sites without navigating individual reports.</p></li>
-   <li><h3>Early product validation</h3><p>The initial pilot provided a foundation for prioritizing fixes and improvements before a wider rollout.</p></li>
-   <li><h3>My biggest learning</h3><p>Working with hundreds of data points taught me that the challenge wasn't visualizing more data, but deciding what managers needed to see to make their next decision, in a scannable way while preserving depth.</p></li>
-  </ul>
+ <!-- 07 KEY LEARNINGS -->
+ <section class="v-sec wrap" id="learnings" data-nav="Key learnings" aria-labelledby="learn-h">
+  <div class="learn">
+   <p class="eyebrow">07 / KEY LEARNINGS</p>
+   <h2 class="h2" id="learn-h">Results &amp; reflection</h2>
+   <div class="lcards">
+    <div><h3>How this platform helped</h3><p>Managers can now compare landscape conditions, track survey coverage and prioritize sites without navigating individual reports.</p></div>
+    <div><h3>Early product validation</h3><p>The initial pilot provided a foundation for prioritizing fixes and improvements before a wider rollout.</p></div>
+    <div><h3>My biggest learning</h3><p>Working with hundreds of data points taught me that the challenge wasn't visualizing more data, but deciding what managers needed to see to make their next decision, in a scannable way while preserving depth</p></div>
+   </div>
+  </div>
  </section>
  </div>
 </main>
@@ -1801,7 +1820,7 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 // reveal on enter, staggered within a group
-const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08],['.dpth-lv>li',.12],['.d3-types>li',.06],['.lr2>li',.08]];
+const groups=[['.v-head',0],['.v-rows>div',.06],['.v-fig',0],['.journey',0],['.io1-c',.08],['.v-cards>li',.08],['.dds>li',.08],['.disc2',0],['.disc2-pair>figure',.08],['.dd1-part',0],['.map-crop',.06],['.map-q',.06],['.xp',.08],['.arch-views>li',.08],['.dpth-lv>li',.12],['.d3-types>li',.06]];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 groups.forEach(([sel,st])=>{const by=new Map();document.querySelectorAll('main '+sel).forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.classList.add('rv');el.style.setProperty('--d',(i*st)+'s');io.observe(el)})});
 // focus: the section in view sits at full size, neighbours ease back slightly
