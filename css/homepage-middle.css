@@ -670,15 +670,7 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 .quest__clip--wide { aspect-ratio: 2 / 1; object-fit: cover; }
 .qpop--book .qpop__clip--wide { aspect-ratio: 2 / 1; height: auto; align-self: center; background: #000; }
 
-/* ---------- Writing: a quiet list, title over a one-line summary ---------- */
-.writing, .kind { margin-top: 160px; }
-.posts { margin-top: 40px; display: flex; flex-direction: column; gap: 36px; max-width: 640px; }
-.post { display: block; font-family: var(--sans); letter-spacing: -.2px; }
-.post__t { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-.post__t::after { content: "→"; font-size: .9em; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .3s var(--out); }
-.post:hover .post__t::after, .post:focus-visible .post__t::after { opacity: 1; transform: none; }
-.post__d { display: block; margin-top: 4px; font-size: 17px; line-height: 1.5; color: #6b6b6b; }
-.post:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.kind { margin-top: 160px; }
 
 /* ---------- Working with me ---------- */
 .notes { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -687,12 +679,12 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 .note figcaption { display: flex; flex-direction: column; gap: 2px; font-family: var(--sans); font-size: 14px; }
 .note__who { font-weight: 500; color: var(--ink); } .note__role { color: #6b6b6b; }
 
-/* placeholders until the real posts and quotes are in */
-.is-draft .post__t, .is-draft .post__d, .note.is-draft blockquote, .note.is-draft figcaption { color: #a3a3a3; }
+/* placeholders until the real quotes are in */
+.note.is-draft blockquote, .note.is-draft figcaption { color: #a3a3a3; }
 .note.is-draft { border-style: dashed; }
 
 @media (max-width: 1100px) { .notes { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
-  .writing, .kind { margin-top: 104px; } .posts, .notes { margin-top: 28px; } .posts { gap: 28px; }
-  .notes { grid-template-columns: 1fr; } .post__t { font-size: 18px; } .post__d { font-size: 16px; }
+  .kind { margin-top: 104px; } .notes { margin-top: 28px; }
+  .notes { grid-template-columns: 1fr; }
 }
