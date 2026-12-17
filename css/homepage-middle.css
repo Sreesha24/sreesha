@@ -623,7 +623,7 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 :root { --out: cubic-bezier(.22, 1, .36, 1); }
 
 /* header: same block, sits higher so the first project shows on the first screen */
-@media (min-width: 861px) { .hero { padding-top: clamp(96px, 14vh, 148px); } .work { margin-top: clamp(56px, 8.5vh, 88px); } }
+@media (min-width: 861px) { .hero { padding-top: clamp(96px, 14vh, 148px); } .work { margin-top: clamp(84px, 13.5vh, 132px); } }
 
 /* lead project: the dashboard lies back in its field and stands up as you reach it */
 .card--lead .card__media { aspect-ratio: 1.66; isolation: isolate; }
