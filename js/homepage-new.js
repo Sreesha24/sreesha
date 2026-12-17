@@ -198,10 +198,37 @@
   window.addEventListener('resize', updateFocus);
   updateFocus();
 
-  /* ---------- Side quests: clips loop like GIFs, only while they're on screen ---------- */
-  document.querySelectorAll('.quest__clip').forEach((v) => {
-    if (reduceMotion || !('IntersectionObserver' in window)) { v.controls = true; return; }   // visitor chooses when to play
-    new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+  /* ---------- Side quests: clips loop like GIFs while on screen; click one for the big version + details ---------- */
+  const clips = [...document.querySelectorAll('.quest__clip')];
+  const onScreen = new Set();
+  const playClips = () => clips.forEach((v) => {
+    const go = !reduceMotion && onScreen.has(v) && !document.querySelector('.qpop[open]');
+    if (go) v.play().catch(() => {}); else v.pause();
+  });
+  if ('IntersectionObserver' in window) {
+    const clipIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target)));
+      playClips();
+    }, { threshold: 0.25 });
+    clips.forEach((v) => clipIO.observe(v));
+  }
+  document.querySelectorAll('.quest__open').forEach((btn) => {
+    const pop = document.getElementById(btn.dataset.quest);
+    const big = pop.querySelector('.qpop__clip');
+    btn.addEventListener('click', () => {
+      pop.showModal();
+      document.documentElement.classList.add('has-qpop');
+      playClips();
+      big.currentTime = 0;
+      if (reduceMotion) big.controls = true; else big.play().catch(() => {});
+    });
+    pop.querySelector('.qpop__close').addEventListener('click', () => pop.close());
+    pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });   // click outside
+    pop.addEventListener('close', () => {   // also fires for Esc
+      big.pause();
+      document.documentElement.classList.remove('has-qpop');
+      playClips();
+    });
   });
 
   /* ---------- 6. "View project" cursor label ---------- */

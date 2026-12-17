@@ -126,7 +126,9 @@
       <h2 class="section-title" id="quests-title">Design Side Quests</h2>
       <div class="quests__grid">
         <figure class="quest">
-          <video class="quest__clip" src="assets/video/quest-attachments.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-label="Interaction demo: a photo and a receipt are attached to a message, tuck behind the composer, then one is removed and the receipt is sent"></video>
+          <button type="button" class="quest__open" data-quest="quest-attachments" aria-haspopup="dialog" aria-label="Open details: Re-imagining attach file interaction design">
+            <video class="quest__clip" src="assets/video/quest-attachments.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-hidden="true"></video>
+          </button>
           <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
         </figure>
       </div>
@@ -153,6 +155,20 @@
     </nav>
     <p class="footer__meta is-empty" id="lastVisitor">last visitor: <span></span></p>
   </footer>
+
+  <!-- Side quest pop-up: big clip on the left, details on the right -->
+  <dialog class="qpop" id="quest-attachments" aria-labelledby="qa-title">
+    <div class="qpop__grid">
+      <video class="qpop__clip" src="assets/video/quest-attachments-large.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="none" width="1640" height="1202" aria-label="Interaction demo: a photo and a receipt are attached to a message and tuck behind the message box, then the photo is removed and the receipt is sent"></video>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qa-title">Re-imagining attach file interaction design</h2>
+        <p>Attached files tuck in behind the message box, like papers in a pocket.</p>
+        <p>They turn from gray to color when they’re ready to send. Hover over one and it lifts up to show its name and a remove button.</p>
+        <p>Hit send, and the file goes up with your message.</p>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
 
   <div class="view-label" id="viewLabel" aria-hidden="true">View project <span>→</span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
