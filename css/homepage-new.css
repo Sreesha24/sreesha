@@ -435,9 +435,8 @@ button.lk { background: none; border: 0; padding: 0; margin: 0; font: inherit; c
 .quest__open:hover, .quest__open:focus-visible { transform: translateY(-4px); }   /* same lift as the project cards */
 .quest__open:hover .quest__clip, .quest__open:focus-visible .quest__clip { border-color: var(--ink); }
 .quest__open:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.quest__caption { margin-top: 16px; font-family: "Inter", sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4; letter-spacing: -0.3px; color: var(--ink); }
+.quest__caption { margin-top: 12px; font-family: "Inter", sans-serif; font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: -0.2px; color: var(--ink); }
 @media (max-width: 860px) { .quests { margin-top: 96px; } .quests__grid { grid-template-columns: 1fr; gap: 24px; } }
-@media (max-width: 560px) { .quest__caption { margin-top: 12px; font-size: 16px; } }   /* keeps it on one line */
 
 /* pop-up */
 .qpop { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #fff; color: var(--ink);
