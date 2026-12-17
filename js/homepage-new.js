@@ -1,282 +1,182 @@
-/* Sreesha Suresh — homepage interactions */
+/* Homepage experiment: one continuous shot, driven by scroll. */
 (function () {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = !document.documentElement.classList.contains('motion');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const span = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const soft = (t) => t * t * (3 - 2 * t);
 
-  /* ---------- 1. Name types itself in; hovering the name or photo pops up the GIF ---------- */
-  const nameEl = document.getElementById('typedName');
-  const roleEl = document.getElementById('typedRole');
-  const caret = document.querySelector('.hero__title .caret');
-  const NAME = 'Sreesha Suresh', ROLE = ' · Product Designer';
-  if (nameEl && roleEl) {
-    if (reduceMotion) {
-      nameEl.textContent = NAME; roleEl.textContent = ROLE; caret.classList.add('is-done');
-    } else {
-      const full = NAME + ROLE; let i = 0;
-      const tick = () => {
-        i += 1;
-        nameEl.textContent = full.slice(0, Math.min(i, NAME.length));
-        roleEl.textContent = i > NAME.length ? full.slice(NAME.length, i) : '';
-        if (i < full.length) setTimeout(tick, full[i - 1] === '·' ? 260 : 45 + Math.random() * 55);
-        else caret.classList.add('is-done');
-      };
-      setTimeout(tick, 750);   // starts right after the photo pops in
-    }
-  }
-  const heroName = document.querySelector('.hero__name');
-  const pop = heroName && heroName.querySelector('.tw-pop');
-  if (pop) {
-    new Image().src = 'assets/img/hover-product-designer.gif';   // preload
-    const typedEl = heroName.querySelector('.hero__typed');
-    const show = () => {
-      // sit just past the end of the name/title line
-      pop.style.left = `${typedEl.offsetLeft + typedEl.offsetWidth + 24}px`;
-      pop.classList.add('is-on');
-    };
-    const hide = () => pop.classList.remove('is-on');
-    [typedEl, document.getElementById('avatar')].forEach((el) => {
-      el.addEventListener('pointerenter', show);
-      el.addEventListener('pointerleave', hide);
-    });
-    typedEl.addEventListener('click', () => (pop.classList.contains('is-on') ? hide() : show()));   // tap on phones
-  }
-
-  /* ---------- 2. 3D swivel avatar ---------- */
-  const avatar = document.getElementById('avatar');
-  const card = avatar.querySelector('.avatar__card');
-  // coin flip: one full spin around the vertical axis each time the pointer enters (or on tap)
-  let spins = 0, spinning = false;
-  function flip() {
-    if (spinning) return;
-    spinning = true; spins += 1;
-    card.style.setProperty('--ry', `${spins * 360}deg`);
-    setTimeout(() => { spinning = false; }, 2000);
-  }
-  avatar.addEventListener('pointerenter', flip);
-  avatar.addEventListener('click', flip);
-  // as the page comes in: one full spin forward, then one full spin back the other way
-  if (!reduceMotion) {
-    setTimeout(() => { spinning = true; card.style.setProperty('--ry', '360deg'); }, 1000);
-    setTimeout(() => { card.style.setProperty('--ry', '0deg'); }, 3000);
-    setTimeout(() => { spinning = false; spins = 0; }, 5000);
-  }
-
-  /* ---------- 3. Ruler nav ("clicker") ---------- */
-  const ruler = document.querySelector('.ruler');
-  const indicator = ruler.querySelector('.ruler__indicator');
-  const items = [...ruler.querySelectorAll('.ruler__item')];
-  const isHorizontal = () => window.matchMedia('(max-width: 1100px)').matches;
-  let current = items[0];
-
-  function placeIndicator(item) {
-    const tick = item.querySelector('.ruler__tick');
-    const listBox = ruler.querySelector('.ruler__list').getBoundingClientRect();
-    const t = tick.getBoundingClientRect();
-    if (isHorizontal()) {
-      indicator.style.setProperty('--x', `${t.left - ruler.getBoundingClientRect().left + ruler.scrollLeft}px`);
-    } else {
-      indicator.style.setProperty('--y', `${t.top - listBox.top + t.height / 2 - 0.75}px`);
-    }
-  }
-  function flickBetween(from, to) {
-    // every minor tick the indicator passes "clicks"
-    const all = [...ruler.querySelectorAll('.ruler__list > li')];
-    const a = all.indexOf(from.parentElement), b = all.indexOf(to.parentElement);
-    const [lo, hi] = a < b ? [a, b] : [b, a];
-    let ticks = [];
-    for (let k = lo + 1; k < hi; k++) {
-      if (all[k].classList.contains('ruler__minor')) ticks.push(...all[k].children);
-    }
-    if (a > b) ticks.reverse();
-    ticks.forEach((el, n) => {
-      setTimeout(() => {
-        el.classList.remove('flick'); void el.offsetWidth; el.classList.add('flick');
-      }, n * 38);
+  /* ---------- Intro ---------- */
+  const title = $('.shot__title');
+  if (!still) {
+    const words = title.textContent.trim().split(/\s+/);
+    title.innerHTML = '';
+    words.forEach((w, i) => {
+      const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w;
+      title.append(s, i < words.length - 1 ? ' ' : '');
     });
   }
-  function setActive(item, animate = true) {
-    if (item === current && animate) return;
-    if (animate) flickBetween(current, item);
-    items.forEach((i) => { i.classList.toggle('is-active', i === item); i.removeAttribute('aria-current'); });
-    item.setAttribute('aria-current', 'page');
-    current = item;
-    requestAnimationFrame(() => placeIndicator(item));
+  const avatar = $('#avatar'), coin = $('.avatar__card', avatar);
+  let turns = 0, busy = false;
+  const flip = () => { if (busy || still) return; busy = true; coin.style.setProperty('--ry', `${++turns * 360}deg`); setTimeout(() => { busy = false; }, 2000); };
+  avatar.addEventListener('pointerenter', flip); avatar.addEventListener('click', flip);
+  setTimeout(flip, 900);
+
+  /* ---------- Scenes ---------- */
+  const shot = $('#shot'), stage = $('.shot__stage'), intro = $('.shot__intro'), tile = $('.shot__tile'), bg = $('.shot__bg'), dash = $('.shot__dash'), dashImg = $('img', dash), cap = $('.shot__cap');
+  const tiles = $$('.tile'), fly = $('#fly'), flyStage = $('.fly__stage'), head = $('.fly__title'), quest = $('#quest');
+  const flowers = $$('.fly__f').map((el, i) => ({ el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, spin: (i % 2 ? 1 : -1) * (24 + (i * 17) % 40), blur: -1 }));
+  let V = {}, cur = { shot: 0, fly: 0 };
+
+  function measure() {
+    const vw = document.documentElement.clientWidth, vh = stage.clientHeight, small = vw <= 860;
+    const edge = parseFloat(getComputedStyle(shot).getPropertyValue('--e')) || Math.min(48, Math.max(16, vw * .034));
+    const radius = Math.min(36, Math.max(22, vw * .026));
+    const phone = vw <= 560, ar = phone ? .8 : 1.58;   // phones get a tall, zoomed-in crop so the numbers stay readable
+    const dw = phone ? Math.min(vw * .86, vh * .52) : small ? vw * .9 : Math.min(vw * .8, (vh - 150) * 1.58);
+    stage.style.setProperty('--dw', `${dw}px`);
+    const dh = dw / ar;
+    const introEnd = intro.offsetTop + intro.offsetHeight;
+    const dockTop = small ? 72 : 80, dockBottom = cap.offsetHeight + 22 + 20;
+    V = { vw, vh, small, edge, radius, dw, dh, peek: Math.min(vh * .86, Math.max(introEnd + (small ? 28 : 44), vh * (small ? .5 : .6))), dockTop, dockBottom,
+      pan: Math.max(0, dashImg.offsetHeight - dh), headH: head.offsetHeight, k: small ? Math.max(.5, vw / 900) : Math.min(1.35, vw / 1440) };
   }
-  items.forEach((item) => {
-    item.addEventListener('click', (e) => {
-      const key = item.dataset.nav;
-      if (key === 'home') {
-        e.preventDefault(); setActive(item); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      } else if (key === 'contact') {
-        e.preventDefault(); setActive(item); spyLock = Date.now() + 2500;   // don't let scroll-spy flip it back mid-glide
-        document.getElementById('contact-footer').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'end' });
-      } else if (key === 'work') {
-        e.preventDefault(); setActive(item);
-        document.getElementById('work').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      } else if (item.hasAttribute('data-soon')) {
-        e.preventDefault(); setActive(item);
-        setTimeout(() => setActive(items[spyIndex()]), 900);
-      }
+
+  function drawShot(p) {
+    const { vw, vh, edge, radius, dw, dh } = V;
+    const open = ease(span(p, 0, .34)), pan = soft(span(p, .36, .72)), dock = ease(span(p, .74, .96));
+    // the window onto the scene: a tile peeking from below → the whole screen → the first project tile
+    const t = mix(mix(V.peek, 0, open), V.dockTop, dock), x = mix(mix(edge, 0, open), edge, dock), b = mix(0, V.dockBottom, dock);
+    const r = mix(mix(radius, 0, open), radius, dock);
+    tile.style.clipPath = open === 1 && dock === 0 ? 'none' : `inset(${t.toFixed(1)}px ${x.toFixed(1)}px ${b.toFixed(1)}px round ${r.toFixed(1)}px ${r.toFixed(1)}px ${mix(0, radius, dock).toFixed(1)}px ${mix(0, radius, dock).toFixed(1)}px)`;
+    bg.style.transform = `translate3d(0,${mix(vh * .05, -vh * .03, span(p, 0, 1)).toFixed(1)}px,0) scale(${mix(1.22, 1.02, soft(span(p, 0, 1))).toFixed(4)})`;
+    // the dashboard: lying back in the field → standing up to face you → scrolling → settling
+    const y0 = V.peek + (V.small ? 28 : 46) - (vh - dh) / 2, dockH = vh - V.dockTop - V.dockBottom;
+    const s = mix(mix(.9, 1, open), Math.min(.94, (dockH - (V.small ? 60 : 90)) / dh, (vw - edge * 2) * .9 / dw), dock);
+    const y = mix(mix(y0, V.small ? 0 : 18, open), V.dockTop + dockH / 2 - vh / 2, dock);
+    dash.style.transform = `translate(-50%,-50%) perspective(1500px) translate3d(0,${y.toFixed(1)}px,0) rotateX(${mix(30, 0, open).toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    dashImg.style.transform = `translate3d(0,${(-V.pan * (pan - dock * pan)).toFixed(1)}px,0)`;
+    const gone = span(p, .02, .2);
+    intro.style.opacity = (1 - gone).toFixed(3);
+    intro.style.transform = `translate3d(0,${(-vh * .3 * span(p, 0, .3)).toFixed(1)}px,0) scale(${mix(1, .95, gone).toFixed(4)})`;
+    intro.style.visibility = gone === 1 ? 'hidden' : '';
+    const c = soft(span(p, .88, .97)); cap.style.opacity = c.toFixed(3); cap.style.transform = `translate3d(0,${mix(18, 0, c).toFixed(1)}px,0)`;
+  }
+
+  function drawFly(p, left) {
+    const { vh, k } = V, travel = p * 4300;
+    flowers.forEach((f) => {
+      const z = f.z + travel - 700, on = z < 760 && z > -3200;
+      const o = on ? Math.min(span(z, -2600, -1500), 1 - span(z, 420, 740)) : 0;
+      f.el.style.opacity = o.toFixed(2);
+      if (!o) return;
+      f.el.style.zIndex = z > 60 ? 2 : 0;
+      f.el.style.transform = `translate3d(calc(-50% + ${(f.x * k).toFixed(1)}px),calc(-50% + ${(f.y * k).toFixed(1)}px),${z.toFixed(1)}px) rotate(${(f.spin * p * 3).toFixed(1)}deg)`;
+      const blur = z > 160 ? Math.min(6, Math.round((z - 160) / 100)) : 0;
+      if (blur !== f.blur) { f.blur = blur; f.el.style.filter = blur ? `blur(${blur}px)` : 'none'; }
     });
-  });
-  // keep indicator aligned once fonts load / on resize
-  const realign = () => placeIndicator(current);
-  window.addEventListener('resize', realign);
-  if (document.fonts) document.fonts.ready.then(realign);
-  realign();
-
-  // Scroll spy: "home" at the top, then "work" from the projects all the way down (no flip back, no auto "contact")
-  let spyLock = 0;
-  const workSec = document.getElementById('work');
-  function spyIndex() {
-    const r = workSec.getBoundingClientRect();
-    return r.top < window.innerHeight * 0.45 ? items.findIndex((i) => i.dataset.nav === 'work') : 0;
+    // the title flies in, holds, then becomes the heading above the clip as it arrives
+    const land = soft(1 - clamp((left - 40) / (vh * .62)));
+    const small = V.small ? .52 : .4, y = mix(0, 212 - 40 - V.headH * small / 2 - vh / 2, land);
+    const inn = soft(span(p, 0, .3));
+    head.style.opacity = soft(span(p, 0, .16)).toFixed(3);
+    head.style.transform = `translate3d(0,calc(-50% + ${y.toFixed(1)}px),0) scale(${(mix(.62, 1, inn) * mix(1, small, land)).toFixed(4)})`;
+    head.style.zIndex = 1;
   }
 
-  /* ---------- 4. Side nav: drops down to sit above the footer once the last section scrolls away ---------- */
-  const lastSec = document.getElementById('side-quests');
-  function updateNav() {
-    const vh = window.innerHeight;
-    const r = lastSec.getBoundingClientRect();
-    // rest just above where the footer will sit once you reach the bottom (measured, so it never overlaps)
-    const foot = document.getElementById('contact-footer');
-    const maxY = document.documentElement.scrollHeight - vh;
-    const footTop = foot ? foot.getBoundingClientRect().top - (maxY - window.scrollY) : vh - 120;
-    const room = footTop - 40 - (ruler.offsetTop + ruler.offsetHeight);
-    ruler.style.setProperty('--navdrop', `${Math.max(0, room)}px`);
-    // too short a window to fit it above the footer: tuck the nav away as the footer arrives
-    const footNow = foot ? foot.getBoundingClientRect().top : vh;
-    document.body.classList.toggle('nav-tuck', room < 0 && footNow < ruler.offsetTop + ruler.offsetHeight + 24);
-    document.body.classList.toggle('nav-down', r.bottom < vh - 2);
-  }
-
-  // sparkle next to "Shipped projects" turns as you scroll
-  const spinners = document.querySelectorAll('.spin-on-scroll');
-  function spin() { if (!reduceMotion) spinners.forEach((el) => el.style.setProperty('--spin', `${(window.scrollY * 0.35) % 360}deg`)); }
-  window.addEventListener('scroll', () => requestAnimationFrame(spin), { passive: true });
-  spin();
-
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateNav();
-      const idx = spyIndex();
-      if (items[idx] !== current && !current.hasAttribute('data-soon') && Date.now() > spyLock) setActive(items[idx]);
-      ticking = false;
+  function drawFlow() {
+    tiles.forEach((el) => {
+      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > V.vh + 200) return;
+      const q = clamp((V.vh - r.top) / (V.vh + r.height));
+      el.style.setProperty('--py', `${mix(-34, 34, q).toFixed(1)}px`);
+      el.style.setProperty('--uy', `${mix(90, 0, soft(span(q, .08, .5))).toFixed(1)}px`);
     });
-  }, { passive: true });
-  window.addEventListener('resize', updateNav);
-  window.addEventListener('load', updateNav);
-  updateNav();
+    const qt = quest.getBoundingClientRect().top;
+    quest.style.setProperty('--qs', mix(.84, 1, soft(clamp((V.vh - qt) / (V.vh * .62)))).toFixed(4));
+  }
 
-  /* ---------- 5. Focus zoom: the section you're reading is full size, neighbours ease back ---------- */
-  const focusEls = [
-    document.querySelector('.hero'),
-    document.getElementById('work'),
-    lastSec,
-  ].filter(Boolean);
-  focusEls.forEach((el) => el.classList.add('focusable'));
-  function updateFocus() {
-    if (reduceMotion) return;
-    const vh = window.innerHeight;
-    const center = vh / 2;
-    const maxShrink = window.innerWidth < 760 ? 0.06 : 0.1;   // how far out-of-focus sections zoom back
-    focusEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      // 0 when the section covers the middle of the screen, grows as it moves away
-      const d = r.top > center ? r.top - center : r.bottom < center ? center - r.bottom : 0;
-      const t = Math.min(1, d / (vh * 0.45));
-      const e = t * t * (3 - 2 * t);   // smoothstep
-      el.style.setProperty('--fz', (1 - maxShrink * e).toFixed(4));
-      el.style.setProperty('--fo', (1 - 0.35 * e).toFixed(3));
-      // hero + work shrink toward the shared left edge
-      el.style.transformOrigin = `0% ${r.top > center ? '0%' : r.bottom < center ? '100%' : '50%'}`;
+  /* smoothing: the scenes ease towards the scroll position; the page itself scrolls natively */
+  let raf = 0, last = 0;
+  function frame(now) {
+    const dt = Math.min(50, now - last || 16); last = now;
+    const f = 1 - Math.exp(-dt / 85), y = window.scrollY, vh = V.vh;
+    const a = clamp((y - shot.offsetTop) / (shot.offsetHeight - vh));
+    const flyTop = fly.getBoundingClientRect().top, trip = fly.offsetHeight - vh;
+    const b = clamp((-flyTop + vh * .55) / (trip + vh * .55));
+    let busyNow = false;
+    [['shot', a], ['fly', b]].forEach(([n, to]) => { const d = to - cur[n]; if (Math.abs(d) > .0002) { cur[n] += d * f; busyNow = true; } else cur[n] = to; });
+    if (y < shot.offsetTop + shot.offsetHeight) drawShot(cur.shot);
+    if (flyTop < vh * 1.2 && flyTop + fly.offsetHeight > -100) drawFly(cur.fly, trip * (1 - clamp(cur.fly * (trip + vh * .55) / trip - vh * .55 / trip)));
+    drawFlow();
+    raf = busyNow ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  if (!still) {
+    measure();
+    cur.shot = clamp((window.scrollY - shot.offsetTop) / (shot.offsetHeight - V.vh));
+    drawShot(cur.shot); wake();
+    window.addEventListener('scroll', wake, { passive: true });
+    const again = () => { measure(); drawShot(cur.shot); wake(); };
+    window.addEventListener('resize', again); window.addEventListener('load', again);
+    if (document.fonts) document.fonts.ready.then(again);
+
+    // project screens lean towards the cursor
+    tiles.forEach((el) => {
+      const ui = $('.tile__ui', el);
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = el.getBoundingClientRect();
+        ui.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - .5) * 9).toFixed(2)}deg`); ui.style.setProperty('--rx', `${((.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2)}deg`);
+      });
+      el.addEventListener('pointerleave', () => { ui.style.setProperty('--ry', '0deg'); ui.style.setProperty('--rx', '0deg'); });
     });
   }
-  window.addEventListener('scroll', () => requestAnimationFrame(updateFocus), { passive: true });
-  window.addEventListener('resize', updateFocus);
-  updateFocus();
+
+  /* ---------- Top bar: jumps land on the finished moment of each scene ---------- */
+  const abs = (el) => el.getBoundingClientRect().top + window.scrollY;
+  const stops = {
+    top: () => 0,
+    work: () => (still ? abs(tile) - 80 : shot.offsetTop + (shot.offsetHeight - V.vh) * .97),
+    'side-quests': () => (still ? abs($('#side-quests')) : abs(fly) + (fly.offsetHeight - V.vh) * .42),
+  };
+  const links = $$('.bar a[data-nav]');
+  links.forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: stops[l.dataset.nav](), behavior: still ? 'auto' : 'smooth' }); history.replaceState(null, '', l.dataset.nav === 'top' ? location.pathname : `#${l.dataset.nav}`); }));
+  $('.bar__cta').addEventListener('click', (e) => { e.preventDefault(); $('#contact').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); });
+  const spy = () => {
+    const y = window.scrollY + window.innerHeight * .5;
+    const now = y > abs($('#side-quests')) ? 'side-quests' : window.scrollY > (still ? abs(tile) - 300 : (shot.offsetHeight - window.innerHeight) * .2) ? 'work' : 'top';
+    links.forEach((l) => (l.dataset.nav === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+  };
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('load', () => { const h = location.hash.slice(1); if (stops[h]) window.scrollTo(0, stops[h]()); spy(); });
 
   /* ---------- Side quests: clips loop like GIFs while on screen; click one for the big version + details ---------- */
-  const clips = [...document.querySelectorAll('.quest__clip')];
-  const onScreen = new Set();
-  const playClips = () => clips.forEach((v) => {
-    const go = !reduceMotion && onScreen.has(v) && !document.querySelector('.qpop[open]');
-    if (go) v.play().catch(() => {}); else v.pause();
-  });
+  const clips = $$('.quest__clip'), onScreen = new Set();
+  const playClips = () => clips.forEach((v) => { if (!still && onScreen.has(v) && !$('.qpop[open]')) v.play().catch(() => {}); else v.pause(); });
   if ('IntersectionObserver' in window) {
-    const clipIO = new IntersectionObserver((entries) => {
-      entries.forEach((en) => (en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target)));
-      playClips();
-    }, { threshold: 0.25 });
-    clips.forEach((v) => clipIO.observe(v));
+    const io = new IntersectionObserver((es) => { es.forEach((en) => (en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target))); playClips(); }, { threshold: .25 });
+    clips.forEach((v) => io.observe(v));
   }
-  document.querySelectorAll('.quest__open').forEach((btn) => {
-    const pop = document.getElementById(btn.dataset.quest);
-    const big = pop.querySelector('.qpop__clip');
+  $$('.quest__open').forEach((btn) => {
+    const pop = document.getElementById(btn.dataset.quest), big = $('.qpop__clip', pop);
     btn.addEventListener('click', () => {
-      pop.showModal();
-      document.documentElement.classList.add('has-qpop');
-      playClips();
-      big.currentTime = 0;
-      if (reduceMotion) big.controls = true; else big.play().catch(() => {});
+      pop.showModal(); document.documentElement.classList.add('has-qpop'); playClips();
+      big.currentTime = 0; if (still) big.controls = true; else big.play().catch(() => {});
     });
-    pop.querySelector('.qpop__close').addEventListener('click', () => pop.close());
-    pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });   // click outside
-    pop.addEventListener('close', () => {   // also fires for Esc
-      big.pause();
-      document.documentElement.classList.remove('has-qpop');
-      playClips();
-    });
+    $('.qpop__close', pop).addEventListener('click', () => pop.close());
+    pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
+    pop.addEventListener('close', () => { big.pause(); document.documentElement.classList.remove('has-qpop'); playClips(); });
   });
 
-  /* ---------- 6. "View project" cursor label ---------- */
-  const vl = document.getElementById('viewLabel');
-  if (window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card').forEach((c) => {
-      c.addEventListener('pointerenter', () => vl.classList.add('is-on'));
+  /* ---------- "View project" label follows the cursor over a project ---------- */
+  const vl = $('#viewLabel');
+  if (!still && window.matchMedia('(hover: hover)').matches) {
+    $$('[data-view]').forEach((c) => {
+      c.addEventListener('pointermove', (e) => { vl.classList.add('is-on'); vl.style.setProperty('--vx', `${e.clientX}px`); vl.style.setProperty('--vy', `${e.clientY}px`); });
       c.addEventListener('pointerleave', () => vl.classList.remove('is-on'));
-      c.addEventListener('pointermove', (e) => {
-        vl.style.setProperty('--vx', `${e.clientX}px`);
-        vl.style.setProperty('--vy', `${e.clientY}px`);
-      });
     });
     window.addEventListener('scroll', () => vl.classList.remove('is-on'), { passive: true });
-  }
-
-  /* ---------- 8. "Coming soon" for pages not built yet ---------- */
-  const toast = document.getElementById('toast');
-  let tt;
-  document.querySelectorAll('[data-soon]').forEach((el) => {
-    if (el.classList.contains('ruler__item')) return; // handled above
-    el.addEventListener('click', (e) => { e.preventDefault(); showToast('Coming soon ✦'); });
-  });
-  ruler.querySelectorAll('.ruler__item[data-soon]').forEach((el) => el.addEventListener('click', () => showToast(`${el.dataset.nav} page — coming soon ✦`)));
-  function showToast(msg) {
-    toast.textContent = msg; toast.classList.add('is-on');
-    clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 1600);
-  }
-})();
-
-/* OptionsPlay featured card: start the hover animation only after the cursor rests briefly
-   (no flicker when scrolling past), and play it once on scroll for touch screens */
-(function () {
-  var card = document.querySelector('.card--op');
-  if (!card) return;
-  var t;
-  card.addEventListener('pointerenter', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    clearTimeout(t); t = setTimeout(function () { card.classList.add('is-on'); }, 100);
-  });
-  card.addEventListener('pointerleave', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    clearTimeout(t); card.classList.remove('is-on');
-  });
-  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { card.classList.add('is-on'); }, 250); }
-    }, { threshold: 0.6 });
-    io.observe(card.querySelector('.card__media'));
   }
 })();

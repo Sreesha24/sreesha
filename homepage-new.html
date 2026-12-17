@@ -13,125 +13,114 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/homepage-new.css">
   <link rel="stylesheet" href="css/homepage-new-motion.css">
-  <script>document.documentElement.classList.add('js', 'intro');</script>
+  <script>document.documentElement.classList.add('js', 'intro'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="stylesheet" href="css/transitions.css">
+<link rel="stylesheet" href="css/homepage-new-scenes.css">
 </head>
 <body>
-  <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
-  <!-- Side "ruler" navigation -->
-  <nav class="ruler" aria-label="Primary">
-    <span class="ruler__indicator" aria-hidden="true"></span>
-    <ol class="ruler__list">
-      <li><a class="ruler__item is-active" href="#top" data-nav="home" aria-current="page"><span class="ruler__tick"></span><span class="ruler__label">home</span></a></li>
-      <li class="ruler__minor" aria-hidden="true"><i></i><i></i></li>
-      <li><a class="ruler__item" href="#work" data-nav="work"><span class="ruler__tick"></span><span class="ruler__label">work</span></a></li>
-      <li class="ruler__minor" aria-hidden="true"><i></i><i></i></li>
-      <li><a class="ruler__item" href="about.html" data-nav="about"><span class="ruler__tick"></span><span class="ruler__label">about</span></a></li>
-      <li class="ruler__minor" aria-hidden="true"><i></i><i></i></li>
-      <li><a class="ruler__item" href="playground.html" data-nav="playground"><span class="ruler__tick"></span><span class="ruler__label">playground</span></a></li>
-      <li class="ruler__minor" aria-hidden="true"><i></i><i></i></li>
-      <li><a class="ruler__item" href="#contact-footer" data-nav="contact"><span class="ruler__tick"></span><span class="ruler__label">contact</span></a></li>
-    </ol>
-  </nav>
-
-  <header class="toplinks">
-    <a class="lk" href="https://drive.google.com/file/d/1b1VnWoGGykMFzYRLNkzvDyww56HtdHeI/view?usp=sharing" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">resume</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
-    <a class="lk" href="https://www.linkedin.com/in/sreesha-suresh/" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">linkedin</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
-    <button type="button" class="lk lk--copy" data-copy="sreesha24@gmail.com" aria-label="Copy email address sreesha24@gmail.com"><span class="lk__b">[</span><span class="lk__t">email</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span><span class="lk__toast" aria-hidden="true">copied</span></button>
-    <a class="lk" href="https://x.com/sreesha24" target="_blank" rel="noopener"><span class="lk__b">[</span><span class="lk__t">X</span><span class="lk__a" aria-hidden="true"></span><span class="lk__b">]</span></a>
+  <header class="bar">
+    <nav class="bar__pill" aria-label="Primary">
+      <a href="#top" data-nav="top" aria-current="true">Home</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#side-quests" data-nav="side-quests">Side quests</a>
+      <a href="about.html">About</a>
+      <a href="playground.html">Playground</a>
+    </nav>
+    <div class="bar__pill bar__pill--right">
+      <a href="https://drive.google.com/file/d/1b1VnWoGGykMFzYRLNkzvDyww56HtdHeI/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/sreesha-suresh/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="bar__cta" href="#contact">Contact</a>
+    </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero wrap">
-      <div class="hero__intro">
-        <div class="hero__name">
-          <div class="avatar" id="avatar">
-            <div class="avatar__card"><div class="avatar__idle"><img src="assets/img/me.webp" alt="" width="73" height="72"></div><span class="avatar__glare"></span></div>
+    <!-- OPENING SHOT: intro → SiteManager fills the screen → settles into the first project tile -->
+    <section class="shot" id="shot" aria-label="Introduction and featured project">
+      <div class="shot__stage">
+        <div class="shot__intro">
+          <div class="shot__name">
+            <div class="avatar" id="avatar"><div class="avatar__card"><div class="avatar__idle"><img src="assets/img/me.webp" alt="" width="73" height="72"></div></div></div>
+            <p class="shot__me">Sreesha Suresh <span>· Product Designer</span></p>
           </div>
-          <h1 class="hero__title"><span class="sr-only">Sreesha Suresh · Product Designer</span><span class="hero__typed" aria-hidden="true"><span class="hero__me" id="typedName"></span><span id="typedRole"></span></span><span class="caret" aria-hidden="true"></span></h1>
-          <span class="tw-pop" aria-hidden="true"></span>
+          <h1 class="shot__title">I design B2B complex products, fintech &amp; design systems with a high bar for visual craft.</h1>
+          <p class="shot__sub">Currently designing <strong>AI-native products</strong> and <strong>enterprise tools at HydroPoint</strong> for 40K+ users across <strong>Target</strong>, <strong>Walmart</strong> and <strong>Lowe’s</strong></p>
+          <p class="shot__meta">4+ years of experience · 5 global design awards · Founder of <a href="https://www.linkedin.com/company/designers-table/" target="_blank" rel="noopener">The Designers Table</a></p>
         </div>
 
-        <div class="hero__copy">
-          <p>I design B2B complex products, fintech &amp; design systems with a high bar for visual craft.</p>
-          <p>Currently designing <strong>AI-native products</strong> and <strong>enterprise tools at HydroPoint</strong> for 40K+ users</p>
-          <p>across
-            <span class="brand"><svg class="brand__target" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.9" fill="none" stroke="#141312" stroke-width="2.2"/><circle cx="6" cy="6" r="1.7" fill="#141312"/></svg><strong>Target</strong></span>
-            <span class="brand"><img src="assets/img/logo-walmart.webp" alt="" width="13" height="15"><strong>Walmart</strong></span>
-            <span class="brand"><svg class="brand__lowes" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 11V5.2L7 1l6 4.2V11z" fill="#141312"/><path d="M4 11V6.6h6V11" fill="none" stroke="#fff" stroke-width="1.2"/></svg><strong>Lowe’s</strong></span></p>
-        </div>
-      </div>
+        <a class="shot__tile" id="work" href="sitemanager" data-view aria-labelledby="sm-title">
+          <img class="shot__bg" src="assets/img/home/fields.webp" alt="" fetchpriority="high">
+          <span class="shot__dash"><img src="assets/img/home/sitemanager-dash.webp" alt="SiteManager Analytics dashboard: sites, findings, survey activity and landscape health"></span>
+        </a>
 
-      <div class="hero__creds">
-        <p class="hero__meta">4+ years of experience · 5 global design awards · Founder of <a class="hero__meta-link" href="https://www.linkedin.com/company/designers-table/" target="_blank" rel="noopener">The Designers Table</a></p>
-        <ul class="hero__logos" aria-label="Companies I’ve designed for">
-          <li><img src="assets/img/logo-hungama.webp" alt="Hungama" width="105" height="26"></li>
-          <li><img src="assets/img/logo-abinbev.webp" alt="AB InBev" width="101" height="20"></li>
-          <li><img src="assets/img/logo-budweiser.webp" alt="Budweiser" width="84" height="26"></li>
-          <li><img src="assets/img/logo-schwab.webp" alt="Charles Schwab" width="49" height="34"></li>
-          <li><img src="assets/img/logo-optionsplay.webp" alt="OptionsPlay" width="72" height="44"></li>
-          <li><img src="assets/img/logo-iu.webp" alt="Indiana University" width="56" height="40"></li>
-        </ul>
+        <div class="shot__cap tile__cap">
+          <img class="tile__logo" src="assets/img/logo-hydropoint.webp" alt="HydroPoint" width="202" height="56">
+          <h2 class="tile__title" id="sm-title"><span class="sr-only">SiteManager analytics: </span>Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h2>
+          <ul class="tile__pills" aria-label="Project type"><li>B2B SaaS</li><li>0–1 analytics</li><li>Enterprise UX</li><li>Data visualization</li></ul>
+        </div>
       </div>
     </section>
 
-    <!-- SHIPPED PROJECTS -->
-    <section class="work wrap" id="work" aria-labelledby="work-title">
-      <h2 class="sr-only" id="work-title">Shipped projects</h2>
-
-      <a class="card card--wide" href="sitemanager">
-        <div class="card__media">
-          <img class="card__bg" src="assets/img/proj-sitemanager-bg.webp" alt="" loading="lazy">
-          <img class="card__ui card__ui--sm" src="assets/img/proj-sitemanager-ui.webp" alt="SiteManager Analytics dashboard" loading="lazy" width="1400" height="917">
+    <!-- MORE WORK -->
+    <section class="tiles" aria-label="More projects">
+      <a class="tile" href="https://www.figma.com/deck/oy5qDLYnn8WSx7rnVR1TFn/SD_RGM?node-id=166-22" target="_blank" rel="noopener" data-view>
+        <div class="tile__media">
+          <img class="tile__bg" src="assets/img/proj-rgm-bg.webp" alt="" loading="lazy">
+          <img class="tile__ui" src="assets/img/proj-rgm-ui.webp" alt="Revenue Growth Management market share planner" loading="lazy" width="1026" height="732">
         </div>
-        <div class="card__body card__body--feature">
-          <img class="card__brand" src="assets/img/logo-hydropoint.webp" alt="HydroPoint" width="202" height="56">
-          <h3 class="card__headline"><span class="sr-only">SiteManager analytics: </span>Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h3>
-          <ul class="card__pills" aria-label="Project type">
-            <li>B2B SaaS</li><li>0–1 analytics</li><li>Enterprise UX</li><li>Data visualization</li>
-          </ul>
+        <div class="tile__cap">
+          <img class="tile__logo tile__logo--ab" src="assets/img/logo-abinbev-sm.webp" alt="AB InBev" width="224" height="45">
+          <h3 class="tile__title"><span class="sr-only">Revenue growth management platform: </span>Making complex pricing decisions easier across 500+ brands and large-scale enterprise operations</h3>
+          <div class="tile__foot"><ul class="tile__pills" aria-label="Project type"><li>B2B SaaS</li><li>Enterprise platform</li></ul><span class="tile__note">Opens in a PPT<span class="sr-only"> (new tab)</span></span></div>
         </div>
       </a>
-
-      <div class="cards-2">
-        <a class="card" href="https://www.figma.com/deck/oy5qDLYnn8WSx7rnVR1TFn/SD_RGM?node-id=166-22" target="_blank" rel="noopener">
-          <div class="card__media">
-            <img class="card__bg" src="assets/img/proj-rgm-bg.webp" alt="" loading="lazy">
-            <img class="card__ui card__ui--rgm" src="assets/img/proj-rgm-ui.webp" alt="Revenue Growth Management market share planner" loading="lazy" width="1026" height="732">
-          </div>
-          <div class="card__body card__body--feature">
-            <img class="card__brand card__brand--ab" src="assets/img/logo-abinbev-sm.webp" alt="AB InBev" width="224" height="45">
-            <h3 class="card__headline"><span class="sr-only">Revenue growth management platform: </span>Making complex pricing decisions easier across 500+ brands and large-scale enterprise operations</h3>
-            <div class="card__foot"><ul class="card__pills" aria-label="Project type"><li>B2B SaaS</li><li>Enterprise platform</li></ul><span class="card__note">Opens in a PPT<span class="sr-only"> (new tab)</span></span></div>
-          </div>
-        </a>
-        <a class="card" href="https://sreeshasuresh.framer.website/immersevr">
-          <div class="card__media">
-            <img class="card__bg" src="assets/img/proj-options-bg.webp" alt="" loading="lazy">
-            <img class="card__ui card__ui--vr" src="assets/img/proj-immersevr-ui.webp" alt="ImmerseVR lesson builder in a VR headset" loading="lazy" width="1046" height="638">
-          </div>
-          <div class="card__body card__body--feature">
-            <img class="card__brand card__brand--iu" src="assets/img/logo-iu-sm.webp" alt="Indiana University" width="58" height="64">
-            <h3 class="card__headline"><span class="sr-only">ImmerseVR: </span>Designed an end-to-end no-code VR platform for lesson building. Won 4 global awards</h3>
-            <ul class="card__pills" aria-label="Project type"><li>B2B2C</li><li>Virtual reality</li></ul>
-          </div>
-        </a>
-      </div>
+      <a class="tile" href="https://sreeshasuresh.framer.website/immersevr" data-view>
+        <div class="tile__media">
+          <img class="tile__bg" src="assets/img/proj-options-bg.webp" alt="" loading="lazy">
+          <img class="tile__ui tile__ui--vr" src="assets/img/proj-immersevr-ui.webp" alt="ImmerseVR lesson builder in a VR headset" loading="lazy" width="1046" height="638">
+        </div>
+        <div class="tile__cap">
+          <img class="tile__logo tile__logo--iu" src="assets/img/logo-iu-sm.webp" alt="Indiana University" width="58" height="64">
+          <h3 class="tile__title"><span class="sr-only">ImmerseVR: </span>Designed an end-to-end no-code VR platform for lesson building. Won 4 global awards</h3>
+          <ul class="tile__pills" aria-label="Project type"><li>B2B2C</li><li>Virtual reality</li></ul>
+        </div>
+      </a>
     </section>
 
-    <!-- DESIGN SIDE QUESTS -->
-    <section class="quests wrap" id="side-quests" aria-labelledby="quests-title">
-      <h2 class="section-title" id="quests-title">Design Side Quests</h2>
-      <div class="quests__grid">
-        <figure class="quest">
-          <button type="button" class="quest__open" data-quest="quest-attachments" aria-haspopup="dialog" aria-label="Open details: Re-imagining attach file interaction design">
-            <video class="quest__clip" src="assets/video/quest-attachments.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-hidden="true"></video>
-          </button>
-          <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
-        </figure>
+    <!-- DESIGN SIDE QUESTS: fly through the flowers, the title settles above the clip -->
+    <section class="quests" id="side-quests" aria-labelledby="quests-title">
+      <div class="fly" id="fly">
+        <div class="fly__stage">
+          <img class="fly__f" src="assets/img/home/flowers/gerbera-2.webp" alt="" width="170" data-x="-700" data-y="-330" data-z="-200">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-2.webp" alt="" width="160" data-x="660" data-y="-300" data-z="-480">
+          <img class="fly__f" src="assets/img/home/flowers/rose-3.webp" alt="" width="170" data-x="-820" data-y="190" data-z="-640">
+          <img class="fly__f" src="assets/img/home/flowers/calendula-4.webp" alt="" width="160" data-x="780" data-y="300" data-z="-300">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-3.webp" alt="" width="150" data-x="-420" data-y="440" data-z="-420">
+          <img class="fly__f" src="assets/img/home/flowers/rose-2.webp" alt="" width="160" data-x="400" data-y="430" data-z="-860">
+          <img class="fly__f" src="assets/img/home/flowers/calendula-2.webp" alt="" width="150" data-x="-240" data-y="-430" data-z="-980">
+          <img class="fly__f" src="assets/img/home/flowers/rose-4.webp" alt="" width="140" data-x="260" data-y="-440" data-z="-240">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-2.webp" alt="" width="170" data-x="-880" data-y="-90" data-z="-1300">
+          <img class="fly__f" src="assets/img/home/flowers/gerbera-3.webp" alt="" width="170" data-x="900" data-y="60" data-z="-1150">
+          <img class="fly__f" src="assets/img/home/flowers/rose-2.webp" alt="" width="160" data-x="-560" data-y="380" data-z="-1600">
+          <img class="fly__f" src="assets/img/home/flowers/calendula-3.webp" alt="" width="160" data-x="540" data-y="-420" data-z="-1700">
+          <img class="fly__f" src="assets/img/home/flowers/gerbera-3.webp" alt="" width="170" data-x="-620" data-y="-420" data-z="-2050">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-3.webp" alt="" width="160" data-x="700" data-y="400" data-z="-2150">
+          <img class="fly__f" src="assets/img/home/flowers/calendula-4.webp" alt="" width="160" data-x="-140" data-y="470" data-z="-2350">
+          <img class="fly__f" src="assets/img/home/flowers/rose-3.webp" alt="" width="160" data-x="140" data-y="-460" data-z="-2500">
+          <img class="fly__f" src="assets/img/home/flowers/calendula-2.webp" alt="" width="170" data-x="-900" data-y="260" data-z="-2650">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-2.webp" alt="" width="170" data-x="920" data-y="-230" data-z="-2750">
+          <img class="fly__f" src="assets/img/home/flowers/rose-4.webp" alt="" width="160" data-x="-340" data-y="-450" data-z="-2950">
+          <img class="fly__f" src="assets/img/home/flowers/gerbera-2.webp" alt="" width="160" data-x="360" data-y="460" data-z="-3050">
+          <img class="fly__f" src="assets/img/home/flowers/cosmos-3.webp" alt="" width="170" data-x="-840" data-y="-260" data-z="-3250">
+          <img class="fly__f" src="assets/img/home/flowers/rose-2.webp" alt="" width="170" data-x="840" data-y="170" data-z="-3350">
+          <h2 class="fly__title" id="quests-title">Design Side&nbsp;Quests</h2>
+        </div>
       </div>
+      <figure class="quest" id="quest">
+        <button type="button" class="quest__open" data-quest="quest-attachments" aria-haspopup="dialog" aria-label="Open details: Re-imagining attach file interaction design">
+          <video class="quest__clip" src="assets/video/quest-attachments-large.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1640" height="1202" aria-hidden="true"></video>
+        </button>
+        <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
+      </figure>
     </section>
 
     <!-- WORK WITH ME -->
