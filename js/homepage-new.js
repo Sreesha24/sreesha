@@ -198,6 +198,12 @@
   window.addEventListener('resize', updateFocus);
   updateFocus();
 
+  /* ---------- Side quests: clips loop like GIFs, only while they're on screen ---------- */
+  document.querySelectorAll('.quest__clip').forEach((v) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) { v.controls = true; return; }   // visitor chooses when to play
+    new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+  });
+
   /* ---------- 6. "View project" cursor label ---------- */
   const vl = document.getElementById('viewLabel');
   if (window.matchMedia('(hover: hover)').matches) {
