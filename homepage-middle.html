@@ -136,6 +136,21 @@
           </button>
           <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
         </figure>
+        <figure class="quest">
+          <button type="button" class="quest__open quest__open--book" data-quest="quest-artbook" aria-haspopup="dialog" aria-label="Open details: 3D artbook">
+            <span class="quest__stage">
+            <div class="book" data-pages="14" aria-hidden="true">
+              <div class="book__lift">
+                <span class="book__board"></span><span class="book__edge book__edge--l"></span><span class="book__edge book__edge--r"></span>
+                <span class="book__pg book__pg--l"></span><span class="book__pg book__pg--r"></span>
+                <span class="book__leaf"><span class="book__face book__face--f"></span><span class="book__face book__face--b"></span></span>
+                <span class="book__gutter"></span>
+              </div>
+            </div>
+            </span>
+          </button>
+          <figcaption class="quest__caption">3D artbook</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -170,6 +185,27 @@
         <p>Attached files tuck in behind the message box, like papers in a pocket.</p>
         <p>They turn from gray to color when they’re ready to send. Hover over one and it lifts up to show its name and a remove button.</p>
         <p>Hit send, and the file goes up with your message.</p>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+
+  <dialog class="qpop qpop--book" id="quest-artbook" aria-labelledby="qb-title">
+    <div class="qpop__grid">
+      <div class="qpop__clip qpop__stage" role="img" aria-label="An artbook turning its pages: a vegetation room, the main area, an alley, a laboratory, an engine room and a control room for a space station, with sketches, 3D layouts and the glowing Luminaflora plant">
+        <div class="book book--big" data-pages="14" aria-hidden="true">
+              <div class="book__lift">
+                <span class="book__board"></span><span class="book__edge book__edge--l"></span><span class="book__edge book__edge--r"></span>
+                <span class="book__pg book__pg--l"></span><span class="book__pg book__pg--r"></span>
+                <span class="book__leaf"><span class="book__face book__face--f"></span><span class="book__face book__face--b"></span></span>
+                <span class="book__gutter"></span>
+              </div>
+            </div>
+      </div>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qb-title">3D artbook</h2>
+        <p>A 34-page artbook of environments for a space station: the vegetation room, main area, Alley One, laboratory, engine room and control room.</p>
+        <p>Each room goes from rough layout sketches and 3D blockouts to final concept art, alongside Luminaflora, the glowing plant the station is built around.</p>
       </div>
     </div>
     <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>

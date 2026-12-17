@@ -664,3 +664,36 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
   .card--lead .card__headline { font-size: 20px; } .card--lead .card__brand { height: 28px; }
 }
 
+
+/* ---------- Side quest: the artbook, turning its pages on a table ---------- */
+.quest__stage { display: grid; place-items: center; aspect-ratio: 1640 / 1202; border-radius: 8px; border: 1px solid #e6e6e6; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 38%, #f6f4f0 0%, #ece8e1 62%, #e2ddd4 100%); transition: border-color .3s; }
+.quest__open:hover .quest__stage, .quest__open:focus-visible .quest__stage { border-color: var(--ink); }
+.book { --w: 88%; width: var(--w); aspect-ratio: 2 / 1; perspective: 1600px; }
+.book__lift { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(24deg) rotateZ(-2.5deg) translateY(-2%);
+  transition: transform .8s var(--out); }
+.quest__open:hover .book__lift { transform: rotateX(14deg) rotateZ(-1deg) translateY(-4%); }
+.book__board { position: absolute; inset: -2.6% -1.8% -3.4%; border-radius: 6px; background: #1d2a2c;
+  box-shadow: 0 2px 0 #121b1c, 0 26px 40px -12px rgba(40,30,18,.45), 0 60px 80px -30px rgba(40,30,18,.35); transform: translateZ(-6px); }
+.book__edge { position: absolute; top: .6%; bottom: -1.4%; width: 50%; transform: translateZ(-3px);
+  background: repeating-linear-gradient(180deg, #f7f3ea 0 1px, #d9d2c4 1px 2px); }
+.book__edge--l { left: -.9%; border-radius: 3px 0 0 3px; } .book__edge--r { right: -.9%; border-radius: 0 3px 3px 0; }
+.book__pg, .book__face { position: absolute; top: 0; height: 100%; width: 50%; background-color: #f7f3ea; background-size: 200% 100%; background-repeat: no-repeat; }
+.book__pg--l, .book__face--b { background-position: 0 0; } .book__pg--r, .book__face--f { background-position: 100% 0; }
+.book__pg--l { left: 0; border-radius: 3px 0 0 3px; } .book__pg--r { right: 0; border-radius: 0 3px 3px 0; }
+.book__pg--r::after, .book__pg--l::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--sh, 0); transition: opacity .1s; }
+.book__pg--r::after { background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.08) 60%, transparent); }
+.book__pg--l::after { background: linear-gradient(270deg, rgba(0,0,0,.45), rgba(0,0,0,.06) 60%, transparent); }
+.book__leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(var(--a, 0deg)); z-index: 2; }
+.book__face { left: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book__face--f { border-radius: 0 3px 3px 0; } .book__face--b { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+.book__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--lit, 0); }
+.book__face--f::after { background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,255,255,.08) 70%, rgba(0,0,0,.12)); }
+.book__face--b::after { background: linear-gradient(270deg, rgba(0,0,0,.42), rgba(255,255,255,.08) 70%, rgba(0,0,0,.12)); }
+.book__gutter { position: absolute; left: 50%; top: 0; width: 14%; height: 100%; transform: translate(-50%, 0) translateZ(1px); pointer-events: none; z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.08) 30%, rgba(0,0,0,.42) 48%, rgba(0,0,0,.5) 50%, rgba(0,0,0,.42) 52%, rgba(0,0,0,.08) 70%, transparent); mix-blend-mode: multiply; }
+.book__lift::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; border-radius: 3px; transform: translateZ(2px);
+  background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 35%, transparent 70%, rgba(0,0,0,.06)); }
+.qpop__stage { display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 38%, #f6f4f0 0%, #ece8e1 62%, #e2ddd4 100%); }
+.book--big { --w: 90%; }
+@media (prefers-reduced-motion: reduce) { .book__lift, .quest__open:hover .book__lift { transition: none; } }

@@ -214,18 +214,17 @@
   }
   document.querySelectorAll('.quest__open').forEach((btn) => {
     const pop = document.getElementById(btn.dataset.quest);
-    const big = pop.querySelector('.qpop__clip');
+    const big = pop.querySelector('video.qpop__clip');   // the artbook pop-up has no video
     btn.addEventListener('click', () => {
       pop.showModal();
       document.documentElement.classList.add('has-qpop');
       playClips();
-      big.currentTime = 0;
-      if (reduceMotion) big.controls = true; else big.play().catch(() => {});
+      if (big) { big.currentTime = 0; if (reduceMotion) big.controls = true; else big.play().catch(() => {}); }
     });
     pop.querySelector('.qpop__close').addEventListener('click', () => pop.close());
     pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });   // click outside
     pop.addEventListener('close', () => {   // also fires for Esc
-      big.pause();
+      if (big) big.pause();
       document.documentElement.classList.remove('has-qpop');
       playClips();
     });
@@ -288,6 +287,36 @@
     new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .4 }).observe(box);
     new ResizeObserver(size).observe(box); size();
   })();
+
+  /* ---------- Artbook: pages turn on their own while the book is on screen ---------- */
+  document.querySelectorAll('.book').forEach((book) => {
+    const N = +book.dataset.pages, src = (i) => `url(assets/img/home/artbook/${String((i + N) % N).padStart(2, '0')}.webp)`;
+    const q = (s) => book.querySelector(s), L = q('.book__pg--l'), R = q('.book__pg--r'), leaf = q('.book__leaf'), F = q('.book__face--f'), B = q('.book__face--b');
+    for (let i = 0; i < N; i++) new Image().src = src(i).slice(4, -1);
+    let at = 0, busy = false, seen = false, timer = 0;
+    const show = (i) => { L.style.backgroundImage = src(i); R.style.backgroundImage = src(i); F.style.backgroundImage = src(i); B.style.backgroundImage = src(i + 1); leaf.style.setProperty('--a', '0deg'); };
+    show(0);
+    const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const turn = () => {
+      if (busy) return; busy = true; R.style.backgroundImage = src(at + 1);   // the next spread waits under the turning page
+      const t0 = performance.now(), D = 1100;
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / D), e = ease(p), a = -180 * e;
+        leaf.style.setProperty('--a', `${a.toFixed(2)}deg`);
+        const lift = Math.sin(Math.PI * e);   // page curls up off the paper, then lies flat again
+        leaf.style.transform = `rotateY(${a}deg) translateZ(${(lift * 10).toFixed(1)}px) skewY(${(lift * (e < .5 ? -2.2 : 2.2)).toFixed(2)}deg)`;
+        F.style.setProperty('--lit', (e < .5 ? e * 1.6 : 0).toFixed(2)); B.style.setProperty('--lit', (e > .5 ? (1 - e) * 1.6 : 0).toFixed(2));
+        R.style.setProperty('--sh', (e < .5 ? lift * .8 : 0).toFixed(2)); L.style.setProperty('--sh', (e > .5 ? lift * .8 : 0).toFixed(2));
+        if (p < 1) return requestAnimationFrame(tick);
+        at = (at + 1) % N; L.style.backgroundImage = src(at); F.style.backgroundImage = src(at); B.style.backgroundImage = src(at + 1);
+        leaf.style.transform = ''; leaf.style.setProperty('--a', '0deg'); [F, B].forEach((x) => x.style.setProperty('--lit', 0)); [L, R].forEach((x) => x.style.setProperty('--sh', 0));
+        busy = false;
+      };
+      requestAnimationFrame(tick);
+    };
+    const run = () => { clearInterval(timer); if (seen && !reduceMotion) timer = setInterval(turn, 2200); };
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .3 }).observe(book);
+  });
 
   /* ---------- 6. "View project" cursor label ---------- */
   const vl = document.getElementById('viewLabel');
