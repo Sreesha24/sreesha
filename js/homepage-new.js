@@ -132,10 +132,11 @@
     return r.top < window.innerHeight * 0.45 ? items.findIndex((i) => i.dataset.nav === 'work') : 0;
   }
 
-  /* ---------- 4. Side nav: drops down to sit above the footer once the projects scroll away ---------- */
+  /* ---------- 4. Side nav: drops down to sit above the footer once the last section scrolls away ---------- */
+  const lastSec = document.getElementById('side-quests');
   function updateNav() {
     const vh = window.innerHeight;
-    const r = workSec.getBoundingClientRect();
+    const r = lastSec.getBoundingClientRect();
     // rest just above where the footer will sit once you reach the bottom (measured, so it never overlaps)
     const foot = document.getElementById('contact-footer');
     const maxY = document.documentElement.scrollHeight - vh;
@@ -173,6 +174,7 @@
   const focusEls = [
     document.querySelector('.hero'),
     document.getElementById('work'),
+    lastSec,
   ].filter(Boolean);
   focusEls.forEach((el) => el.classList.add('focusable'));
   function updateFocus() {

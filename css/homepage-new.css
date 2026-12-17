@@ -425,6 +425,10 @@ button.lk { background: none; border: 0; padding: 0; margin: 0; font: inherit; c
 .clients__logos img { max-width: none; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
 .clients__logos li:hover img { transform: translateY(-3px); }
 
+/* ---------- Design Side Quests ---------- */
+.quests { margin-top: 143px; scroll-margin-top: 60px; }
+@media (max-width: 860px) { .quests { margin-top: 96px; } }
+
 /* ---------- CTA ---------- */
 .cta { margin-top: 143px; display: flex; justify-content: center; }
 .cta__inner { position: relative; }
