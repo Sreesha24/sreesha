@@ -688,3 +688,33 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
   .kind { margin-top: 104px; } .notes { margin-top: 28px; }
   .notes { grid-template-columns: 1fr; }
 }
+
+/* ---------- "Design Side Quests": vines around the heading, flowers open on hover (js/garden-quests.js) ---------- */
+.quests__head { position: relative; display: inline-block; }
+.quests__head .quests__title { position: relative; z-index: 1; cursor: default; }
+.quests__head .garden { position: absolute; left: -200px; top: -200px; width: calc(100% + 400px); height: calc(100% + 400px); overflow: visible; pointer-events: none; z-index: 0; }
+.quests__head .garden--front { z-index: 2; }
+.quests__head .garden .stem { fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset var(--dout, .5s) cubic-bezier(.5,0,.75,.4) var(--out, 0s); }
+.quests__head .garden .leaf, .garden .flower, .garden .bud {
+  transform-box: view-box; transform-origin: var(--ox) var(--oy);
+  transform: rotate(var(--r0, 0deg)) scale(0); opacity: 0;
+  transition: transform .45s cubic-bezier(.5,0,.75,.4) var(--out, 0s), opacity .3s var(--out, 0s);
+}
+.quests__head .garden .leaf { transform: rotate(var(--rot)) scale(0); }
+.quests__head.is-grown .garden .stem { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur, 1s) cubic-bezier(.35,.1,.45,1) var(--in, 0s); }
+.quests__head.is-grown .garden .leaf { transform: rotate(var(--rot)) scale(1); opacity: 1; transition: transform .7s cubic-bezier(.25,1.4,.5,1) var(--in, 0s), opacity .2s var(--in, 0s); }
+.quests__head.is-grown .garden .bud { transform: scale(1); opacity: 1; transition: transform .6s cubic-bezier(.25,1.5,.5,1) var(--in, 0s), opacity .2s var(--in, 0s); }
+.quests__head.is-grown .garden .flower { transform: rotate(0deg) scale(1); opacity: 1;
+  transition: transform 1.1s cubic-bezier(.2,1.25,.35,1) var(--in, 0s), opacity .35s var(--in, 0s); }
+/* the nudge: only the earliest tendrils, leaves and buds grow, slower and softer than the real thing, then ease back */
+.quests__head.is-peek .garden .stem.early { stroke-dashoffset: 0; transition: stroke-dashoffset calc(var(--dur, 1s) * 1.8) cubic-bezier(.4,.05,.3,1) calc(var(--in, 0s) * 1.8); }
+.quests__head.is-peek .garden .leaf.early { transform: rotate(var(--rot)) scale(1); opacity: 1; transition: transform 1.1s cubic-bezier(.3,.9,.4,1) calc(var(--in, 0s) * 1.8 + .15s), opacity .5s calc(var(--in, 0s) * 1.8 + .15s); }
+.quests__head.is-peek .garden .bud.early { transform: scale(1); opacity: 1; transition: transform 1s cubic-bezier(.3,.9,.4,1) calc(var(--in, 0s) * 1.8 + .2s), opacity .5s calc(var(--in, 0s) * 1.8 + .2s); }
+.quests__head.is-peek .garden .flower.early { transform: rotate(0deg) scale(1); opacity: 1; transition: transform 1.4s cubic-bezier(.3,.9,.4,1) calc(var(--in, 0s) * 1.8 + .2s), opacity .6s calc(var(--in, 0s) * 1.8 + .2s); }
+.quests__head.is-peek .garden .flower.peek-bloom { transition: transform 1.3s cubic-bezier(.25,1.2,.4,1) calc(var(--in, 0s) * 1.8), opacity .5s calc(var(--in, 0s) * 1.8); }
+/* easing back: leaves and buds fade first, then the tendril slowly withdraws */
+.quests__head.is-peek-out .garden .stem.early { transition: stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) .35s; }
+.quests__head.is-peek-out .garden .leaf.early, .quests__head.is-peek-out .garden .bud.early, .quests__head.is-peek-out .garden .flower.early {
+  transition: transform .9s cubic-bezier(.45,0,.3,1), opacity .7s ease .1s; }
