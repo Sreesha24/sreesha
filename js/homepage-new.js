@@ -132,64 +132,10 @@
     return r.top < window.innerHeight * 0.45 ? items.findIndex((i) => i.dataset.nav === 'work') : 0;
   }
 
-  /* ---------- 4. Off the clock: vertical scroll → horizontal travel ---------- */
-  const otc = document.querySelector('.otc');
-  const track = document.getElementById('otcTrack');
-  const CANVAS_W = 3687, CANVAS_H = 608;
-  let distance = 0, scale = 1, hold = 0, total = 0;   // hold: scroll spent on the hand-off + a pause on the awards before the strip travels
-  const prog = document.getElementById('otcProgress');
-  const TICKS = 31;
-  for (let k = 0; k < TICKS; k++) prog.appendChild(document.createElement('i'));
-  const ticks = [...prog.children];
-  let lastTick = -1;
-
-  const clientsEl = otc.querySelector('.clients');
-  let szStart = 0.94;
-  function layoutOtc() {
-    const vw = document.documentElement.clientWidth;
+  /* ---------- 4. Side nav: drops down to sit above the footer once the projects scroll away ---------- */
+  function updateNav() {
     const vh = window.innerHeight;
-    // strip takes ~60% of the screen, but always leaves room for the logos above it
-    const navH = vw <= 1100 ? 72 : 48;   // keep clear of the top bar / top edge
-    const gap = clientsEl ? parseFloat(getComputedStyle(clientsEl.parentElement).rowGap) || 72 : 0;   // space between logos and strip
-    const room = vh - (clientsEl ? clientsEl.offsetHeight : 0) - gap - navH;
-    const h = Math.max(200, Math.min(vh * (vw < 760 ? 0.55 : 0.46), vw < 760 ? (vw / 470) * CANVAS_H : 1e9, room, CANVAS_H));
-    // once the strip takes over it grows up into the gap under the logos (desktop / tablet only)
-    const hFull = vw < 760 ? h : Math.max(h, Math.min(vh * 0.62, CANVAS_H, room + gap - 28));
-    szStart = Math.min(0.94, h / hFull);
-    scale = hFull / CANVAS_H;
-    otc.style.setProperty('--s', scale.toFixed(4));
-    otc.style.setProperty('--strip-h', `${h}px`);
-    otc.style.setProperty('--strip-grow', `${(hFull - h).toFixed(1)}px`);
-    // lead-in on the left so "4x Global Design Awards" (≈ x 290 in the design) starts centred on screen
-    const pad = Math.max(0, Math.min(1150, (vw * 0.22) / scale - 276));   // awards sit left of centre
-    otc.style.setProperty('--pad', `${pad.toFixed(1)}px`);
-    distance = Math.max(0, (CANVAS_W + pad) * scale - vw);
-    hold = Math.round(vh * 0.85);
-    total = hold + distance;
-    otc.style.height = `${vh + total}px`;
-    updateOtc();
-  }
-  function updateOtc() {
-    const vh = window.innerHeight;
-    const s = Math.max(0, window.scrollY - otc.offsetTop);
-    // 1) hand-off: the strip comes into focus while it stays still (first ~45% of the hold)
-    // 2) it rests on "4x global design awards" (rest of the hold), which get a little moment
-    // 3) then it travels; the first stretch eases in
-    const k = Math.min(1, s / (hold * 0.45 || 1));
-    const tr = Math.min(1, Math.max(0, (s - hold) / (distance || 1)));
-    const p = tr < 0.08 ? (tr / 0.08) ** 2 * 0.04 : 0.04 + (tr - 0.08) / 0.92 * 0.96;
-    track.style.transform = `translate3d(${-p * distance}px,0,0)`;
-    otc.classList.toggle('is-awards', k >= 1 && tr < 0.06);
-    const ek = k * k * (3 - 2 * k);
-    otc.style.setProperty('--cz', (1 - 0.08 * ek).toFixed(4)); otc.style.setProperty('--co', (1 - 0.55 * ek).toFixed(3));
-    otc.style.setProperty('--sz', (szStart + (1 - szStart) * ek).toFixed(4)); otc.style.setProperty('--so', (0.6 + 0.4 * ek).toFixed(3));
-    const at = Math.round(p * (TICKS - 1));
-    if (at !== lastTick) {
-      ticks.forEach((t, k) => { t.classList.toggle('on', k < at); t.classList.toggle('now', k === at); });
-      lastTick = at;
-    }
-    const r = otc.getBoundingClientRect();
-    // when the strip starts leaving the screen, send the side nav down to sit above the footer
+    const r = workSec.getBoundingClientRect();
     // rest just above where the footer will sit once you reach the bottom (measured, so it never overlaps)
     const foot = document.getElementById('contact-footer');
     const maxY = document.documentElement.scrollHeight - vh;
@@ -213,60 +159,20 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      updateOtc();
+      updateNav();
       const idx = spyIndex();
       if (items[idx] !== current && !current.hasAttribute('data-soon') && Date.now() > spyLock) setActive(items[idx]);
       ticking = false;
     });
   }, { passive: true });
-  window.addEventListener('resize', layoutOtc);
-  window.addEventListener('load', layoutOtc);
-  layoutOtc();
-
-  // phones: a sideways swipe on the strip also drives it (maps to the same scroll position)
-  const sticky = otc.querySelector('.otc__sticky');
-  let tx = 0, ty = 0, axis = null, lastX = 0, lastT = 0, vel = 0, glide = 0;
-  const pinned = () => window.scrollY >= otc.offsetTop - 4 && window.scrollY <= otc.offsetTop + total + 4;
-  const nudge = (dx) => {
-    const y = Math.min(otc.offsetTop + total, Math.max(otc.offsetTop, window.scrollY + dx));
-    window.scrollTo(0, y);
-  };
-  sticky.addEventListener('touchstart', (e) => {
-    cancelAnimationFrame(glide);
-    const t = e.touches[0]; tx = lastX = t.clientX; ty = t.clientY; lastT = performance.now(); axis = null; vel = 0;
-  }, { passive: true });
-  sticky.addEventListener('touchmove', (e) => {
-    const t = e.touches[0];
-    if (!axis) {
-      const dx = Math.abs(t.clientX - tx), dy = Math.abs(t.clientY - ty);
-      if (dx < 6 && dy < 6) return;
-      axis = dx > dy && pinned() ? 'x' : 'y';
-    }
-    if (axis !== 'x') return;
-    e.preventDefault();
-    const now = performance.now(), d = lastX - t.clientX;
-    vel = d / Math.max(1, now - lastT);
-    lastX = t.clientX; lastT = now;
-    nudge(d);
-  }, { passive: false });
-  sticky.addEventListener('touchend', () => {
-    if (axis !== 'x' || reduceMotion) return;
-    let v = vel * 16;   // px per frame
-    const step = () => { if (Math.abs(v) < 0.4) return; nudge(v); v *= 0.94; glide = requestAnimationFrame(step); };
-    glide = requestAnimationFrame(step);
-  }, { passive: true });
-
-  // only play the stop-motion clip while it's visible
-  const vid = document.querySelector('.otc video');
-  if (vid && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { en.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: 0.2 }).observe(vid);
-  }
+  window.addEventListener('resize', updateNav);
+  window.addEventListener('load', updateNav);
+  updateNav();
 
   /* ---------- 5. Focus zoom: the section you're reading is full size, neighbours ease back ---------- */
   const focusEls = [
     document.querySelector('.hero'),
     document.getElementById('work'),
-    document.querySelector('.otc__sticky'),
   ].filter(Boolean);
   focusEls.forEach((el) => el.classList.add('focusable'));
   function updateFocus() {
@@ -282,8 +188,8 @@
       const e = t * t * (3 - 2 * t);   // smoothstep
       el.style.setProperty('--fz', (1 - maxShrink * e).toFixed(4));
       el.style.setProperty('--fo', (1 - 0.35 * e).toFixed(3));
-      const x = el.classList.contains('otc__sticky') ? '50%' : '0%';   // hero + work shrink toward the shared left edge
-      el.style.transformOrigin = `${x} ${r.top > center ? '0%' : r.bottom < center ? '100%' : '50%'}`;
+      // hero + work shrink toward the shared left edge
+      el.style.transformOrigin = `0% ${r.top > center ? '0%' : r.bottom < center ? '100%' : '50%'}`;
     });
   }
   window.addEventListener('scroll', () => requestAnimationFrame(updateFocus), { passive: true });
