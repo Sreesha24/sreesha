@@ -81,19 +81,22 @@
     <section class="work wrap" id="work" aria-labelledby="work-title">
       <h2 class="sr-only" id="work-title">Shipped projects</h2>
 
-      <a class="card card--lead" href="sitemanager">
+      <article class="card card--lead">
         <div class="card__media">
           <img class="card__bg" src="assets/img/home/fields.webp" alt="" fetchpriority="high">
-          <span class="lead__dash"><img src="assets/img/home/sitemanager-dash.webp" alt="SiteManager Analytics dashboard: sites, findings, survey activity and landscape health"></span>
+          <div class="lead__dash">
+            <img src="assets/img/home/sitemanager-dash.webp" alt="">
+            <iframe class="lead__proto" src="sitemanager-prototype.html" title="Interactive SiteManager Analytics prototype. It moves to the next view every 2 seconds until you click inside it." scrolling="no" tabindex="0"></iframe>
+          </div>
         </div>
-        <div class="card__body card__body--feature">
+        <a class="card__body card__body--feature" href="sitemanager">
           <img class="card__brand" src="assets/img/logo-hydropoint.webp" alt="HydroPoint" width="202" height="56">
           <h3 class="card__headline"><span class="sr-only">SiteManager analytics: </span>Designing a 0→1 analytics platform to monitor and compare performance across 300+ enterprise sites</h3>
           <ul class="card__pills" aria-label="Project type">
             <li>B2B SaaS</li><li>0–1 analytics</li><li>Enterprise UX</li><li>Data visualization</li>
           </ul>
-        </div>
-      </a>
+        </a>
+      </article>
 
       <div class="cards-2">
         <a class="card" href="https://www.figma.com/deck/oy5qDLYnn8WSx7rnVR1TFn/SD_RGM?node-id=166-22" target="_blank" rel="noopener">

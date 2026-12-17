@@ -234,22 +234,21 @@
   /* ---------- Moving scenes: everything eases towards the scroll position, nothing is pinned ---------- */
   if (!reduceMotion) {
     const clamp = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, t) => a + (b - a) * t, soft = (t) => t * t * (3 - 2 * t);
-    const lead = document.querySelector('.card--lead .card__media'), dash = lead.querySelector('.lead__dash'), shot = dash.querySelector('img');
+    const lead = document.querySelector('.card--lead .card__media'), dash = lead.querySelector('.lead__dash');
     const small = [...document.querySelectorAll('.cards-2 .card__media')];
     // layout positions are measured once, so the moving parts never feed back into the maths
     const top = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
     let m = {}, at = null, raf = 0, last = 0;
     const measure = () => {
-      m = { vh: window.innerHeight, lead: [top(lead), lead.offsetHeight], small: small.map((e) => [top(e), e.offsetHeight]), pan: Math.max(0, shot.offsetHeight - dash.offsetHeight) };
+      m = { vh: window.innerHeight, lead: [top(lead), lead.offsetHeight], small: small.map((e) => [top(e), e.offsetHeight]), };
     };
     const draw = (y) => {
       const { vh } = m, [lt, lh] = m.lead;
       const rest = Math.max(1, lt + lh / 2 - vh / 2);             // scroll position where the lead project is centred
-      const up = soft(clamp(y / rest)), past = soft(clamp((y - rest - 40) / (lh * .55)));
+      const up = soft(clamp(y / rest));
       lead.style.setProperty('--rx', `${mix(26, 0, up).toFixed(2)}deg`);
       lead.style.setProperty('--dy', `${mix(lh * .1, 0, up).toFixed(1)}px`);
       lead.style.setProperty('--ds', mix(.94, 1, up).toFixed(4));
-      lead.style.setProperty('--pan', `${(-m.pan * past).toFixed(1)}px`);
       lead.style.setProperty('--by', `${mix(lh * .04, -lh * .04, clamp((vh + y - lt) / (vh + lh))).toFixed(1)}px`);
       small.forEach((el, i) => {
         const q = clamp((vh + y - m.small[i][0]) / (vh + m.small[i][1]));
@@ -269,6 +268,26 @@
     ['resize', 'load'].forEach((e) => window.addEventListener(e, reset));
     if (document.fonts) document.fonts.ready.then(reset);
   }
+
+  /* ---------- SiteManager: the live prototype, shown whole at desktop size, touring its views every 2s ---------- */
+  (() => {
+    const fr = document.querySelector('.lead__proto'); if (!fr) return;
+    const box = fr.parentElement, VIEWS = ['overview', 'surveys', 'findings', 'maintainers', 'landscape'];
+    let w = null, vi = 0, timer = 0, seen = false, touring = !reduceMotion;
+    const size = () => {
+      const W = window.innerWidth <= 560 ? 820 : 1440, k = box.clientWidth / W;   // render at desktop width, then scale to fit
+      fr.style.width = `${W}px`; fr.style.height = `${Math.ceil(box.clientHeight / k)}px`; fr.style.transform = `scale(${k})`;
+    };
+    const go = (v) => { try { w.history.replaceState(null, '', `#${v}`); w.dispatchEvent(new HashChangeEvent('hashchange')); w.scrollTo(0, 0); } catch (e) {} };
+    const run = () => { clearInterval(timer); if (w && touring && seen) timer = setInterval(() => { vi = (vi + 1) % VIEWS.length; go(VIEWS[vi]); }, 2000); };
+    const stop = () => { touring = false; clearInterval(timer); };
+    fr.addEventListener('load', () => {
+      try { w = fr.contentWindow; w.document.documentElement.style.overflow = 'hidden'; ['pointerdown', 'keydown', 'wheel'].forEach((ev) => w.addEventListener(ev, stop, { passive: true })); } catch (e) { w = null; }
+      size(); fr.classList.add('is-ready'); run();
+    });
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .4 }).observe(box);
+    new ResizeObserver(size).observe(box); size();
+  })();
 
   /* ---------- 6. "View project" cursor label ---------- */
   const vl = document.getElementById('viewLabel');

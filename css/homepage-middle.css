@@ -632,10 +632,13 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 .lead__dash { position: absolute; left: 50%; top: 50%; width: 82%; aspect-ratio: 1.58; overflow: hidden; border-radius: 12px; background: #fff;
   box-shadow: 0 34px 80px rgba(18,28,8,.4), 0 0 0 1px rgba(255,255,255,.4);
   transform: translate(-50%, -50%) perspective(1400px) translate3d(0, var(--dy, 0px), 0) rotateX(var(--rx, 0deg)) scale(var(--ds, 1)); will-change: transform; }
-.lead__dash img { width: 100%; max-width: none; transform: translate3d(0, var(--pan, 0px), 0); }
+.lead__dash img { width: 100%; max-width: none; }
+.lead__proto { position: absolute; left: 0; top: 0; border: 0; background: #fff; transform-origin: 0 0; opacity: 0; transition: opacity .4s; }
+.lead__proto.is-ready { opacity: 1; }
+.card--lead { cursor: default; } .card--lead .card__body { cursor: pointer; }
 .card--lead .card__body { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 32px; padding: 14px 8px 10px; }
 .card--lead .card__brand { grid-column: 1 / -1; align-self: start; justify-self: start; margin: 0; height: 34px; width: auto; }
-.card--lead .card__headline { margin-top: 12px; min-height: 0; max-width: 25em; font-size: 24px; line-height: 1.3; }
+.card--lead .card__headline { margin-top: 12px; min-height: 0; max-width: 25em; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.6px; color: var(--ink); }
 .card--lead .card__pills { margin: 0; gap: 6px; flex-wrap: nowrap; } .card--lead .card__pills li { padding: 4px 10px; white-space: nowrap; }
 
 /* the two smaller projects: the screen drifts up a touch as they arrive */
@@ -646,17 +649,18 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 .quests { margin-top: 160px; }
 .quests__head { padding-bottom: 40px; }
 .quests__title { position: relative; z-index: 1; font-family: var(--serif); font-size: clamp(64px, 8vw, 116px); font-weight: 300; line-height: .92; letter-spacing: -.035em; color: var(--ink); }
-.quests__grid { display: block; margin-top: 0; }
+.quests__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 0; }   /* same columns as the project cards, room for more side quests */
 .quest__open { border-radius: 8px; overflow: hidden; }
-.quest__clip { height: min(72vh, 640px); aspect-ratio: auto; object-fit: contain; background: #f3f2f5; }
+.quest__clip { height: auto; aspect-ratio: 1640 / 1202; object-fit: cover; background: #f3f2f5; }
 
 @media (max-width: 1240px) { .card--lead .card__body { display: block; } .card--lead .card__pills { margin-top: 16px; flex-wrap: wrap; } }
 @media (max-width: 860px) {
   .work { margin-top: 64px; }
   .quests { margin-top: 104px; } .quests__head { padding-bottom: 28px; }
-  .quest__clip { height: auto; aspect-ratio: 1640 / 1202; }
+  .quests__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 560px) {
   .card--lead .card__media { aspect-ratio: .92; } .lead__dash { width: 86%; aspect-ratio: .86; } .lead__dash img { width: 205%; }
   .card--lead .card__headline { font-size: 20px; } .card--lead .card__brand { height: 28px; }
 }
+
