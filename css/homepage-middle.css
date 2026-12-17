@@ -642,13 +642,10 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 html.js .cards-2 .card__bg { transform: translateY(var(--py, 0px)) scale(1.1); transition: none; }
 html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 
-/* side quests: a loose handful of flowers drifts past the title */
-.quests { margin-top: 120px; }
-.quests__head { position: relative; display: flex; align-items: flex-end; min-height: 400px; padding-bottom: 36px; }
+/* side quests */
+.quests { margin-top: 160px; }
+.quests__head { padding-bottom: 40px; }
 .quests__title { position: relative; z-index: 1; font-family: var(--serif); font-size: clamp(64px, 8vw, 116px); font-weight: 300; line-height: .92; letter-spacing: -.035em; color: var(--ink); }
-.drift { position: absolute; inset: 0; pointer-events: none; }
-.drift img { position: absolute; max-width: none; height: auto; transform: translate(-50%, -50%) translate3d(0, var(--y, 0px), 0) rotate(var(--a, 0deg)); will-change: transform; }
-.drift img[data-b="5"] { filter: blur(4px); z-index: 2; }
 .quests__grid { display: block; margin-top: 0; }
 .quest__open { border-radius: 8px; overflow: hidden; }
 .quest__clip { height: min(72vh, 640px); aspect-ratio: auto; object-fit: contain; background: #f3f2f5; }
@@ -656,12 +653,10 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 @media (max-width: 1240px) { .card--lead .card__body { display: block; } .card--lead .card__pills { margin-top: 16px; flex-wrap: wrap; } }
 @media (max-width: 860px) {
   .work { margin-top: 64px; }
-  .quests { margin-top: 64px; } .quests__head { min-height: 330px; padding-bottom: 28px; }
+  .quests { margin-top: 104px; } .quests__head { padding-bottom: 28px; }
   .quest__clip { height: auto; aspect-ratio: 1640 / 1202; }
-  .drift img { scale: .8; }
 }
 @media (max-width: 560px) {
   .card--lead .card__media { aspect-ratio: .92; } .lead__dash { width: 86%; aspect-ratio: .86; } .lead__dash img { width: 205%; }
   .card--lead .card__headline { font-size: 20px; } .card--lead .card__brand { height: 28px; }
-  .quests__head { min-height: 360px; } .drift img { scale: .62; } .drift { left: -38%; bottom: 34%; }
 }

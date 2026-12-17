@@ -235,13 +235,12 @@
   if (!reduceMotion) {
     const clamp = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, t) => a + (b - a) * t, soft = (t) => t * t * (3 - 2 * t);
     const lead = document.querySelector('.card--lead .card__media'), dash = lead.querySelector('.lead__dash'), shot = dash.querySelector('img');
-    const small = [...document.querySelectorAll('.cards-2 .card__media')], qHead = document.querySelector('.quests__head');
-    const petals = [...document.querySelectorAll('.drift img')];
+    const small = [...document.querySelectorAll('.cards-2 .card__media')];
     // layout positions are measured once, so the moving parts never feed back into the maths
     const top = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
     let m = {}, at = null, raf = 0, last = 0;
     const measure = () => {
-      m = { vh: window.innerHeight, lead: [top(lead), lead.offsetHeight], small: small.map((e) => [top(e), e.offsetHeight]), head: [top(qHead), qHead.offsetHeight], pan: Math.max(0, shot.offsetHeight - dash.offsetHeight) };
+      m = { vh: window.innerHeight, lead: [top(lead), lead.offsetHeight], small: small.map((e) => [top(e), e.offsetHeight]), pan: Math.max(0, shot.offsetHeight - dash.offsetHeight) };
     };
     const draw = (y) => {
       const { vh } = m, [lt, lh] = m.lead;
@@ -255,10 +254,6 @@
       small.forEach((el, i) => {
         const q = clamp((vh + y - m.small[i][0]) / (vh + m.small[i][1]));
         el.style.setProperty('--py', `${mix(-16, 16, q).toFixed(1)}px`); el.style.setProperty('--uy', `${mix(56, 0, soft(clamp(q / .48))).toFixed(1)}px`);
-      });
-      const off = y + vh * .55 - (m.head[0] + m.head[1] / 2);      // 0 when the title is mid-screen
-      petals.forEach((p, i) => {
-        const d = +p.dataset.d; p.style.setProperty('--y', `${(-off * .34 * d).toFixed(1)}px`); p.style.setProperty('--a', `${(off * .045 * (i % 2 ? 1 : -1)).toFixed(2)}deg`);
       });
     };
     const frame = (now) => {
