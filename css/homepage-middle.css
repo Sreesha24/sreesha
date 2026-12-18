@@ -711,3 +711,11 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 .qpop.is-closing::backdrop { opacity: 0; transition: opacity .5s; }
 .qpop::backdrop { transition: opacity .4s; }
 @media (prefers-reduced-motion: reduce) { .quests__grid .quest__open, .quests__grid .quest__clip, .quests__grid .quest__open::after { transition: none; } }
+
+/* link out from a side quest pop-up */
+.qpop__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font: 500 15px/1.4 var(--sans); letter-spacing: -.2px; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: #c9c7c2; transition: color .2s, text-decoration-color .2s; }
+.qpop__link svg { flex: none; transition: transform .3s var(--out); }
+.qpop__link:hover, .qpop__link:focus-visible { color: var(--green-dark); text-decoration-color: currentColor; }
+.qpop__link:hover svg, .qpop__link:focus-visible svg { transform: translate(2px, -2px); }
+.qpop__link:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; border-radius: 2px; }
