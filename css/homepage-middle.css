@@ -633,9 +633,9 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
   box-shadow: 0 34px 80px rgba(18,28,8,.4), 0 0 0 1px rgba(255,255,255,.4);
   transform: translate(-50%, -50%) perspective(1400px) translate3d(0, var(--dy, 0px), 0) rotateX(var(--rx, 0deg)) scale(var(--ds, 1)); will-change: transform; }
 .lead__dash img { width: 100%; max-width: none; }
-.lead__proto { position: absolute; left: 0; top: 0; border: 0; background: #fff; transform-origin: 0 0; opacity: 0; transition: opacity .4s; }
-.lead__proto.is-ready { opacity: 1; }
-.card--lead { cursor: default; } .card--lead .card__body { cursor: pointer; }
+/* five still screens of the dashboard, crossfading every 2s like a GIF */
+.lead__dash .lead__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; transition: opacity .6s ease; }
+.lead__dash .lead__shot.is-on { opacity: 1; }
 .card--lead .card__body { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 32px; padding: 14px 8px 10px; }
 .card--lead .card__brand { grid-column: 1 / -1; align-self: start; justify-self: start; margin: 0; height: 34px; width: auto; }
 .card--lead .card__headline { margin-top: 12px; min-height: 0; max-width: 25em; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.6px; color: var(--ink); }
@@ -660,7 +660,7 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
   .quests__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 560px) {
-  .card--lead .card__media { aspect-ratio: .92; } .lead__dash { width: 86%; aspect-ratio: .86; } .lead__dash img { width: 205%; }
+  .card--lead .card__media { aspect-ratio: .92; } .lead__dash { width: 86%; aspect-ratio: .86; } .lead__dash .lead__shot { object-position: left top; }
   .card--lead .card__headline { font-size: 20px; } .card--lead .card__brand { height: 28px; }
 }
 
@@ -688,3 +688,26 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
   .kind { margin-top: 104px; } .notes { margin-top: 28px; }
   .notes { grid-template-columns: 1fr; }
 }
+
+/* ---------- Side quests: hover and the grow-out pop-up ---------- */
+.quests__grid .quest__open { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #ebebeb; background: #f3f2f5;
+  transition: transform .6s var(--out), box-shadow .6s var(--out); }
+.quests__grid .quest__clip, .quests__grid .quest__open:hover .quest__clip, .quests__grid .quest__open:focus-visible .quest__clip { border: 0; border-radius: 0; }
+.quests__grid .quest__clip { transition: transform .9s var(--out), filter .6s; }
+.quests__grid .quest__open::after { content: "View"; position: absolute; right: 14px; bottom: 14px; padding: 7px 12px 7px 30px; border-radius: 999px;
+  font: 500 13px/1 var(--sans); letter-spacing: -.1px; color: var(--ink);
+  background: rgba(255,255,255,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9' fill='none' stroke='%23141312' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 12px 50% / 12px no-repeat;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(20,19,18,.12);
+  opacity: 0; transform: translateY(8px) scale(.94); transition: opacity .3s, transform .5s var(--out); }
+@media (hover: hover) {
+  .quests__grid .quest__open:hover { transform: translateY(-6px); box-shadow: 0 28px 56px -24px rgba(20,19,18,.32), 0 2px 6px rgba(20,19,18,.04); }
+  .quests__grid .quest__open:hover .quest__clip { transform: scale(1.035); }
+  .quests__grid .quest__open:hover::after { opacity: 1; transform: none; }
+}
+.quests__grid .quest__open:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.quests__grid .quest__open:focus-visible::after { opacity: 1; transform: none; }
+.quests__grid .quest__open.is-flying { visibility: hidden; }   /* the pop-up is standing in for it */
+.qpop[open] { animation: none; transform-origin: 0 0; }
+.qpop.is-closing::backdrop { opacity: 0; transition: opacity .5s; }
+.qpop::backdrop { transition: opacity .4s; }
+@media (prefers-reduced-motion: reduce) { .quests__grid .quest__open, .quests__grid .quest__clip, .quests__grid .quest__open::after { transition: none; } }

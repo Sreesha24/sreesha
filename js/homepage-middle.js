@@ -212,19 +212,54 @@
     }, { threshold: 0.25 });
     clips.forEach((v) => clipIO.observe(v));
   }
+  /* opening a side quest: the clip grows out of its card into the pop-up, then the details slide in beside it.
+     Closing plays it backwards, so the clip shrinks back into its spot on the page. */
+  const OUT = 'cubic-bezier(.22, 1, .36, 1)';
   document.querySelectorAll('.quest__open').forEach((btn) => {
     const pop = document.getElementById(btn.dataset.quest);
-    const big = pop.querySelector('video.qpop__clip');   // the artbook pop-up has no video
-    btn.addEventListener('click', () => {
-      pop.showModal();
-      document.documentElement.classList.add('has-qpop');
-      playClips();
-      if (big) { big.currentTime = 0; if (reduceMotion) big.controls = true; else big.play().catch(() => {}); }
-    });
-    pop.querySelector('.qpop__close').addEventListener('click', () => pop.close());
-    pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });   // click outside
-    pop.addEventListener('close', () => {   // also fires for Esc
+    const big = pop.querySelector('video.qpop__clip');
+    const stage = pop.querySelector('.qpop__clip'), bits = [...pop.querySelectorAll('.qpop__details > *, .qpop__close')];
+    const from = () => btn.querySelector('.quest__clip') || btn;
+    let busy = false;
+    // transform + clip that make the pop-up look exactly like the card on the page
+    const pose = () => {
+      const d = pop.getBoundingClientRect(), c = stage.getBoundingClientRect(), s = from().getBoundingClientRect();
+      const k = s.width / c.width, tx = s.left - d.left - k * (c.left - d.left), ty = s.top - d.top - k * (c.top - d.top);
+      const r = 8 / k;
+      return {
+        transform: `translate(${tx}px, ${ty}px) scale(${k})`,
+        clipPath: `inset(${c.top - d.top}px ${d.right - c.right}px ${d.bottom - c.bottom}px ${c.left - d.left}px round ${r}px)`,
+      };
+    };
+    const flat = { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px 0px 0px round 16px)' };
+    const open = () => {
+      if (busy || pop.open) return;
+      pop.showModal(); document.documentElement.classList.add('has-qpop'); playClips();
+      if (big) { const small = from(); big.currentTime = small.currentTime || 0; if (reduceMotion) big.controls = true; else big.play().catch(() => {}); }
+      if (reduceMotion) return;
+      busy = true; btn.classList.add('is-flying');
+      const a = pop.animate([pose(), flat], { duration: 760, easing: OUT });
+      pop.animate([{ boxShadow: '0 0 0 rgba(0,0,0,0)' }, { boxShadow: '0 30px 80px rgba(0,0,0,.22)' }], { duration: 760, easing: OUT });
+      bits.forEach((b, n) => b.animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 380 + n * 70, easing: OUT, fill: 'backwards' }));
+      a.finished.then(() => { busy = false; });
+    };
+    const close = () => {
+      if (busy || !pop.open) return;
+      const done = () => { pop.close(); btn.classList.remove('is-flying'); busy = false; };
+      if (reduceMotion) return done();
+      busy = true;
+      bits.forEach((b) => b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }));
+      pop.classList.add('is-closing');
+      const a = pop.animate([flat, pose()], { duration: 560, delay: 90, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+      a.finished.then(() => { done(); pop.classList.remove('is-closing'); pop.getAnimations().forEach((x) => x.cancel()); bits.forEach((b) => b.getAnimations().forEach((x) => x.cancel())); });
+    };
+    btn.addEventListener('click', open);
+    pop.querySelector('.qpop__close').addEventListener('click', close);
+    pop.addEventListener('click', (e) => { if (e.target === pop) close(); });   // click outside
+    pop.addEventListener('cancel', (e) => { e.preventDefault(); close(); });    // Esc
+    pop.addEventListener('close', () => {
       if (big) big.pause();
+      btn.classList.remove('is-flying');
       document.documentElement.classList.remove('has-qpop');
       playClips();
     });
@@ -268,24 +303,12 @@
     if (document.fonts) document.fonts.ready.then(reset);
   }
 
-  /* ---------- SiteManager: the live prototype, shown whole at desktop size, touring its views every 2s ---------- */
+  /* ---------- SiteManager: still screens of each view, swapping every 2s while on screen ---------- */
   (() => {
-    const fr = document.querySelector('.lead__proto'); if (!fr) return;
-    const box = fr.parentElement, VIEWS = ['overview', 'surveys', 'findings', 'maintainers', 'landscape'];
-    let w = null, vi = 0, timer = 0, seen = false, touring = !reduceMotion;
-    const size = () => {
-      const W = window.innerWidth <= 560 ? 820 : 1440, k = box.clientWidth / W;   // render at desktop width, then scale to fit
-      fr.style.width = `${W}px`; fr.style.height = `${Math.ceil(box.clientHeight / k)}px`; fr.style.transform = `scale(${k})`;
-    };
-    const go = (v) => { try { w.history.replaceState(null, '', `#${v}`); w.dispatchEvent(new HashChangeEvent('hashchange')); w.scrollTo(0, 0); } catch (e) {} };
-    const run = () => { clearInterval(timer); if (w && touring && seen) timer = setInterval(() => { vi = (vi + 1) % VIEWS.length; go(VIEWS[vi]); }, 2000); };
-    const stop = () => { touring = false; clearInterval(timer); };
-    fr.addEventListener('load', () => {
-      try { w = fr.contentWindow; w.document.documentElement.style.overflow = 'hidden'; ['pointerdown', 'keydown', 'wheel'].forEach((ev) => w.addEventListener(ev, stop, { passive: true })); } catch (e) { w = null; }
-      size(); fr.classList.add('is-ready'); run();
-    });
-    new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .4 }).observe(box);
-    new ResizeObserver(size).observe(box); size();
+    const shots = [...document.querySelectorAll('.lead__shot')]; if (shots.length < 2 || reduceMotion) return;
+    let i = 0, timer = 0;
+    const next = () => { shots[i].classList.remove('is-on'); i = (i + 1) % shots.length; shots[i].classList.add('is-on'); };
+    new IntersectionObserver(([en]) => { clearInterval(timer); if (en.isIntersecting) timer = setInterval(next, 2000); }, { threshold: .4 }).observe(shots[0].parentElement);
   })();
 
   /* ---------- 6. "View project" cursor label ---------- */
