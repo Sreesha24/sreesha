@@ -730,3 +730,5 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 @keyframes sheen { to { --sheen: 360deg; } }
 .quests__grid .quest__open:focus-visible::before { opacity: 1; animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .quests__grid .quest__open::before { animation: none; } }
+
+.qpop__title { font-weight: 600; }   /* pop-up headings stand out from the description */
