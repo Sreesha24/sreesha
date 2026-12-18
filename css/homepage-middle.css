@@ -700,7 +700,8 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(20,19,18,.12);
   opacity: 0; transform: translateY(8px) scale(.94); transition: opacity .3s, transform .5s var(--out); }
 @media (hover: hover) {
-  .quests__grid .quest__open:hover { transform: translateY(-6px); box-shadow: 0 28px 56px -24px rgba(20,19,18,.32), 0 2px 6px rgba(20,19,18,.04); }
+  .quests__grid .quest__open:hover { transform: translateY(-4px); }
+  .quests__grid .quest__open:hover::before { opacity: 1; animation-play-state: running; }
   .quests__grid .quest__open:hover .quest__clip { transform: scale(1.035); }
   .quests__grid .quest__open:hover::after { opacity: 1; transform: none; }
 }
@@ -719,3 +720,13 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 .qpop__link:hover, .qpop__link:focus-visible { color: var(--green-dark); text-decoration-color: currentColor; }
 .qpop__link:hover svg, .qpop__link:focus-visible svg { transform: translate(2px, -2px); }
 .qpop__link:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; border-radius: 2px; }
+
+/* hover: a reflective black-and-white edge that keeps travelling round the card */
+@property --sheen { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.quests__grid .quest__open::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--sheen), #0d0d0d 0deg, #f4f4f4 40deg, #6e6e6e 80deg, #fff 130deg, #111 180deg, #d9d9d9 220deg, #3a3a3a 270deg, #fff 320deg, #0d0d0d 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .4s; animation: sheen 2.6s linear infinite paused; }
+@keyframes sheen { to { --sheen: 360deg; } }
+.quests__grid .quest__open:focus-visible::before { opacity: 1; animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .quests__grid .quest__open::before { animation: none; } }
