@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/homepage-middle.css">
+<link rel="stylesheet" href="css/attach-demo.css">
   <link rel="stylesheet" href="css/homepage-new-motion.css">
   <script>document.documentElement.classList.add('js', 'intro');</script>
 <link rel="stylesheet" href="css/transitions.css">
@@ -134,19 +135,19 @@
       </div>
       <div class="quests__grid">
         <figure class="quest">
-          <button type="button" class="quest__open" data-quest="quest-attachments" aria-haspopup="dialog" aria-label="Open details: Re-imagining attach file interaction design">
+          <button type="button" class="quest__open" data-quest="quest-attachments" data-pill="Try it" aria-haspopup="dialog" aria-label="Open the interactive demo: Re-imagining attach file interaction design">
             <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-attachments-large.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-hidden="true"></video>
           </button>
           <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
         </figure>
         <figure class="quest">
-          <button type="button" class="quest__open" data-quest="quest-artbook" aria-haspopup="dialog" aria-label="Open details: 3D artbook">
+          <button type="button" class="quest__open" data-quest="quest-artbook" data-pill="View" aria-haspopup="dialog" aria-label="Open details: 3D artbook">
             <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip quest__clip--wide" src="assets/video/pg-artbook.mp4" poster="assets/img/playground/artbook-poster.jpg" muted loop playsinline preload="metadata" width="1000" height="500" aria-hidden="true"></video>
           </button>
           <figcaption class="quest__caption">3D artbook</figcaption>
         </figure>
         <figure class="quest">
-          <button type="button" class="quest__open" data-quest="quest-nib" aria-haspopup="dialog" aria-label="Open details: Nib, a font maker for beginners">
+          <button type="button" class="quest__open" data-quest="quest-nib" data-pill="View" aria-haspopup="dialog" aria-label="Open details: Nib, a font maker for beginners">
             <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-nib.mp4" poster="assets/img/quest-nib-poster.webp" muted loop playsinline preload="metadata" width="1474" height="1080" aria-hidden="true"></video>
           </button>
           <figcaption class="quest__caption">Nib, a font maker for beginners</figcaption>
@@ -198,12 +199,14 @@
   <!-- Side quest pop-up: big clip on the left, details on the right -->
   <dialog class="qpop" id="quest-attachments" aria-labelledby="qa-title">
     <div class="qpop__grid">
-      <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="qpop__clip" src="assets/video/quest-attachments-large.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="none" width="1640" height="1202" aria-label="Interaction demo: a photo and a receipt are attached to a message and tuck behind the message box, then the photo is removed and the receipt is sent"></video>
+      <div class="qpop__clip att" id="attDemo" role="region" aria-label="Interactive demo: attach files to a message"></div>
       <div class="qpop__details">
+        <span class="qpop__eyebrow">Interactive demo</span>
         <h2 class="qpop__title" id="qa-title">Re-imagining attach file interaction design</h2>
         <p>Attached files tuck in behind the message box, like papers in a pocket.</p>
         <p>They turn from gray to color when they’re ready to send. Hover over one and it lifts up to show its name and a remove button.</p>
         <p>Hit send, and the file goes up with your message.</p>
+        <p class="qpop__try">Try it on the left: press +, pick a few files or add a photo of your own, hover over them, then write a message and send it. Your photos stay in your browser and aren’t uploaded.</p>
       </div>
     </div>
     <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
@@ -238,6 +241,7 @@
   <div class="view-label" id="viewLabel" aria-hidden="true">View project <span>→</span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/reveal.js"></script>
+  <script src="js/attach-demo.js"></script>
   <script src="js/homepage-middle.js"></script>
   <script src="js/garden.js"></script>
   <script src="js/sparkles.js"></script>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 196" font-family="Inter, -apple-system, Segoe UI, sans-serif" fill="#1d1d1f">
+  <rect width="150" height="196" fill="#fff"/>
+  <text x="14" y="26" font-size="12.5" font-weight="600" letter-spacing="-.2">Lake weekend</text>
+  <g font-size="7.4"><text x="14" y="50" font-weight="600">Friday</text><text x="14" y="62" fill="#555">Drive up after work</text><text x="14" y="73" fill="#555">Check in by 9</text>
+  <text x="14" y="94" font-weight="600">Saturday</text><text x="14" y="106" fill="#555">Kayaks at 10</text><text x="14" y="117" fill="#555">Lunch on the shore</text>
+  <text x="14" y="138" font-weight="600">Sunday</text><text x="14" y="150" fill="#555">Brunch at 11</text><text x="14" y="161" fill="#555">Home before dark</text></g>
+</svg>

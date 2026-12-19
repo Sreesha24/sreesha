@@ -235,6 +235,7 @@
     const open = () => {
       if (busy || pop.open) return;
       pop.showModal(); document.documentElement.classList.add('has-qpop'); playClips();
+      pop.dispatchEvent(new Event('qpop:open'));   // lets a live demo size itself before the grow-out starts
       if (big) { const small = from(); big.currentTime = small.currentTime || 0; if (reduceMotion) big.controls = true; else big.play().catch(() => {}); }
       if (reduceMotion) return;
       busy = true; btn.classList.add('is-flying');
