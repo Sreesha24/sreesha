@@ -133,7 +133,7 @@
   }
 
   /* ---------- 4. Side nav: drops down to sit above the footer once the last section scrolls away ---------- */
-  const lastSec = document.getElementById('kind-words');   // nav drops above the footer once the last section scrolls away
+  const lastSec = document.getElementById('side-quests');   // nav drops above the footer once the last section scrolls away
   function updateNav() {
     const vh = window.innerHeight;
     const r = lastSec.getBoundingClientRect();
