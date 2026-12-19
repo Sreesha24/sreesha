@@ -6,7 +6,7 @@
   const nameEl = document.getElementById('typedName');
   const roleEl = document.getElementById('typedRole');
   const caret = document.querySelector('.hero__title .caret');
-  const NAME = 'Sreesha Suresh', ROLE = ' · Product Designer';
+  const NAME = 'Sreesha', ROLE = ' · Product Designer + Design Engineer';
   if (nameEl && roleEl) {
     if (reduceMotion) {
       nameEl.textContent = NAME; roleEl.textContent = ROLE; caret.classList.add('is-done');
