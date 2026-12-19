@@ -145,6 +145,12 @@
           </button>
           <figcaption class="quest__caption">3D artbook</figcaption>
         </figure>
+        <figure class="quest">
+          <button type="button" class="quest__open" data-quest="quest-nib" aria-haspopup="dialog" aria-label="Open details: Nib, a font maker for beginners">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-nib.mp4" poster="assets/img/quest-nib-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-hidden="true"></video>
+          </button>
+          <figcaption class="quest__caption">Nib, a font maker for beginners</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -210,6 +216,20 @@
         <h2 class="qpop__title" id="qb-title">3D artbook</h2>
         <p>I created this artbook as part of my graduation project during my Bachelor’s in Animation and Game Design. It is a concept artbook for a sci-fi video game, with asset design in Procreate and 3D final renders made with Maya, Substance Painter (texturing) and Unreal Engine (lighting and rendering).</p>
         <a class="qpop__link" href="https://www.behance.net/gallery/203582401/ARTBOOK" target="_blank" rel="noopener">View the entire artbook on Behance<svg viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+
+  <dialog class="qpop" id="quest-nib" aria-labelledby="qn-title">
+    <div class="qpop__grid">
+      <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="qpop__clip" src="assets/video/quest-nib.mp4" poster="assets/img/quest-nib-poster.webp" muted loop playsinline preload="none" width="1152" height="844" aria-label="Nib demo: the words “Hello, I made a font!” write themselves stroke by stroke, then the whole alphabet morphs between chunky, handwritten and a swashy script style"></video>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qn-title">Nib, a font maker for beginners</h2>
+        <p>Every letter in Nib is a single line drawn with one pen. Change the pen, and all 95 letters change with it.</p>
+        <p>Pick a style or drag a slider, reshape any letter by moving its dots, then preview it at any size and download a real font file.</p>
+        <p>I designed and built it for curious beginners who want a font that’s theirs.</p>
+        <a class="qpop__link" href="nib">Try Nib<svg viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
     <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
