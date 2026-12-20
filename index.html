@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/homepage-middle.css">
+<link rel="stylesheet" href="css/attach-demo.css">
+  <link rel="stylesheet" href="css/homepage-new-motion.css">
   <script>document.documentElement.classList.add('js', 'intro');</script>
 <link rel="stylesheet" href="css/transitions.css">
 </head>
@@ -49,7 +50,7 @@
           <div class="avatar" id="avatar">
             <div class="avatar__card"><div class="avatar__idle"><img src="assets/img/me.webp" alt="" width="73" height="72"></div><span class="avatar__glare"></span></div>
           </div>
-          <h1 class="hero__title"><span class="sr-only">Sreesha Suresh · Product Designer</span><span class="hero__typed" aria-hidden="true"><span class="hero__me" id="typedName"></span><span id="typedRole"></span></span><span class="caret" aria-hidden="true"></span></h1>
+          <h1 class="hero__title"><span class="sr-only">Sreesha · Product Designer + Design Engineer</span><span class="hero__typed" aria-hidden="true"><span class="hero__me" id="typedName"></span><span id="typedRole"></span></span><span class="caret" aria-hidden="true"></span></h1>
           <span class="tw-pop" aria-hidden="true"></span>
         </div>
 
@@ -80,10 +81,16 @@
     <section class="work wrap" id="work" aria-labelledby="work-title">
       <h2 class="sr-only" id="work-title">Shipped projects</h2>
 
-      <a class="card card--wide" href="sitemanager">
+      <a class="card card--lead" href="sitemanager">
         <div class="card__media">
-          <img class="card__bg" src="assets/img/proj-sitemanager-bg.webp" alt="" loading="lazy">
-          <img class="card__ui card__ui--sm" src="assets/img/proj-sitemanager-ui.webp" alt="SiteManager Analytics dashboard" loading="lazy" width="1400" height="917">
+          <img class="card__bg" src="assets/img/home/fields.webp" alt="" fetchpriority="high">
+          <div class="lead__dash" role="img" aria-label="SiteManager Analytics, cycling through its portfolio overview, survey tracker, findings, maintainer insights and landscape health views">
+            <img class="lead__shot is-on" src="assets/img/home/sm/overview.webp" alt="" width="2160" height="1368">
+            <img class="lead__shot" src="assets/img/home/sm/surveys.webp" alt="" width="2160" height="1368" loading="lazy">
+            <img class="lead__shot" src="assets/img/home/sm/findings.webp" alt="" width="2160" height="1368" loading="lazy">
+            <img class="lead__shot" src="assets/img/home/sm/maintainers.webp" alt="" width="2160" height="1368" loading="lazy">
+            <img class="lead__shot" src="assets/img/home/sm/landscape.webp" alt="" width="2160" height="1368" loading="lazy">
+          </div>
         </div>
         <div class="card__body card__body--feature">
           <img class="card__brand" src="assets/img/logo-hydropoint.webp" alt="HydroPoint" width="202" height="56">
@@ -120,54 +127,37 @@
       </div>
     </section>
 
-
-    <!-- OFF THE CLOCK — pinned; vertical scroll drives the strip sideways -->
-    <section class="otc" id="lately" aria-label="Off the clock">
-      <div class="otc__sticky">
-        <div class="otc__stage">
-        <div class="otc__hud">
-          <div style="display:flex;align-items:flex-end"><span class="otc__hint">keep scrolling →</span><div class="otc__progress" id="otcProgress" aria-hidden="true"></div></div>
-        </div>
-        <div class="otc__track" id="otcTrack">
-          <div class="otc__canvas">
-            <div class="otc__inner">
-              <!-- left lead-in: so the strip opens with the awards centred, not half off-screen -->
-              <div class="otc__fill-grass" aria-hidden="true"></div>
-              <div class="otc__fill-ribbon" aria-hidden="true"></div>
-              <img class="otc__grass" src="assets/img/otc-grass.webp" alt="" aria-hidden="true">
-              <img class="otc__ribbon" src="assets/img/otc-ribbon.webp" alt="" aria-hidden="true">
-
-              <p class="otc__label glow otc__label--hero otc__hl otc__hl--label" style="left:104px;top:86px;--r:-3.71deg;font-size:34px">4x global design awards</p>
-              <img class="otc__item otc__item--border otc__hl otc__hl--photo" src="assets/img/otc-award.webp" alt="Holding a UX Design Award trophy" style="left:126px;top:122px;width:300px;height:184px">
-              <img class="otc__item otc__hl otc__hl--trophy" src="assets/img/otc-trophy.webp" alt="" style="left:398px;top:262px;width:66px;height:69px">
-
-              <p class="otc__label glow" style="left:619px;top:126px;--r:-7.32deg;font-size:32px">Design talks and live demos</p>
-              <img class="otc__item otc__item--border" src="assets/img/otc-speaker.webp" alt="Speaking at an AI design talk" style="left:636px;top:149px;width:202px;height:247px;object-position:bottom">
-              <img class="otc__item" src="assets/img/otc-flyer.webp" alt="IxDA event flyer: Keeping Agents on the Rails" style="left:831px;top:127px;width:191px;height:185px">
-
-              <p class="otc__label glow" style="left:1421px;top:135px;font-size:26px">Founded a design community</p>
-              <img class="otc__item" src="assets/img/otc-designers-table.webp" alt="The Designer’s Table community collage" style="left:1315px;top:142px;width:410px;height:205px">
-
-              <p class="otc__label glow" style="left:2177px;top:172px;--r:-3.04deg;font-size:26px">An artist at heart!</p>
-              <img class="otc__item" src="assets/img/otc-artbook.webp" alt="Holding my artbook" style="left:2202px;top:182px;width:197px;height:243px">
-              <div class="otc__stack otc__reel" style="left:2392px;top:157px;width:182px;height:286px" aria-label="Concept art">
-                <div class="otc__reel-track">
-                  <img src="assets/img/otc-art-1.webp" alt="Environment concept art" style="height:87px">
-                  <img src="assets/img/otc-art-2.webp" alt="Sci-fi interior concept art" style="height:96px">
-                  <img src="assets/img/otc-art-3.webp" alt="Glowing landscape concept art" style="height:95px">
-                  <img src="assets/img/otc-art-1.webp" alt="" aria-hidden="true" data-alt="Environment concept art" style="height:87px">
-                  <img src="assets/img/otc-art-2.webp" alt="" aria-hidden="true" data-alt="Sci-fi interior concept art" style="height:96px">
-                  <img src="assets/img/otc-art-3.webp" alt="" aria-hidden="true" data-alt="Glowing landscape concept art" style="height:95px">
-                </div>
-              </div>
-
-
-              <img class="otc__item otc__item--border-dark" src="assets/img/otc-together.webp" alt="Leading a design session" style="left:3047px;top:150px;width:320px;height:236px">
-              <p class="otc__label glow" style="left:3035px;top:104px;--r:-2deg;font-size:30px">Best ideas are built together</p>
-            </div>
-          </div>
-        </div>
-        </div>
+    <!-- DESIGN SIDE QUESTS -->
+    <section class="quests wrap" id="side-quests" aria-labelledby="quests-title">
+      <div class="quests__head">
+        <p class="quests__eyebrow">Side quests</p>
+        <h2 class="quests__title" id="quests-title">I design it, then I build it</h2>
+      </div>
+      <div class="quests__grid">
+        <figure class="quest">
+          <button type="button" class="quest__open" data-quest="quest-overhead" data-pill="View" aria-haspopup="dialog" aria-label="Open details: Overhead, real flights drawn in red thread">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-overhead.mp4" poster="assets/img/quest-overhead-poster.webp" muted loop playsinline preload="metadata" width="1474" height="1080" aria-hidden="true"></video>
+          </button>
+          <figcaption class="quest__caption">Overhead, real flights drawn in red thread</figcaption>
+        </figure>
+        <figure class="quest">
+          <button type="button" class="quest__open" data-quest="quest-nib" data-pill="View" aria-haspopup="dialog" aria-label="Open details: Nib, a font maker for beginners">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-nib.mp4" poster="assets/img/quest-nib-poster.webp" muted loop playsinline preload="metadata" width="1474" height="1080" aria-hidden="true"></video>
+          </button>
+          <figcaption class="quest__caption">Nib, a font maker for beginners</figcaption>
+        </figure>
+        <figure class="quest">
+          <button type="button" class="quest__open" data-quest="quest-attachments" data-pill="Try it" aria-haspopup="dialog" aria-label="Open the interactive demo: Re-imagining attach file interaction design">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip" src="assets/video/quest-attachments-large.mp4" poster="assets/img/quest-attachments-poster.webp" muted loop playsinline preload="metadata" width="1152" height="844" aria-hidden="true"></video>
+          </button>
+          <figcaption class="quest__caption">Re-imagining attach file interaction design</figcaption>
+        </figure>
+        <figure class="quest">
+          <button type="button" class="quest__open" data-quest="quest-artbook" data-pill="View" aria-haspopup="dialog" aria-label="Open details: 3D artbook">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="quest__clip quest__clip--wide" src="assets/video/pg-artbook.mp4" poster="assets/img/playground/artbook-poster.jpg" muted loop playsinline preload="metadata" width="1000" height="500" aria-hidden="true"></video>
+          </button>
+          <figcaption class="quest__caption">3D artbook</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -193,10 +183,66 @@
     <p class="footer__meta is-empty" id="lastVisitor">last visitor: <span></span></p>
   </footer>
 
+  <!-- Side quest pop-up: big clip on the left, details on the right -->
+  <dialog class="qpop" id="quest-attachments" aria-labelledby="qa-title">
+    <div class="qpop__grid">
+      <div class="qpop__clip att" id="attDemo" role="region" aria-label="Interactive demo: attach files to a message"></div>
+      <div class="qpop__details">
+        <span class="qpop__eyebrow">Interactive demo</span>
+        <h2 class="qpop__title" id="qa-title">Re-imagining attach file interaction design</h2>
+        <p>Attached files tuck in behind the message box, like papers in a pocket.</p>
+        <p>They turn from gray to color when they’re ready to send. Hover over one and it lifts up to show its name and a remove button.</p>
+        <p>Hit send, and the file goes up with your message.</p>
+        <p class="qpop__try">Try it on the left: press +, pick a few files or add a photo of your own, hover over them, then write a message and send it. Your photos stay in your browser and aren’t uploaded.</p>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+
+  <dialog class="qpop qpop--book" id="quest-artbook" aria-labelledby="qb-title">
+    <div class="qpop__grid">
+      <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="qpop__clip qpop__clip--wide" src="assets/video/pg-artbook.mp4" poster="assets/img/playground/artbook-poster.jpg" muted loop playsinline preload="none" width="1000" height="500" aria-label="Flipping through the artbook: Luminaflora plant sketches, glowing 3D flower renders and concept art of a space station’s rooms"></video>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qb-title">3D artbook</h2>
+        <p>I created this artbook as part of my graduation project during my Bachelor’s in Animation and Game Design. It is a concept artbook for a sci-fi video game, with asset design in Procreate and 3D final renders made with Maya, Substance Painter (texturing) and Unreal Engine (lighting and rendering).</p>
+        <a class="qpop__link" href="https://www.behance.net/gallery/203582401/ARTBOOK" target="_blank" rel="noopener">View the entire artbook on Behance<svg viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+
+  <dialog class="qpop" id="quest-nib" aria-labelledby="qn-title">
+    <div class="qpop__grid">
+      <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="qpop__clip" src="assets/video/quest-nib.mp4" poster="assets/img/quest-nib-poster.webp" muted loop playsinline preload="none" width="1474" height="1080" aria-label="Nib demo: the V is redrawn point by point and the word “Velvet” updates as it changes, then weight, letter spacing and leading are adjusted on wavy sliders, the full alphabet fills in, and the font is named Velvet and downloaded as an .otf file"></video>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qn-title">Nib, a font maker for beginners</h2>
+        <p>Every letter in Nib is a single line drawn with one pen. Change the pen, and all 95 letters change with it.</p>
+        <p>Pick a style or drag a slider, reshape any letter by moving its dots, then preview it at any size and download a real font file.</p>
+        <p>I designed and built it for curious beginners who want a font that’s theirs.</p>
+        <a class="qpop__link" href="nib" target="_blank" rel="noopener">Try Nib<svg viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+  <dialog class="qpop" id="quest-overhead" aria-labelledby="qo-title">
+    <div class="qpop__grid">
+      <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture noremoteplayback" class="qpop__clip" src="assets/video/quest-overhead.mp4" poster="assets/img/quest-overhead-poster.webp" muted loop playsinline preload="none" width="1474" height="1080" aria-label="Overhead demo: in an embroidery hoop, red threads tracing real flights are stitched one by one over an embossed Golden Gate Bridge while a spool beside the hoop unwinds"></video>
+      <div class="qpop__details">
+        <h2 class="qpop__title" id="qo-title">Overhead, real flights drawn in red thread</h2>
+        <p>Every red thread is the path of a real plane that recently flew over a city.</p>
+        <p>Open a finished city or enter your own, choose its skyline or streets to emboss on the cloth, then reel the thread and download the piece as an A4 print.</p>
+        <p>I designed and built it to turn the traffic above us into something quiet enough to frame.</p>
+        <a class="qpop__link" href="https://overhead-murex.vercel.app" target="_blank" rel="noopener">Try Overhead<svg viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <button type="button" class="qpop__close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+
   <div class="view-label" id="viewLabel" aria-hidden="true">View project <span>→</span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/reveal.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/attach-demo.js"></script>
+  <script src="js/homepage-middle.js"></script>
   <script src="js/garden.js"></script>
   <script src="js/sparkles.js"></script>
   <p class="sr-only" role="status" id="copyStatus"></p>
