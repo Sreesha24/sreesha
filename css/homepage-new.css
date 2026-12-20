@@ -480,7 +480,8 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 
 /* "Work with me": a vine draws itself along the heading, weaving through the letters, then flowers open */
 .cta__title { position: relative; z-index: 1; }
-.garden { position: absolute; left: -200px; top: -200px; width: calc(100% + 400px); height: calc(100% + 400px); overflow: visible; pointer-events: none; z-index: 0; }
+.garden { position: absolute; left: -200px; top: -200px; width: calc(100% + 400px); height: calc(100% + 200px); overflow: visible;   /* no extra room below: vines may still draw past it, but it no longer stretches the page */
+  pointer-events: none; z-index: 0; }
 .garden--front { z-index: 2; }
 .garden .stem { fill: none; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
@@ -510,7 +511,7 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- Footer ---------- */
 .footer {
-  max-width: var(--page); margin: 64px auto 0; padding: 0 var(--gutter) 73px;   /* room for the garland below the heading */
+  max-width: var(--page); margin: 64px auto 0; padding: 0 var(--gutter) 12px;   /* the page ends 12px under the footer */
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .footer__meta.is-empty { visibility: hidden; }   /* keeps the footer balanced until a city loads */
@@ -615,3 +616,6 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 
 /* sparkle dust behind the cursor (js/sparkles.js) */
 .sparkles { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+
+/* stacked footer (tablets, phones): an empty "last visitor" line takes no space, so the page still ends 12px under the links */
+@media (max-width: 860px) { .footer__meta.is-empty { display: none; } }
