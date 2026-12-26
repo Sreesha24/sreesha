@@ -646,6 +646,11 @@ html.has-qpop { overflow: hidden; scrollbar-gutter: stable; }
 html.js .cards-2 .card__bg { transform: translateY(var(--py, 0px)) scale(1.1); transition: none; }
 html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 
+/* HydroPoint design system: same text layout as the lead project, with a looping clip instead of a scene */
+.card--clip { margin-top: 23px; }   /* same space above as the row of two */
+.card--clip .card__media { aspect-ratio: 16 / 9; background: #000; }
+.card__clip { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+
 /* side quests */
 .quests { margin-top: 160px; }
 .quests__head { padding-bottom: 40px; }
@@ -662,6 +667,7 @@ html.js .cards-2 .card__ui { translate: 0 var(--uy, 0px); }
 }
 @media (max-width: 560px) {
   .card--lead .card__media { aspect-ratio: .92; } .lead__dash { width: 86%; aspect-ratio: .86; } .lead__dash .lead__shot { object-position: left top; }
+  .card--clip { margin-top: 0; } .card--clip .card__media { aspect-ratio: 1.2; }   /* crops to the chat and the new component, so the text stays readable */
   .card--lead .card__headline { font-size: 20px; } .card--lead .card__brand { height: 28px; }
 }
 

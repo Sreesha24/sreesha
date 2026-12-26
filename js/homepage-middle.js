@@ -199,7 +199,7 @@
   updateFocus();
 
   /* ---------- Side quests: clips loop like GIFs while on screen; click one for the big version + details ---------- */
-  const clips = [...document.querySelectorAll('.quest__clip')];
+  const clips = [...document.querySelectorAll('.quest__clip, .card__clip')];
   const onScreen = new Set();
   const playClips = () => clips.forEach((v) => {
     const go = !reduceMotion && onScreen.has(v) && !document.querySelector('.qpop[open]');
@@ -314,9 +314,10 @@
 
   /* ---------- 6. "View project" cursor label ---------- */
   const vl = document.getElementById('viewLabel');
+  const viewText = vl.innerHTML;
   if (window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.card').forEach((c) => {
-      c.addEventListener('pointerenter', () => vl.classList.add('is-on'));
+      c.addEventListener('pointerenter', () => { if (c.dataset.label) vl.textContent = c.dataset.label; else vl.innerHTML = viewText; vl.classList.add('is-on'); });
       c.addEventListener('pointerleave', () => vl.classList.remove('is-on'));
       c.addEventListener('pointermove', (e) => {
         vl.style.setProperty('--vx', `${e.clientX}px`);
